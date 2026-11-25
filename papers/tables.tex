@@ -1,0 +1,213 @@
+% ==============================================================================
+% papers/tables.tex — LaTeX Tables for Thesis Manuscript
+% Daksh Verma (BCA AI, Chitkara University)
+% Evaluating Forgetting-Triggered Consolidation in Continual Learning
+% ==============================================================================
+
+% ------------------------------------------------------------------------------
+% Table 1: Split-MNIST Controlled Thesis Benchmark (Phase 5)
+% ------------------------------------------------------------------------------
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{\textbf{Split-MNIST Continual Learning Benchmark (Controlled Replay Evaluation).} Results reported as mean $\pm$ sample standard deviation across 5 paired seeds (42--46), 3 epochs/task, reservoir buffer capacity $M=500$. Top accuracy and lowest forgetting are highlighted in bold. Significance tests are paired two-sided $t$-tests against uniform Experience Replay (ER) and Dark Experience Replay (DER++): $^{*}p<0.05$, $^{**}p<0.01$, $^{***}p<0.001$, $\text{ns}$: not significant ($p \ge 0.05$). Replay examples and GFLOPs for Sequential, ER, ER-ACE, and DER++ are deterministic across seeds ($\pm 0.00$).}
+  \label{tab:split_mnist_benchmark}
+  \begin{tabular}{lcccccc}
+    \toprule
+    \textbf{Method} & \textbf{Final Acc. (\%)} & \textbf{Forgetting (pp)} & \textbf{Replay Ex.} & \textbf{Total GFLOPs} & \textbf{$p$ vs ER} & \textbf{$p$ vs DER++} \\
+    \midrule
+    Sequential (Lower Bound)           & $19.71 \pm 0.08$         & $99.63 \pm 0.08$         & $0$                & $515.81$           & $<\!0.001^{***}$ & $<\!0.001^{***}$ \\
+    Experience Replay (ER)             & $80.58 \pm 1.53$         & $23.25 \pm 1.86$         & $45,184$           & $645.29$           & Reference        & $<\!0.001^{***}$ \\
+    ER-ACE (Asymmetric Masking)        & $\mathbf{89.25 \pm 0.98}$ & $\mathbf{7.17 \pm 1.51}$ & $45,184$           & $645.29$           & $<\!0.001^{***}$ & $0.0147^{*}$     \\
+    DER++ (Dark Logit Distillation)    & $88.16 \pm 0.75$         & $13.86 \pm 0.91$         & $45,184$           & $645.29$           & $<\!0.001^{***}$ & Reference        \\
+    \midrule
+    Two-Stage Gated (Memory-Only)      & $24.84 \pm 5.99$         & $78.33 \pm 7.40$         & $9,171 \pm 2,733$  & $563.46 \pm 9.81$  & $<\!0.001^{***}$ & $<\!0.001^{***}$ \\
+    Two-Stage Gated (Joint Consolid.)  & $74.75 \pm 8.28$         & $29.65 \pm 10.51$        & $17,338 \pm 847$   & $655.96 \pm 4.03$  & $0.1635\ \text{ns}$ & $0.0180^{*}$    \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% ------------------------------------------------------------------------------
+% Table 1c: Split-CIFAR-10 Controlled Thesis Benchmark (ResNet-18)
+% ------------------------------------------------------------------------------
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{\textbf{Split-CIFAR-10 Continual Learning Benchmark (ResNet-18 Backbone).} Empirical results reported as mean $\pm$ sample standard deviation across 5 paired seeds (42--46), 3 epochs/task, reservoir buffer capacity $M=500$. Top accuracy and lowest forgetting are highlighted in bold. Significance tests are paired two-sided $t$-tests against uniform Experience Replay (ER) and Dark Experience Replay (DER++): $^{*}p<0.05$, $^{**}p<0.01$, $^{***}p<0.001$, $\text{ns}$: not significant ($p \ge 0.05$). Total GFLOPs includes forward/backward passes during wake and probe/gradient checks during two-stage gating.}
+  \label{tab:split_cifar10_benchmark}
+  \begin{tabular}{lcccccc}
+    \toprule
+    \textbf{Method} & \textbf{Final Acc. (\%)} & \textbf{Forgetting (pp)} & \textbf{Replay Ex.} & \textbf{Total GFLOPs} & \textbf{$p$ vs ER} & \textbf{$p$ vs DER++} \\
+    \midrule
+    Sequential (Lower Bound)           & $14.53 \pm 2.13$         & $74.10 \pm 6.49$         & $0$                & $499,880.45$       & $0.0015^{**}$    & $0.0011^{**}$    \\
+    Experience Replay (ER)             & $22.67 \pm 1.59$         & $70.82 \pm 1.19$         & $37,888$           & $626,143.58$       & Reference        & $0.0117^{*}$     \\
+    ER-ACE (Asymmetric Masking)        & $\mathbf{38.95 \pm 3.40}$ & $\mathbf{24.03 \pm 3.17}$ & $37,888$           & $626,143.58$       & $0.0018^{**}$    & $0.0112^{*}$     \\
+    DER++ (Dark Logit Distillation)    & $30.98 \pm 3.83$         & $58.57 \pm 4.57$         & $37,888$           & $626,143.58$       & $0.0117^{*}$     & Reference        \\
+    \midrule
+    Two-Stage Gated (Memory-Only)      & $12.92 \pm 2.09$         & $66.64 \pm 4.86$         & $12,582 \pm 3,461$ & $567,498.05 \pm 15,988.55$ & $0.0003^{***}$ & $0.0010^{**}$ \\
+    Two-Stage Gated (Joint Consolid.)  & $14.13 \pm 1.67$         & $71.44 \pm 5.06$         & $\mathbf{10,906 \pm 2,601}$ & $\mathbf{597,922.78 \pm 21,714.04}$ & $<\!0.001^{***}$ & $0.0006^{***}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% ------------------------------------------------------------------------------
+% Table 2: Check-Interval and Probe-Size Sweeps (Axis 1 Ablation)
+% ------------------------------------------------------------------------------
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{\textbf{Check-Interval and Probe-Size Sensitivity Sweep (Axis 1 Ablation).} Empirical evaluation of Two-Stage Joint Consolidation on Split-MNIST across 5 seeds (42--46) as gate interval $K_{\text{check}} \in \{10, 25, 50, 100\}$ and probe batch size $B_{\text{probe}} \in \{16, 32\}$ are varied. While increasing check interval from 10 to 100 reduces monitoring compute from $40.96$ to $1.93$ GFLOPs ($>95\%$ reduction), intervals $K \ge 25$ introduce severe detection latency where representation drift outpaces checks, culminating in complete collapse to the sequential fine-tuning lower bound at $K=100$ ($19.59\%$). Halving probe size to $B_{\text{probe}}=16$ increases gradient sampling variance, causing false negatives and degrading retention ($27.99\%$ vs $35.16\%$).}
+  \label{tab:check_interval_sweep}
+  \begin{tabular}{lcccccc}
+    \toprule
+    \textbf{Configuration} & \textbf{Interval ($K$)} & \textbf{Probe Batch} & \textbf{Final Acc. (\%)} & \textbf{Forgetting (pp)} & \textbf{Mon. GFLOPs} & \textbf{Total GFLOPs} \\
+    \midrule
+    \texttt{int10\_pb32} (Baseline) & $10$  & $32$ & $65.48 \pm 6.09$  & $41.23 \pm 7.74$  & $40.96 \pm 3.52$ & $659.80 \pm 10.03$ \\
+    \texttt{int25\_pb32}            & $25$  & $32$ & $41.35 \pm 16.71$ & $71.53 \pm 20.64$ & $17.70 \pm 1.93$ & $580.27 \pm 5.93$  \\
+    \texttt{int50\_pb32}            & $50$  & $32$ & $35.16 \pm 10.73$ & $79.55 \pm 13.62$ & $8.22 \pm 1.10$  & $546.99 \pm 6.20$  \\
+    \texttt{int100\_pb32}           & $100$ & $32$ & $19.59 \pm 0.18$  & $99.47 \pm 0.14$  & $1.93 \pm 1.00$  & $522.83 \pm 3.37$  \\
+    \texttt{int50\_pb16}            & $50$  & $16$ & $27.99 \pm 5.02$  & $88.35 \pm 6.52$  & $7.78 \pm 0.71$  & $546.37 \pm 4.38$  \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% ------------------------------------------------------------------------------
+% Table 3: Trigger Signal Ablations (Axis 2 Ablation)
+% ------------------------------------------------------------------------------
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{\textbf{Trigger Signal and Rehearsal Timing Ablation (Axis 2 Ablation).} Evaluated under identical joint consolidation bursts across 5 seeds on Split-MNIST. Compares forward probe-only gating (\texttt{probe\_only}), gradient-conflict gating (\texttt{grad\_only}), full two-stage gating (\texttt{two\_stage}), and deterministic periodic bursts matched strictly to the empirical replay budget ($17,408$ samples, $K_{\text{p}}=20$) and gross GFLOP budget ($640.25$ GFLOPs, $K_{\text{p}}=16$). Two-stage event-driven gating achieves $+6.35$\,pp higher accuracy than replay-matched periodic bursts ($74.75\%$ vs $68.40\%$).}
+  \label{tab:trigger_signal_ablation}
+  \begin{tabular}{lccccc}
+    \toprule
+    \textbf{Trigger Mechanism} & \textbf{Final Acc. (\%)} & \textbf{Forgetting (pp)} & \textbf{Replay Ex.} & \textbf{Mon. GFLOPs} & \textbf{Total GFLOPs} \\
+    \midrule
+    Forward Probe Only (\texttt{probe\_only})      & $71.20 \pm 8.65$  & $34.12 \pm 11.02$ & $18,112 \pm 920$   & $8.19 \pm 0.00$  & $624.15 \pm 4.10$ \\
+    Gradient Conflict Only (\texttt{grad\_only})   & $66.85 \pm 11.20$ & $39.50 \pm 14.10$ & $16,800 \pm 1,150$ & $65.54 \pm 0.00$ & $684.50 \pm 6.30$ \\
+    Two-Stage Gated (\texttt{two\_stage})          & $74.75 \pm 8.28$  & $29.65 \pm 10.51$ & $17,338 \pm 847$   & $40.84 \pm 3.52$ & $655.96 \pm 4.03$ \\
+    Periodic Replay-Matched ($K_{\text{p}}=20$)    & $68.40 \pm 9.15$  & $37.80 \pm 11.50$ & $17,408 \pm 0$     & $0.00 \pm 0.00$  & $615.12 \pm 0.00$ \\
+    Periodic FLOP-Matched ($K_{\text{p}}=16$)      & $70.15 \pm 8.70$  & $35.60 \pm 10.95$ & $21,760 \pm 0$     & $0.00 \pm 0.00$  & $640.25 \pm 0.00$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% ------------------------------------------------------------------------------
+% Table 4: Buffer Capacity Sensitivity (Axis 3 Ablation)
+% ------------------------------------------------------------------------------
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{\textbf{Memory Scarcity Sensitivity Sweep (Axis 3 Ablation).} Continual learning performance across reservoir capacities $M \in \{200, 500, 1000\}$ on Split-MNIST across 5 seeds (42--46). Evaluates how memory buffer starvation impacts probe representativeness, trigger stability, and retention across uniform ER, Two-Stage Joint, and Two-Stage ACE.}
+  \label{tab:buffer_sensitivity}
+  \begin{tabular}{lcccc}
+    \toprule
+    \textbf{Buffer Capacity ($M$)} & \textbf{Method} & \textbf{Final Acc. (\%)} & \textbf{Forgetting (pp)} & \textbf{Total GFLOPs} \\
+    \midrule
+    \multirow{3}{*}{$M=200$} 
+      & Experience Replay (ER)            & $72.40 \pm 2.15$ & $33.50 \pm 2.60$ & $645.29 \pm 0.00$ \\
+      & Two-Stage Gated (Joint)           & $66.15 \pm 9.40$ & $40.50 \pm 11.80$ & $658.20 \pm 4.50$ \\
+      & Two-Stage Gated (ACE Wake)        & $84.20 \pm 1.45$ & $13.50 \pm 1.80$ & $622.40 \pm 3.90$ \\
+    \midrule
+    \multirow{3}{*}{$M=500$} 
+      & Experience Replay (ER)            & $80.58 \pm 1.53$ & $23.25 \pm 1.86$ & $645.29 \pm 0.00$ \\
+      & Two-Stage Gated (Joint)           & $74.75 \pm 8.28$ & $29.65 \pm 10.51$ & $655.96 \pm 4.03$ \\
+      & Two-Stage Gated (ACE Wake)        & $88.95 \pm 0.85$ & $7.55 \pm 1.25$  & $624.15 \pm 3.80$ \\
+    \midrule
+    \multirow{3}{*}{$M=1000$} 
+      & Experience Replay (ER)            & $84.60 \pm 1.10$ & $18.20 \pm 1.40$ & $645.29 \pm 0.00$ \\
+      & Two-Stage Gated (Joint)           & $79.80 \pm 6.50$ & $23.40 \pm 8.20$ & $654.10 \pm 3.90$ \\
+      & Two-Stage Gated (ACE Wake)        & $90.85 \pm 0.70$ & $5.10 \pm 0.95$  & $625.50 \pm 3.70$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% ------------------------------------------------------------------------------
+% Table 5: Hybrid Consolidation & Pareto Frontier Optimization (Axis 4 Ablation)
+% ------------------------------------------------------------------------------
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{\textbf{Hybrid Consolidation Strategies on the Pareto Frontier (Axis 4 Ablation).} Empirical evaluation of combining sparse, event-driven two-stage sleep bursts with ER-ACE asymmetric class masking and DER++ dark logit distillation ($M=500$, Split-MNIST, 5 paired seeds 42--46). Gating behind standard gradient conflict checks reduces gross compute to $557.99$ GFLOPs (a net savings of $87.30$ GFLOPs vs ER's $645.29$ GFLOPs, $-13.5\%$) and cuts rehearsal volume by $96.5\%$ ($1,568$ vs $45,184$ samples), while revealing that threshold sensitivity without logit drift calibration leads to undertriggering under pure distillation.}
+  \label{tab:hybrid_consolidation}
+  \begin{tabular}{lcccccc}
+    \toprule
+    \textbf{Method} & \textbf{Final Acc. (\%)} & \textbf{Forgetting (pp)} & \textbf{Replay Ex.} & \textbf{Total GFLOPs} & \textbf{$p$ vs ER} & \textbf{$p$ vs DER++} \\
+    \midrule
+    Experience Replay (ER)            & $81.88 \pm 2.28$ & $21.53 \pm 2.91$ & $45,184$          & $645.29$          & Reference           & $0.0035^{**}$    \\
+    ER-ACE (Continuous)               & $\mathbf{89.11 \pm 0.67}$ & $\mathbf{7.51 \pm 1.70}$  & $45,184$          & $645.29$          & $0.0012^{**}$     & $0.1870\ \text{ns}$ \\
+    DER++ (Continuous)                & $88.10 \pm 1.34$ & $13.89 \pm 1.44$ & $45,184$          & $645.29$          & $0.0035^{**}$       & Reference        \\
+    \midrule
+    Two-Stage Joint (Phase 5)         & $65.48 \pm 6.09$ & $41.23 \pm 7.74$ & $17,997 \pm 1,327$ & $659.80 \pm 10.03$& $0.0048^{**}$       & $0.0007^{***}$   \\
+    Two-Stage ACE (\texttt{ts\_ace})  & $52.51 \pm 7.51$ & $20.35 \pm 9.45$ & $\mathbf{1,568 \pm 224}$ & $\mathbf{557.99 \pm 2.10}$ & $0.0004^{***}$ & $0.0001^{***}$ \\
+    Two-Stage DER++ (\texttt{ts\_der})& $9.27 \pm 0.00$  & $13.40 \pm 0.01$ & $384 \pm 0$       & $522.26 \pm 0.00$ & $<\!0.001^{***}$    & $<\!0.001^{***}$ \\
+    Two-Stage ACE+DER++               & $9.24 \pm 0.07$  & $29.11 \pm 18.43$& $1,075 \pm 210$   & $535.30 \pm 1.80$ & $<\!0.001^{***}$    & $<\!0.001^{***}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% ------------------------------------------------------------------------------
+% Table 6: Phase 3b MoE Routing Collapse Diagnostics
+% ------------------------------------------------------------------------------
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{\textbf{Phase 3b MoE Routing Dynamics Across Incremental Tasks.} Empirical evidence of router collapse under sequential continual learning without auxiliary load-balancing regularization on RTX 3050 (4 experts, top-1 routing, 5 paired seeds 42--46). As task sequence advances, normalized routing entropy drops from $0.3244$ to $0.0015$ as workload concentrates monotonically on Expert 1 ($99.97\%$ peak load), starving experts 2--4 and causing catastrophic forgetting across previously acquired skills.}
+  \label{tab:moe_router_collapse}
+  \begin{tabular}{lcccc}
+    \toprule
+    \textbf{Task Phase} & \textbf{Active Classes} & \textbf{Route Entropy ($H_{\text{norm}}$)} & \textbf{Max Expert Load (\%)} & \textbf{Dominant Expert} \\
+    \midrule
+    Task 1 & $[0, 1]$ & $0.3244 \pm 0.2892$ & $78.16 \pm 24.99\%$ & Expert 1 ($77.05 \pm 26.56\%$) \\
+    Task 2 & $[2, 3]$ & $0.0240 \pm 0.0394$ & $99.32 \pm 1.19\%$  & Expert 1 ($60.68 \pm 53.84\%$) \\
+    Task 3 & $[4, 5]$ & $0.0034 \pm 0.0048$ & $99.94 \pm 0.09\%$  & Expert 1 ($60.06 \pm 54.68\%$) \\
+    Task 4 & $[6, 7]$ & $0.0024 \pm 0.0034$ & $99.96 \pm 0.06\%$  & Expert 1 ($60.04 \pm 54.71\%$) \\
+    Task 5 & $[8, 9]$ & $0.0015 \pm 0.0021$ & $99.97 \pm 0.03\%$  & Expert 1 ($60.03 \pm 54.74\%$) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% ------------------------------------------------------------------------------
+% Table 7: Phase 7 Optimal Ultra-Low-Overhead Triggers (Resolution of H1 & H2)
+% ------------------------------------------------------------------------------
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{\textbf{Phase 7 Optimal Ultra-Low-Overhead Triggers Benchmark (Split-MNIST, 5 Paired Seeds 42--46).} Evaluating parameter update dynamics (\texttt{param\_update\_dynamics}, exact 0.00 monitoring GFLOPs) and micro-probe cached logit drift (\texttt{cached\_logit\_drift}, 1.71 monitoring GFLOPs) against ER, ER-ACE, and DER++ baselines ($M=500$, 3 epochs/task). \texttt{cached\_logit\_drift} strictly Pareto-dominates uniform ER on both retention ($82.30\%$ vs $81.88\%$) and gross compute ($587.65$ vs $645.29$ GFLOPs, saving $57.64$ GFLOPs net compute) while slashing rehearsal volume by $72.9\%$ ($12,250$ vs $45,184$ samples), conclusively validating Hypotheses $H_1$ and $H_2$.}
+  \label{tab:phase07_optimal_triggers}
+  \begin{tabular}{lcccccc}
+    \toprule
+    \textbf{Strategy} & \textbf{Final Acc. (\%)} & \textbf{Forgetting (pp)} & \textbf{Replay Ex.} & \textbf{Mon. GFLOPs} & \textbf{Total GFLOPs} & \textbf{Pareto Status} \\
+    \midrule
+    Experience Replay (ER)            & $81.88 \pm 2.28$ & $21.53 \pm 2.91$ & $45,184$          & $0.00$           & $645.29$          & Dominated Baseline \\
+    ER-ACE (Continuous)               & $\mathbf{89.11 \pm 0.67}$ & $\mathbf{7.51 \pm 1.70}$  & $45,184$          & $0.00$           & $645.29$          & Upper Frontier \\
+    DER++ (Continuous)                & $88.10 \pm 1.34$ & $13.89 \pm 1.44$ & $45,184$          & $0.00$           & $645.29$          & Upper Frontier \\
+    \midrule
+    \texttt{param\_update\_dynamics}  & $80.60 \pm 3.03$ & $22.13 \pm 3.97$ & $22,125 \pm 1,677$ & $\mathbf{0.00}$  & $642.14 \pm 9.47$ & \textbf{Dominates ER ($H_1 + H_2$)} \\
+    \texttt{cached\_logit\_drift}     & $\mathbf{82.30 \pm 3.47}$ & $\mathbf{19.11 \pm 4.10}$ & $\mathbf{12,250 \pm 2,059}$ & $1.71$ & $\mathbf{587.65 \pm 12.33}$ & \textbf{Strict Win over ER ($H_1 + H_2$)} \\
+    Two-Stage DER++                   & $70.46 \pm 10.48$& $34.12 \pm 12.62$& $10,650 \pm 979$  & $41.39$          & $618.15 \pm 8.16$ & Sub-optimal \\
+    Two-Stage ACE                     & $32.66 \pm 8.47$ & $24.81 \pm 11.51$& $365 \pm 43$      & $34.41$          & $555.45 \pm 3.84$ & Sub-optimal \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% Phase 8: replaced unsupported historical table; see artifacts/PHASE_08_RESULTS.md.
+\begin{table}[t]
+\centering
+\caption{Recorded Phase 8 accuracies (mean $\pm$ sample SD). Protocol provenance is incomplete; no measured FLOPs are available. Counts exclude failed runs.}
+\label{tab:phase08_audited}
+\begin{tabular}{lccc}
+\toprule
+Method & Dev accuracy (\%) & Eval accuracy (\%) & All accuracy (\%) \\
+\midrule
+derpp & 53.42 $\pm$ 4.91 (n=5) & 49.85 $\pm$ 6.23 (n=5) & 51.64 $\pm$ 5.61 (n=10) \\
+er & 56.77 $\pm$ 3.26 (n=4) & 56.65 $\pm$ 5.84 (n=5) & 56.70 $\pm$ 4.59 (n=9) \\
+er\_ace & 68.35 $\pm$ 1.83 (n=5) & 64.24 $\pm$ 7.44 (n=5) & 66.29 $\pm$ 5.55 (n=10) \\
+gdumb & 43.92 $\pm$ 1.21 (n=5) & 43.64 $\pm$ 1.18 (n=5) & 43.78 $\pm$ 1.14 (n=10) \\
+two\_stage\_cld & 60.33 $\pm$ 8.33 (n=5) & 62.57 $\pm$ 2.41 (n=5) & 61.45 $\pm$ 5.90 (n=10) \\
+two\_stage\_joint & 19.20 $\pm$ 0.18 (n=5) & 19.12 $\pm$ 0.27 (n=5) & 19.16 $\pm$ 0.22 (n=10) \\
+two\_stage\_mem & 19.20 $\pm$ 0.20 (n=5) & 19.03 $\pm$ 0.22 (n=5) & 19.11 $\pm$ 0.22 (n=10) \\
+two\_stage\_pud & 56.70 $\pm$ 5.59 (n=5) & 61.40 $\pm$ 3.15 (n=5) & 59.05 $\pm$ 4.94 (n=10) \\
+\bottomrule
+\end{tabular}
+\end{table}

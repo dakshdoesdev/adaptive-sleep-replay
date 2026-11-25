@@ -1,0 +1,1958 @@
+{
+  "config": {
+    "dataset": "cifar10",
+    "arch": "resnet18",
+    "data_dir": "./data",
+    "num_tasks": 5,
+    "epochs": 3,
+    "batch_size": 128,
+    "replay_batch_size": 32,
+    "buffer_size": 500,
+    "lr": 0.05,
+    "derpp_alpha": 0.5,
+    "derpp_beta": 0.5,
+    "gate_interval": 10,
+    "probe_delta": 0.05,
+    "grad_conflict_thresh": -0.05,
+    "max_burst_steps": 12,
+    "flat_eps": 0.01,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "methods": [
+      "sequential",
+      "er",
+      "er_ace",
+      "derpp",
+      "two_stage_mem",
+      "two_stage_joint"
+    ],
+    "out": "artifacts/phase_05_split_cifar10.json"
+  },
+  "environment": {
+    "pytorch": "2.11.0+cu130",
+    "python": "3.14.8",
+    "numpy": "2.5.4",
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "cuda": "13.0",
+    "git_commit": "0bcceb1"
+  },
+  "methods": {
+    "sequential": {
+      "final_accuracy_mean_pct": 14.530000000000001,
+      "final_accuracy_std_pct": 2.1267698512062836,
+      "forgetting_mean_pp": 74.09750000000001,
+      "forgetting_std_pp": 6.490867382330346,
+      "replay_examples_mean": 0.0,
+      "replay_examples_std": 0.0,
+      "wall_time_mean_s": 158.53462163799924,
+      "total_flops_mean": 499880448000000.0,
+      "total_flops_std": 0.0,
+      "per_seed": {
+        "42": {
+          "final_average_accuracy": 0.16670000000000001,
+          "average_forgetting": 0.8103750000000001,
+          "backward_transfer": -0.8103750000000001,
+          "mean_new_task_accuracy": 0.8150000000000001,
+          "per_task_final_accuracy": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.8335
+          ],
+          "accuracy_matrix": [
+            [
+              0.9065,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.7265,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.749,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.8595,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.8335
+            ]
+          ],
+          "replay_examples_used": 0,
+          "trigger_checks": 0,
+          "sleep_bursts": 0,
+          "total_steps": 1185,
+          "wall_time_s": 206.70091487100217,
+          "fwd_flops_per_sample": 1110845440.0,
+          "total_flops": 499880448000000.0,
+          "monitoring_flops": 0.0
+        },
+        "43": {
+          "final_average_accuracy": 0.1414,
+          "average_forgetting": 0.665625,
+          "backward_transfer": -0.665625,
+          "mean_new_task_accuracy": 0.6738999999999999,
+          "per_task_final_accuracy": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.707
+          ],
+          "accuracy_matrix": [
+            [
+              0.9055,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.6945,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.553,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.5095,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.707
+            ]
+          ],
+          "replay_examples_used": 0,
+          "trigger_checks": 0,
+          "sleep_bursts": 0,
+          "total_steps": 1185,
+          "wall_time_s": 146.30704999599766,
+          "fwd_flops_per_sample": 1110845440.0,
+          "total_flops": 499880448000000.0,
+          "monitoring_flops": 0.0
+        },
+        "44": {
+          "final_average_accuracy": 0.11710000000000001,
+          "average_forgetting": 0.719375,
+          "backward_transfer": -0.719375,
+          "mean_new_task_accuracy": 0.6926,
+          "per_task_final_accuracy": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.5855
+          ],
+          "accuracy_matrix": [
+            [
+              0.8855,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.719,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.748,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.525,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.5855
+            ]
+          ],
+          "replay_examples_used": 0,
+          "trigger_checks": 0,
+          "sleep_bursts": 0,
+          "total_steps": 1185,
+          "wall_time_s": 145.83384688199658,
+          "fwd_flops_per_sample": 1110845440.0,
+          "total_flops": 499880448000000.0,
+          "monitoring_flops": 0.0
+        },
+        "45": {
+          "final_average_accuracy": 0.1662,
+          "average_forgetting": 0.8072499999999999,
+          "backward_transfer": -0.8072499999999999,
+          "mean_new_task_accuracy": 0.8119999999999999,
+          "per_task_final_accuracy": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.831
+          ],
+          "accuracy_matrix": [
+            [
+              0.9245,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.737,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.746,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.8215,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.831
+            ]
+          ],
+          "replay_examples_used": 0,
+          "trigger_checks": 0,
+          "sleep_bursts": 0,
+          "total_steps": 1185,
+          "wall_time_s": 146.09812455299834,
+          "fwd_flops_per_sample": 1110845440.0,
+          "total_flops": 499880448000000.0,
+          "monitoring_flops": 0.0
+        },
+        "46": {
+          "final_average_accuracy": 0.1351,
+          "average_forgetting": 0.70225,
+          "backward_transfer": -0.70225,
+          "mean_new_task_accuracy": 0.6969000000000001,
+          "per_task_final_accuracy": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.6755
+          ],
+          "accuracy_matrix": [
+            [
+              0.883,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.6995,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.545,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.6815,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.6755
+            ]
+          ],
+          "replay_examples_used": 0,
+          "trigger_checks": 0,
+          "sleep_bursts": 0,
+          "total_steps": 1185,
+          "wall_time_s": 147.73317188800138,
+          "fwd_flops_per_sample": 1110845440.0,
+          "total_flops": 499880448000000.0,
+          "monitoring_flops": 0.0
+        }
+      }
+    },
+    "er": {
+      "final_accuracy_mean_pct": 22.666000000000004,
+      "final_accuracy_std_pct": 1.5920678377506403,
+      "forgetting_mean_pp": 70.81999999999998,
+      "forgetting_std_pp": 1.1874210500071114,
+      "replay_examples_mean": 37888.0,
+      "replay_examples_std": 0.0,
+      "wall_time_mean_s": 173.83873780939976,
+      "total_flops_mean": 626143584092160.0,
+      "total_flops_std": 0.0,
+      "per_seed": {
+        "42": {
+          "final_average_accuracy": 0.23900000000000002,
+          "average_forgetting": 0.704875,
+          "backward_transfer": -0.704875,
+          "mean_new_task_accuracy": 0.8029,
+          "per_task_final_accuracy": [
+            0.025,
+            0.032,
+            0.283,
+            0.043,
+            0.812
+          ],
+          "accuracy_matrix": [
+            [
+              0.9195,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.6315,
+              0.686,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.4245,
+              0.0,
+              0.7505,
+              0.0,
+              0.0
+            ],
+            [
+              0.413,
+              0.0055,
+              0.003,
+              0.8465,
+              0.0
+            ],
+            [
+              0.025,
+              0.032,
+              0.283,
+              0.043,
+              0.812
+            ]
+          ],
+          "replay_examples_used": 37888,
+          "trigger_checks": 0,
+          "sleep_bursts": 0,
+          "total_steps": 1185,
+          "wall_time_s": 174.88696808199893,
+          "fwd_flops_per_sample": 1110845440.0,
+          "total_flops": 626143584092160.0,
+          "monitoring_flops": 0.0
+        },
+        "43": {
+          "final_average_accuracy": 0.2439,
+          "average_forgetting": 0.700875,
+          "backward_transfer": -0.700875,
+          "mean_new_task_accuracy": 0.8046000000000001,
+          "per_task_final_accuracy": [
+            0.0215,
+            0.0005,
+            0.336,
+            0.0,
+            0.8615
+          ],
+          "accuracy_matrix": [
+            [
+              0.905,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.084,
+              0.6855,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.062,
+              0.0005,
+              0.714,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.857,
+              0.0
+            ],
+            [
+              0.0215,
+              0.0005,
+              0.336,
+              0.0,
+              0.8615
+            ]
+          ],
+          "replay_examples_used": 37888,
+          "trigger_checks": 0,
+          "sleep_bursts": 0,
+          "total_steps": 1185,
+          "wall_time_s": 173.83886149400132,
+          "fwd_flops_per_sample": 1110845440.0,
+          "total_flops": 626143584092160.0,
+          "monitoring_flops": 0.0
+        },
+        "44": {
+          "final_average_accuracy": 0.2264,
+          "average_forgetting": 0.729,
+          "backward_transfer": -0.729,
+          "mean_new_task_accuracy": 0.8096,
+          "per_task_final_accuracy": [
+            0.008,
+            0.235,
+            0.0035,
+            0.008,
+            0.8775
+          ],
+          "accuracy_matrix": [
+            [
+              0.9185,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.2985,
+              0.688,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.283,
+              0.0,
+              0.7395,
+              0.0,
+              0.0
+            ],
+            [
+              0.3125,
+              0.0005,
+              0.0,
+              0.8245,
+              0.0
+            ],
+            [
+              0.008,
+              0.235,
+              0.0035,
+              0.008,
+              0.8775
+            ]
+          ],
+          "replay_examples_used": 37888,
+          "trigger_checks": 0,
+          "sleep_bursts": 0,
+          "total_steps": 1185,
+          "wall_time_s": 173.88226435999968,
+          "fwd_flops_per_sample": 1110845440.0,
+          "total_flops": 626143584092160.0,
+          "monitoring_flops": 0.0
+        },
+        "45": {
+          "final_average_accuracy": 0.2202,
+          "average_forgetting": 0.700375,
+          "backward_transfer": -0.700375,
+          "mean_new_task_accuracy": 0.7805,
+          "per_task_final_accuracy": [
+            0.0045,
+            0.097,
+            0.001,
+            0.164,
+            0.8345
+          ],
+          "accuracy_matrix": [
+            [
+              0.941,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0545,
+              0.668,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.036,
+              0.0,
+              0.6745,
+              0.0,
+              0.0
+            ],
+            [
+              0.198,
+              0.0,
+              0.0,
+              0.7845,
+              0.0
+            ],
+            [
+              0.0045,
+              0.097,
+              0.001,
+              0.164,
+              0.8345
+            ]
+          ],
+          "replay_examples_used": 37888,
+          "trigger_checks": 0,
+          "sleep_bursts": 0,
+          "total_steps": 1185,
+          "wall_time_s": 173.65094288600085,
+          "fwd_flops_per_sample": 1110845440.0,
+          "total_flops": 626143584092160.0,
+          "monitoring_flops": 0.0
+        },
+        "46": {
+          "final_average_accuracy": 0.20380000000000004,
+          "average_forgetting": 0.705875,
+          "backward_transfer": -0.705875,
+          "mean_new_task_accuracy": 0.7685000000000001,
+          "per_task_final_accuracy": [
+            0.0,
+            0.063,
+            0.0615,
+            0.0935,
+            0.801
+          ],
+          "accuracy_matrix": [
+            [
+              0.8715,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.641,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.065,
+              0.003,
+              0.7265,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.004,
+              0.8025,
+              0.0
+            ],
+            [
+              0.0,
+              0.063,
+              0.0615,
+              0.0935,
+              0.801
+            ]
+          ],
+          "replay_examples_used": 37888,
+          "trigger_checks": 0,
+          "sleep_bursts": 0,
+          "total_steps": 1185,
+          "wall_time_s": 172.934652224998,
+          "fwd_flops_per_sample": 1110845440.0,
+          "total_flops": 626143584092160.0,
+          "monitoring_flops": 0.0
+        }
+      }
+    },
+    "er_ace": {
+      "final_accuracy_mean_pct": 38.95,
+      "final_accuracy_std_pct": 3.4023006921787458,
+      "forgetting_mean_pp": 24.0275,
+      "forgetting_std_pp": 3.1697964248512873,
+      "replay_examples_mean": 37888.0,
+      "replay_examples_std": 0.0,
+      "wall_time_mean_s": 175.85862394920042,
+      "total_flops_mean": 626143584092160.0,
+      "total_flops_std": 0.0,
+      "per_seed": {
+        "42": {
+          "final_average_accuracy": 0.3799,
+          "average_forgetting": 0.25050000000000006,
+          "backward_transfer": -0.25050000000000006,
+          "mean_new_task_accuracy": 0.5802999999999999,
+          "per_task_final_accuracy": [
+            0.394,
+            0.2865,
+            0.364,
+            0.3545,
+            0.5005
+          ],
+          "accuracy_matrix": [
+            [
+              0.8585,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.7805,
+              0.539,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.737,
+              0.3265,
+              0.418,
+              0.0,
+              0.0
+            ],
+            [
+              0.731,
+              0.3435,
+              0.21,
+              0.5855,
+              0.0
+            ],
+            [
+              0.394,
+              0.2865,
+              0.364,
+              0.3545,
+              0.5005
+            ]
+          ],
+          "replay_examples_used": 37888,
+          "trigger_checks": 0,
+          "sleep_bursts": 0,
+          "total_steps": 1185,
+          "wall_time_s": 175.627814468,
+          "fwd_flops_per_sample": 1110845440.0,
+          "total_flops": 626143584092160.0,
+          "monitoring_flops": 0.0
+        },
+        "43": {
+          "final_average_accuracy": 0.34550000000000003,
+          "average_forgetting": 0.232875,
+          "backward_transfer": -0.232875,
+          "mean_new_task_accuracy": 0.5317999999999999,
+          "per_task_final_accuracy": [
+            0.3755,
+            0.2685,
+            0.3215,
+            0.3045,
+            0.4575
+          ],
+          "accuracy_matrix": [
+            [
+              0.8565,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.792,
+              0.4215,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.6935,
+              0.2335,
+              0.45,
+              0.0,
+              0.0
+            ],
+            [
+              0.6675,
+              0.235,
+              0.267,
+              0.4735,
+              0.0
+            ],
+            [
+              0.3755,
+              0.2685,
+              0.3215,
+              0.3045,
+              0.4575
+            ]
+          ],
+          "replay_examples_used": 37888,
+          "trigger_checks": 0,
+          "sleep_bursts": 0,
+          "total_steps": 1185,
+          "wall_time_s": 174.75770370300233,
+          "fwd_flops_per_sample": 1110845440.0,
+          "total_flops": 626143584092160.0,
+          "monitoring_flops": 0.0
+        },
+        "44": {
+          "final_average_accuracy": 0.39590000000000003,
+          "average_forgetting": 0.272375,
+          "backward_transfer": -0.23812499999999998,
+          "mean_new_task_accuracy": 0.5863999999999999,
+          "per_task_final_accuracy": [
+            0.333,
+            0.215,
+            0.2905,
+            0.514,
+            0.627
+          ],
+          "accuracy_matrix": [
+            [
+              0.8495,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.7275,
+              0.572,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.6715,
+              0.1965,
+              0.5065,
+              0.0,
+              0.0
+            ],
+            [
+              0.707,
+              0.2145,
+              0.2335,
+              0.377,
+              0.0
+            ],
+            [
+              0.333,
+              0.215,
+              0.2905,
+              0.514,
+              0.627
+            ]
+          ],
+          "replay_examples_used": 37888,
+          "trigger_checks": 0,
+          "sleep_bursts": 0,
+          "total_steps": 1185,
+          "wall_time_s": 174.70811718099867,
+          "fwd_flops_per_sample": 1110845440.0,
+          "total_flops": 626143584092160.0,
+          "monitoring_flops": 0.0
+        },
+        "45": {
+          "final_average_accuracy": 0.3862,
+          "average_forgetting": 0.25612500000000005,
+          "backward_transfer": -0.24612500000000004,
+          "mean_new_task_accuracy": 0.5831,
+          "per_task_final_accuracy": [
+            0.2635,
+            0.231,
+            0.3075,
+            0.519,
+            0.61
+          ],
+          "accuracy_matrix": [
+            [
+              0.8515,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.832,
+              0.457,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.708,
+              0.154,
+              0.518,
+              0.0,
+              0.0
+            ],
+            [
+              0.716,
+              0.224,
+              0.243,
+              0.479,
+              0.0
+            ],
+            [
+              0.2635,
+              0.231,
+              0.3075,
+              0.519,
+              0.61
+            ]
+          ],
+          "replay_examples_used": 37888,
+          "trigger_checks": 0,
+          "sleep_bursts": 0,
+          "total_steps": 1185,
+          "wall_time_s": 178.5392358909994,
+          "fwd_flops_per_sample": 1110845440.0,
+          "total_flops": 626143584092160.0,
+          "monitoring_flops": 0.0
+        },
+        "46": {
+          "final_average_accuracy": 0.43999999999999995,
+          "average_forgetting": 0.1895,
+          "backward_transfer": -0.180375,
+          "mean_new_task_accuracy": 0.5843,
+          "per_task_final_accuracy": [
+            0.322,
+            0.2225,
+            0.3585,
+            0.6365,
+            0.6605
+          ],
+          "accuracy_matrix": [
+            [
+              0.824,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.7995,
+              0.3795,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.7745,
+              0.2845,
+              0.4575,
+              0.0,
+              0.0
+            ],
+            [
+              0.769,
+              0.1565,
+              0.4415,
+              0.6,
+              0.0
+            ],
+            [
+              0.322,
+              0.2225,
+              0.3585,
+              0.6365,
+              0.6605
+            ]
+          ],
+          "replay_examples_used": 37888,
+          "trigger_checks": 0,
+          "sleep_bursts": 0,
+          "total_steps": 1185,
+          "wall_time_s": 175.66024850300164,
+          "fwd_flops_per_sample": 1110845440.0,
+          "total_flops": 626143584092160.0,
+          "monitoring_flops": 0.0
+        }
+      }
+    },
+    "derpp": {
+      "final_accuracy_mean_pct": 30.984,
+      "final_accuracy_std_pct": 3.8340944171994518,
+      "forgetting_mean_pp": 58.56750000000001,
+      "forgetting_std_pp": 4.572545448106559,
+      "replay_examples_mean": 37888.0,
+      "replay_examples_std": 0.0,
+      "wall_time_mean_s": 177.14735472900065,
+      "total_flops_mean": 626143584092160.0,
+      "total_flops_std": 0.0,
+      "per_seed": {
+        "42": {
+          "final_average_accuracy": 0.3588,
+          "average_forgetting": 0.54625,
+          "backward_transfer": -0.54625,
+          "mean_new_task_accuracy": 0.7958000000000001,
+          "per_task_final_accuracy": [
+            0.133,
+            0.203,
+            0.3535,
+            0.27,
+            0.8345
+          ],
+          "accuracy_matrix": [
+            [
+              0.9195,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.605,
+              0.7,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.5725,
+              0.06,
+              0.726,
+              0.0,
+              0.0
+            ],
+            [
+              0.652,
+              0.142,
+              0.08,
+              0.799,
+              0.0
+            ],
+            [
+              0.133,
+              0.203,
+              0.3535,
+              0.27,
+              0.8345
+            ]
+          ],
+          "replay_examples_used": 37888,
+          "trigger_checks": 0,
+          "sleep_bursts": 0,
+          "total_steps": 1185,
+          "wall_time_s": 178.297707558002,
+          "fwd_flops_per_sample": 1110845440.0,
+          "total_flops": 626143584092160.0,
+          "monitoring_flops": 0.0
+        },
+        "43": {
+          "final_average_accuracy": 0.2632,
+          "average_forgetting": 0.6581250000000001,
+          "backward_transfer": -0.6581250000000001,
+          "mean_new_task_accuracy": 0.7897000000000001,
+          "per_task_final_accuracy": [
+            0.021,
+            0.156,
+            0.115,
+            0.1565,
+            0.8675
+          ],
+          "accuracy_matrix": [
+            [
+              0.902,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.4585,
+              0.6585,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.5515,
+              0.002,
+              0.753,
+              0.0,
+              0.0
+            ],
+            [
+              0.5775,
+              0.1245,
+              0.115,
+              0.7675,
+              0.0
+            ],
+            [
+              0.021,
+              0.156,
+              0.115,
+              0.1565,
+              0.8675
+            ]
+          ],
+          "replay_examples_used": 37888,
+          "trigger_checks": 0,
+          "sleep_bursts": 0,
+          "total_steps": 1185,
+          "wall_time_s": 176.936759840999,
+          "fwd_flops_per_sample": 1110845440.0,
+          "total_flops": 626143584092160.0,
+          "monitoring_flops": 0.0
+        },
+        "44": {
+          "final_average_accuracy": 0.33140000000000003,
+          "average_forgetting": 0.555625,
+          "backward_transfer": -0.555625,
+          "mean_new_task_accuracy": 0.7758999999999999,
+          "per_task_final_accuracy": [
+            0.313,
+            0.2975,
+            0.1155,
+            0.156,
+            0.775
+          ],
+          "accuracy_matrix": [
+            [
+              0.8745,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.478,
+              0.6935,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.59,
+              0.0015,
+              0.751,
+              0.0,
+              0.0
+            ],
+            [
+              0.601,
+              0.0335,
+              0.094,
+              0.7855,
+              0.0
+            ],
+            [
+              0.313,
+              0.2975,
+              0.1155,
+              0.156,
+              0.775
+            ]
+          ],
+          "replay_examples_used": 37888,
+          "trigger_checks": 0,
+          "sleep_bursts": 0,
+          "total_steps": 1185,
+          "wall_time_s": 178.60322773900043,
+          "fwd_flops_per_sample": 1110845440.0,
+          "total_flops": 626143584092160.0,
+          "monitoring_flops": 0.0
+        },
+        "45": {
+          "final_average_accuracy": 0.2812,
+          "average_forgetting": 0.6022500000000001,
+          "backward_transfer": -0.6022500000000001,
+          "mean_new_task_accuracy": 0.7629999999999999,
+          "per_task_final_accuracy": [
+            0.239,
+            0.207,
+            0.093,
+            0.1295,
+            0.7375
+          ],
+          "accuracy_matrix": [
+            [
+              0.8605,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.3615,
+              0.666,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.534,
+              0.0005,
+              0.7285,
+              0.0,
+              0.0
+            ],
+            [
+              0.369,
+              0.011,
+              0.0135,
+              0.8225,
+              0.0
+            ],
+            [
+              0.239,
+              0.207,
+              0.093,
+              0.1295,
+              0.7375
+            ]
+          ],
+          "replay_examples_used": 37888,
+          "trigger_checks": 0,
+          "sleep_bursts": 0,
+          "total_steps": 1185,
+          "wall_time_s": 176.8936011170008,
+          "fwd_flops_per_sample": 1110845440.0,
+          "total_flops": 626143584092160.0,
+          "monitoring_flops": 0.0
+        },
+        "46": {
+          "final_average_accuracy": 0.3146,
+          "average_forgetting": 0.566125,
+          "backward_transfer": -0.566125,
+          "mean_new_task_accuracy": 0.7675,
+          "per_task_final_accuracy": [
+            0.0935,
+            0.333,
+            0.1405,
+            0.229,
+            0.777
+          ],
+          "accuracy_matrix": [
+            [
+              0.845,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.2975,
+              0.697,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.6455,
+              0.0265,
+              0.7035,
+              0.0,
+              0.0
+            ],
+            [
+              0.5255,
+              0.075,
+              0.017,
+              0.815,
+              0.0
+            ],
+            [
+              0.0935,
+              0.333,
+              0.1405,
+              0.229,
+              0.777
+            ]
+          ],
+          "replay_examples_used": 37888,
+          "trigger_checks": 0,
+          "sleep_bursts": 0,
+          "total_steps": 1185,
+          "wall_time_s": 175.00547739000103,
+          "fwd_flops_per_sample": 1110845440.0,
+          "total_flops": 626143584092160.0,
+          "monitoring_flops": 0.0
+        }
+      }
+    },
+    "two_stage_mem": {
+      "final_accuracy_mean_pct": 12.924000000000001,
+      "final_accuracy_std_pct": 2.0902224761972112,
+      "forgetting_mean_pp": 66.64000000000001,
+      "forgetting_std_pp": 4.858227557453443,
+      "replay_examples_mean": 12582.4,
+      "replay_examples_std": 3460.91502351618,
+      "wall_time_mean_s": 155.96304957139947,
+      "total_flops_mean": 567498054270976.0,
+      "total_flops_std": 15988547674778.826,
+      "per_seed": {
+        "42": {
+          "final_average_accuracy": 0.1412,
+          "average_forgetting": 0.607125,
+          "backward_transfer": -0.607125,
+          "mean_new_task_accuracy": 0.6269,
+          "per_task_final_accuracy": [
+            0.0595,
+            0.005,
+            0.0105,
+            0.0,
+            0.631
+          ],
+          "accuracy_matrix": [
+            [
+              0.9065,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.5575,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0295,
+              0.0,
+              0.4965,
+              0.0,
+              0.0
+            ],
+            [
+              0.048,
+              0.0,
+              0.003,
+              0.543,
+              0.0
+            ],
+            [
+              0.0595,
+              0.005,
+              0.0105,
+              0.0,
+              0.631
+            ]
+          ],
+          "replay_examples_used": 13216,
+          "trigger_checks": 95,
+          "sleep_bursts": 42,
+          "total_steps": 1185,
+          "wall_time_s": 156.6844117440014,
+          "fwd_flops_per_sample": 1110845440.0,
+          "total_flops": 569854823956480.0,
+          "monitoring_flops": 25931575951360.0
+        },
+        "43": {
+          "final_average_accuracy": 0.1314,
+          "average_forgetting": 0.7136250000000001,
+          "backward_transfer": -0.7136250000000001,
+          "mean_new_task_accuracy": 0.7022999999999999,
+          "per_task_final_accuracy": [
+            0.0005,
+            0.0,
+            0.0,
+            0.0,
+            0.6565
+          ],
+          "accuracy_matrix": [
+            [
+              0.9055,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.534,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.68,
+              0.0,
+              0.0
+            ],
+            [
+              0.019,
+              0.0,
+              0.0,
+              0.7355,
+              0.0
+            ],
+            [
+              0.0005,
+              0.0,
+              0.0,
+              0.0,
+              0.6565
+            ]
+          ],
+          "replay_examples_used": 8736,
+          "trigger_checks": 95,
+          "sleep_bursts": 28,
+          "total_steps": 1185,
+          "wall_time_s": 151.65074139399803,
+          "fwd_flops_per_sample": 1110845440.0,
+          "total_flops": 549966247198720.0,
+          "monitoring_flops": 20972761907200.0
+        },
+        "44": {
+          "final_average_accuracy": 0.1177,
+          "average_forgetting": 0.6871250000000001,
+          "backward_transfer": -0.6871250000000001,
+          "mean_new_task_accuracy": 0.6674,
+          "per_task_final_accuracy": [
+            0.0225,
+            0.0015,
+            0.0,
+            0.0,
+            0.5645
+          ],
+          "accuracy_matrix": [
+            [
+              0.8855,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.5325,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0355,
+              0.0005,
+              0.615,
+              0.0,
+              0.0
+            ],
+            [
+              0.008,
+              0.005,
+              0.0,
+              0.7395,
+              0.0
+            ],
+            [
+              0.0225,
+              0.0015,
+              0.0,
+              0.0,
+              0.5645
+            ]
+          ],
+          "replay_examples_used": 14080,
+          "trigger_checks": 95,
+          "sleep_bursts": 44,
+          "total_steps": 1185,
+          "wall_time_s": 155.8976344599978,
+          "fwd_flops_per_sample": 1110845440.0,
+          "total_flops": 573800546959360.0,
+          "monitoring_flops": 26997987573760.0
+        },
+        "45": {
+          "final_average_accuracy": 0.155,
+          "average_forgetting": 0.70225,
+          "backward_transfer": -0.70225,
+          "mean_new_task_accuracy": 0.7168,
+          "per_task_final_accuracy": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.775
+          ],
+          "accuracy_matrix": [
+            [
+              0.9245,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.4855,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.74,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.659,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.775
+            ]
+          ],
+          "replay_examples_used": 9632,
+          "trigger_checks": 95,
+          "sleep_bursts": 31,
+          "total_steps": 1185,
+          "wall_time_s": 153.6250252130012,
+          "fwd_flops_per_sample": 1110845440.0,
+          "total_flops": 554178573107200.0,
+          "monitoring_flops": 22199135272960.0
+        },
+        "46": {
+          "final_average_accuracy": 0.10089999999999999,
+          "average_forgetting": 0.621875,
+          "backward_transfer": -0.621875,
+          "mean_new_task_accuracy": 0.5984,
+          "per_task_final_accuracy": [
+            0.0,
+            0.0055,
+            0.0,
+            0.0,
+            0.499
+          ],
+          "accuracy_matrix": [
+            [
+              0.883,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.574,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0045,
+              0.535,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.002,
+              0.0,
+              0.501,
+              0.0
+            ],
+            [
+              0.0,
+              0.0055,
+              0.0,
+              0.0,
+              0.499
+            ]
+          ],
+          "replay_examples_used": 17248,
+          "trigger_checks": 95,
+          "sleep_bursts": 54,
+          "total_steps": 1185,
+          "wall_time_s": 161.95743504599886,
+          "fwd_flops_per_sample": 1110845440.0,
+          "total_flops": 589690080133120.0,
+          "monitoring_flops": 32330045685760.0
+        }
+      }
+    },
+    "two_stage_joint": {
+      "final_accuracy_mean_pct": 14.132,
+      "final_accuracy_std_pct": 1.6681037138019923,
+      "forgetting_mean_pp": 71.4375,
+      "forgetting_std_pp": 5.057512975761894,
+      "replay_examples_mean": 10905.6,
+      "replay_examples_std": 2601.0114955532204,
+      "wall_time_mean_s": 174.1600659406009,
+      "total_flops_mean": 597922777858048.0,
+      "total_flops_std": 21714036624955.48,
+      "per_seed": {
+        "42": {
+          "final_average_accuracy": 0.1548,
+          "average_forgetting": 0.749875,
+          "backward_transfer": -0.749875,
+          "mean_new_task_accuracy": 0.7546999999999999,
+          "per_task_final_accuracy": [
+            0.0005,
+            0.0,
+            0.0,
+            0.0,
+            0.7735
+          ],
+          "accuracy_matrix": [
+            [
+              0.9065,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.5885,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.734,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.771,
+              0.0
+            ],
+            [
+              0.0005,
+              0.0,
+              0.0,
+              0.0,
+              0.7735
+            ]
+          ],
+          "replay_examples_used": 12384,
+          "trigger_checks": 95,
+          "sleep_bursts": 43,
+          "total_steps": 1185,
+          "wall_time_s": 175.7184100529994,
+          "fwd_flops_per_sample": 1110845440.0,
+          "total_flops": 610858350837760.0,
+          "monitoring_flops": 28437643264000.0
+        },
+        "43": {
+          "final_average_accuracy": 0.1517,
+          "average_forgetting": 0.6608749999999999,
+          "backward_transfer": -0.6608749999999999,
+          "mean_new_task_accuracy": 0.6803999999999999,
+          "per_task_final_accuracy": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.7585
+          ],
+          "accuracy_matrix": [
+            [
+              0.9055,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0005,
+              0.639,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.589,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.51,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.7585
+            ]
+          ],
+          "replay_examples_used": 7648,
+          "trigger_checks": 95,
+          "sleep_bursts": 26,
+          "total_steps": 1185,
+          "wall_time_s": 168.90739589200166,
+          "fwd_flops_per_sample": 1110845440.0,
+          "total_flops": 571294479646720.0,
+          "monitoring_flops": 20439556096000.0
+        },
+        "44": {
+          "final_average_accuracy": 0.15189999999999998,
+          "average_forgetting": 0.744875,
+          "backward_transfer": -0.744875,
+          "mean_new_task_accuracy": 0.7478,
+          "per_task_final_accuracy": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.7595
+          ],
+          "accuracy_matrix": [
+            [
+              0.8855,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.019,
+              0.5805,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.719,
+              0.0,
+              0.0
+            ],
+            [
+              0.052,
+              0.0,
+              0.0,
+              0.7945,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.7595
+            ]
+          ],
+          "replay_examples_used": 13760,
+          "trigger_checks": 95,
+          "sleep_bursts": 45,
+          "total_steps": 1185,
+          "wall_time_s": 178.616074536003,
+          "fwd_flops_per_sample": 1110845440.0,
+          "total_flops": 620562696601600.0,
+          "monitoring_flops": 28970849075200.0
+        },
+        "45": {
+          "final_average_accuracy": 0.1318,
+          "average_forgetting": 0.7586249999999999,
+          "backward_transfer": -0.7586249999999999,
+          "mean_new_task_accuracy": 0.7386999999999999,
+          "per_task_final_accuracy": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.659
+          ],
+          "accuracy_matrix": [
+            [
+              0.9245,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.554,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.7615,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.7945,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.659
+            ]
+          ],
+          "replay_examples_used": 12032,
+          "trigger_checks": 95,
+          "sleep_bursts": 39,
+          "total_steps": 1185,
+          "wall_time_s": 175.29874162299893,
+          "fwd_flops_per_sample": 1110845440.0,
+          "total_flops": 608565565849600.0,
+          "monitoring_flops": 29130810818560.0
+        },
+        "46": {
+          "final_average_accuracy": 0.11639999999999999,
+          "average_forgetting": 0.6576250000000001,
+          "backward_transfer": -0.6576250000000001,
+          "mean_new_task_accuracy": 0.6424999999999998,
+          "per_task_final_accuracy": [
+            0.0,
+            0.0015,
+            0.0,
+            0.0,
+            0.5805
+          ],
+          "accuracy_matrix": [
+            [
+              0.883,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.6735,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.5695,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.506,
+              0.0
+            ],
+            [
+              0.0,
+              0.0015,
+              0.0,
+              0.0,
+              0.5805
+            ]
+          ],
+          "replay_examples_used": 8704,
+          "trigger_checks": 95,
+          "sleep_bursts": 31,
+          "total_steps": 1185,
+          "wall_time_s": 172.25970759900156,
+          "fwd_flops_per_sample": 1110845440.0,
+          "total_flops": 578332796354560.0,
+          "monitoring_flops": 20439556096000.0
+        }
+      }
+    }
+  },
+  "statistical_tests_vs_er": {
+    "sequential_vs_er": {
+      "paired_t_stat": -7.725008427470043,
+      "paired_t_p": 0.0015119291817392248,
+      "wilcoxon_w": 0.0,
+      "wilcoxon_p": 0.0625,
+      "cohens_d": -3.4547287941163543,
+      "mean_diff": -0.08136000000000002,
+      "std_diff": 0.02355032908474952
+    },
+    "er_ace_vs_er": {
+      "paired_t_stat": 7.406513011820585,
+      "paired_t_p": 0.001772871295758181,
+      "wilcoxon_w": 0.0,
+      "wilcoxon_p": 0.0625,
+      "cohens_d": 3.3122933141335063,
+      "mean_diff": 0.16284,
+      "std_diff": 0.04916231280157592
+    },
+    "derpp_vs_er": {
+      "paired_t_stat": 4.398470684835351,
+      "paired_t_p": 0.011705113541077245,
+      "wilcoxon_w": 0.0,
+      "wilcoxon_p": 0.0625,
+      "cohens_d": 1.96705588966638,
+      "mean_diff": 0.08318,
+      "std_diff": 0.0422865463238605
+    },
+    "two_stage_mem_vs_er": {
+      "paired_t_stat": -11.549644273960588,
+      "paired_t_p": 0.0003209799424544948,
+      "wilcoxon_w": 0.0,
+      "wilcoxon_p": 0.0625,
+      "cohens_d": -5.165157942503416,
+      "mean_diff": -0.09742000000000003,
+      "std_diff": 0.01886099149037505
+    },
+    "two_stage_joint_vs_er": {
+      "paired_t_stat": -28.488480457303417,
+      "paired_t_p": 9.034728075941862e-06,
+      "wilcoxon_w": 0.0,
+      "wilcoxon_p": 0.0625,
+      "cohens_d": -12.740435775640949,
+      "mean_diff": -0.08534000000000001,
+      "std_diff": 0.006698358007750854
+    }
+  },
+  "statistical_tests_vs_derpp": {
+    "sequential_vs_derpp": {
+      "paired_t_stat": -8.363858876180082,
+      "paired_t_p": 0.001117453023142026,
+      "wilcoxon_w": 0.0,
+      "wilcoxon_p": 0.0625,
+      "cohens_d": -3.740431400270732,
+      "mean_diff": -0.16454,
+      "std_diff": 0.043989578311231854
+    },
+    "er_vs_derpp": {
+      "paired_t_stat": -4.398470684835351,
+      "paired_t_p": 0.011705113541077245,
+      "wilcoxon_w": 0.0,
+      "wilcoxon_p": 0.0625,
+      "cohens_d": -1.96705588966638,
+      "mean_diff": -0.08318,
+      "std_diff": 0.0422865463238605
+    },
+    "er_ace_vs_derpp": {
+      "paired_t_stat": 4.453013878641208,
+      "paired_t_p": 0.011220588755957762,
+      "wilcoxon_w": 0.0,
+      "wilcoxon_p": 0.0625,
+      "cohens_d": 1.991448347478348,
+      "mean_diff": 0.07966,
+      "std_diff": 0.04000103748654525
+    },
+    "two_stage_mem_vs_derpp": {
+      "paired_t_stat": -8.560770517355408,
+      "paired_t_p": 0.0010223302079300908,
+      "wilcoxon_w": 0.0,
+      "wilcoxon_p": 0.0625,
+      "cohens_d": -3.8284929633165468,
+      "mean_diff": -0.1806,
+      "std_diff": 0.04717260857743613
+    },
+    "two_stage_joint_vs_derpp": {
+      "paired_t_stat": -9.830670380914489,
+      "paired_t_p": 0.0006003967129240948,
+      "wilcoxon_w": 0.0,
+      "wilcoxon_p": 0.0625,
+      "cohens_d": -4.39640944722371,
+      "mean_diff": -0.16852,
+      "std_diff": 0.03833127965513284
+    }
+  }
+}

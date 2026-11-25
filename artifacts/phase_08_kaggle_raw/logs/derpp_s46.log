@@ -1,0 +1,214 @@
+[INFO] 20-Nov-26 19:22:15 - Running Mammoth! on aee10aa607b7. 
+[INFO] 20-Nov-26 19:22:21 - NumExpr defaulting to 4 threads.
+[WARNING] 20-Nov-26 19:22:22 - Error in model tak
+[WARNING] 20-Nov-26 19:22:22 - Please install the CLIP package by running: pip install git+https://github.com/openai/CLIP.git
+[WARNING] 20-Nov-26 19:22:22 - Error in model moe-adapters
+[WARNING] 20-Nov-26 19:22:22 - [Errno 2] No such file or directory: '/kaggle/working/vendor/mammoth/models/moe_adapters_utils/bpe_simple_vocab_16e6.txt.gz'
+[WARNING] 20-Nov-26 19:22:22 - Error in model first-stage-starprompt
+[WARNING] 20-Nov-26 19:22:22 - Please install the CLIP package by running: pip install git+https://github.com/openai/CLIP.git (requires also `huggingface-hub`)
+[WARNING] 20-Nov-26 19:22:22 - Error in model icarl-casper
+[WARNING] 20-Nov-26 19:22:22 - No module named 'xitorch'
+[WARNING] 20-Nov-26 19:22:22 - Error in model starprompt
+[WARNING] 20-Nov-26 19:22:22 - Error in model lws
+[WARNING] 20-Nov-26 19:22:22 - kmeans_pytorch not installed. Please run `pip install kmeans-pytorch`.
+[WARNING] 20-Nov-26 19:22:22 - Error in model derpp-casper
+[WARNING] 20-Nov-26 19:22:23 - Error in model second-stage-starprompt
+[WARNING] 20-Nov-26 19:22:23 - Error in model clip
+[WARNING] 20-Nov-26 19:22:23 - Error in model xder-rpc-casper
+[WARNING] 20-Nov-26 19:22:23 - Error in model zscl
+[WARNING] 20-Nov-26 19:22:23 - [Errno 2] No such file or directory: '/kaggle/working/vendor/mammoth/models/zscl_utils/clip/bpe_simple_vocab_16e6.txt.gz'
+[WARNING] 20-Nov-26 19:22:23 - Error in model er-ace-casper
+[WARNING] 20-Nov-26 19:22:23 - Error in model attriclip
+[WARNING] 20-Nov-26 19:22:23 - [Errno 2] No such file or directory: '/kaggle/working/vendor/mammoth/models/attriclip_utils/clip/bpe_simple_vocab_16e6.txt.gz'
+[WARNING] 20-Nov-26 19:22:23 - Error in model cgil
+[WARNING] 20-Nov-26 19:22:23 - No backbone specified. Using default backbone (set by the dataset).
+[WARNING] 20-Nov-26 19:22:23 - No default configuration found in models/config/derpp.yaml.
+[ERROR] 20-Nov-26 19:22:23 - Could not retrieve git hash.
+[INFO] 20-Nov-26 19:22:23 - 
+╔═══════════════════════ CONFIGURATION ═══════════════════════╗
+║ Basic arguments:
+║   • backbone: resnet18
+║   • dataset: seq-cifar10
+║   • load_best_args: False
+║   • model: derpp
+║
+║ Configuration arguments:
+║   • model_config: default
+║
+║ Model-specific arguments:
+║   • alpha: 0.300000
+║   • beta: 0.500000
+║   • buffer_size: 500
+║
+║ Dataset arguments:
+║   • transform_type: weak
+║
+║ Backbone arguments:
+║   • num_filters: 64
+║
+║ Management arguments:
+║   • base_path: data/
+║   • checkpoint_path: ./checkpoints/
+║   • code_optimization: 1
+║   • debug_mode: False
+║   • disable_log: False
+║   • distributed: no
+║   • enable_other_metrics: False
+║   • inference_only: False
+║   • non_verbose: True
+║   • num_workers: 2
+║   • permute_classes: False
+║   • results_path: results/
+║   • save_after_interrupt: True
+║   • save_checkpoint_mode: safe
+║   • seed: 46
+║
+║ Wandb arguments:
+║
+║ Experiment arguments:
+║   • batch_size: 64
+║   • eval_future: False
+║   • joint: 0
+║   • label_perc: 1.000000
+║   • label_perc_by_class: 1.000000
+║   • lr: 0.100000
+║
+║ Validation and fitting arguments:
+║   • early_stopping_epsilon: 0.000001
+║   • early_stopping_freq: 1
+║   • early_stopping_metric: loss
+║   • early_stopping_patience: 5
+║   • fitting_mode: epochs
+║   • n_epochs: 10
+║   • validation_mode: current
+║
+║ Optimizer and learning rate scheduler arguments:
+║   • drop_last: False
+║   • lr_milestones: []
+║   • optim_mom: 0.000000
+║   • optim_nesterov: False
+║   • optim_wd: 0.000000
+║   • optimizer: sgd
+║   • sched_multistep_lr_gamma: 0.100000
+║   • scheduler_mode: epoch
+║
+║ Noise arguments:
+║   • cache_path_noisy_labels: noisy_labels
+║   • disable_noisy_labels_cache: False
+║   • noise_rate: 0.000000
+║   • noise_type: symmetric
+║
+╚════════════════════════════════════════════════════════════╝
+[INFO] 20-Nov-26 19:22:23 - Using device cuda:0
+[INFO] 20-Nov-26 19:22:23 - Code_optimization is set to 1
+[INFO] 20-Nov-26 19:22:23 - Using high precision for matmul.
+[INFO] 20-Nov-26 19:22:23 - `wandb_entity` and `wandb_project` not set. Disabling wandb.
+[INFO] 20-Nov-26 19:22:23 - Using backbone: resnet18
+[INFO] 20-Nov-26 19:22:23 - Using ResNet as backbone
+[INFO] 20-Nov-26 19:22:23 - Current working directory: /kaggle/working/vendor/mammoth.
+[INFO] 20-Nov-26 19:22:23 - Main process PID: 16957
+[INFO] 20-Nov-26 19:22:25 - Using 2 workers for the dataloader.
+[INFO] 20-Nov-26 19:22:25 - Using 2 workers for the dataloader.
+[INFO] 20-Nov-26 19:22:25 - Task 1
+STOP ITERATION
+STOP ITERATION
+STOP ITERATION
+STOP ITERATION
+STOP ITERATION
+STOP ITERATION
+STOP ITERATION
+STOP ITERATION
+STOP ITERATION
+STOP ITERATION
+Accuracy for 1 task(s): 	 [Class-IL]: 92.75 % 	 [Task-IL]: 92.75 %
+[INFO] 20-Nov-26 19:26:56 - Accuracy for 1 task(s): 	 [Class-IL]: 92.75 % 	 [Task-IL]: 92.75 %
+	Raw accuracy values: Class-IL [92.75] | Task-IL [92.75]
+[INFO] 20-Nov-26 19:26:56 - 	Raw accuracy values: Class-IL [92.75] | Task-IL [92.75]
+
+
+[INFO] 20-Nov-26 19:26:58 - Using 2 workers for the dataloader.
+[INFO] 20-Nov-26 19:26:58 - Using 2 workers for the dataloader.
+[INFO] 20-Nov-26 19:26:58 - Task 2
+STOP ITERATION
+STOP ITERATION
+STOP ITERATION
+STOP ITERATION
+STOP ITERATION
+STOP ITERATION
+STOP ITERATION
+STOP ITERATION
+STOP ITERATION
+STOP ITERATION
+Accuracy for 2 task(s): 	 [Class-IL]: 74.05 % 	 [Task-IL]: 83.75 %
+[INFO] 20-Nov-26 19:31:31 - Accuracy for 2 task(s): 	 [Class-IL]: 74.05 % 	 [Task-IL]: 83.75 %
+	Raw accuracy values: Class-IL [82.85, 65.25] | Task-IL [88.6, 78.9]
+[INFO] 20-Nov-26 19:31:31 - 	Raw accuracy values: Class-IL [82.85, 65.25] | Task-IL [88.6, 78.9]
+
+
+[INFO] 20-Nov-26 19:31:33 - Using 2 workers for the dataloader.
+[INFO] 20-Nov-26 19:31:33 - Using 2 workers for the dataloader.
+[INFO] 20-Nov-26 19:31:33 - Task 3
+STOP ITERATION
+STOP ITERATION
+STOP ITERATION
+STOP ITERATION
+STOP ITERATION
+STOP ITERATION
+STOP ITERATION
+STOP ITERATION
+STOP ITERATION
+STOP ITERATION
+Accuracy for 3 task(s): 	 [Class-IL]: 61.77 % 	 [Task-IL]: 83.83 %
+[INFO] 20-Nov-26 19:36:06 - Accuracy for 3 task(s): 	 [Class-IL]: 61.77 % 	 [Task-IL]: 83.83 %
+	Raw accuracy values: Class-IL [80.60000000000001, 42.05, 62.64999999999999] | Task-IL [91.2, 77.7, 82.6]
+[INFO] 20-Nov-26 19:36:06 - 	Raw accuracy values: Class-IL [80.60000000000001, 42.05, 62.64999999999999] | Task-IL [91.2, 77.7, 82.6]
+
+
+[INFO] 20-Nov-26 19:36:07 - Using 2 workers for the dataloader.
+[INFO] 20-Nov-26 19:36:07 - Using 2 workers for the dataloader.
+[INFO] 20-Nov-26 19:36:08 - Task 4
+STOP ITERATION
+STOP ITERATION
+STOP ITERATION
+STOP ITERATION
+STOP ITERATION
+STOP ITERATION
+STOP ITERATION
+STOP ITERATION
+STOP ITERATION
+STOP ITERATION
+Accuracy for 4 task(s): 	 [Class-IL]: 51.61 % 	 [Task-IL]: 84.48 %
+[INFO] 20-Nov-26 19:40:42 - Accuracy for 4 task(s): 	 [Class-IL]: 51.61 % 	 [Task-IL]: 84.48 %
+	Raw accuracy values: Class-IL [73.4, 39.2, 18.05, 75.8] | Task-IL [89.45, 73.5, 83.6, 91.35]
+[INFO] 20-Nov-26 19:40:42 - 	Raw accuracy values: Class-IL [73.4, 39.2, 18.05, 75.8] | Task-IL [89.45, 73.5, 83.6, 91.35]
+
+
+[INFO] 20-Nov-26 19:40:44 - Using 2 workers for the dataloader.
+[INFO] 20-Nov-26 19:40:44 - Using 2 workers for the dataloader.
+[INFO] 20-Nov-26 19:40:44 - Task 5
+STOP ITERATION
+STOP ITERATION
+STOP ITERATION
+STOP ITERATION
+STOP ITERATION
+STOP ITERATION
+STOP ITERATION
+STOP ITERATION
+STOP ITERATION
+STOP ITERATION
+Accuracy for 5 task(s): 	 [Class-IL]: 54.86 % 	 [Task-IL]: 87.11 %
+[INFO] 20-Nov-26 19:45:20 - Accuracy for 5 task(s): 	 [Class-IL]: 54.86 % 	 [Task-IL]: 87.11 %
+	Raw accuracy values: Class-IL [52.7, 36.5, 42.15, 67.55, 75.4] | Task-IL [89.14999999999999, 76.95, 83.85000000000001, 90.0, 95.6]
+[INFO] 20-Nov-26 19:45:20 - 	Raw accuracy values: Class-IL [52.7, 36.5, 42.15, 67.55, 75.4] | Task-IL [89.14999999999999, 76.95, 83.85000000000001, 90.0, 95.6]
+
+
+[INFO] 20-Nov-26 19:45:20 - System stats:
+[INFO] 20-Nov-26 19:45:20 - 	Initial CPU memory usage: 1102.04 MB
+[INFO] 20-Nov-26 19:45:20 - 	Average CPU memory usage: 3479.25 MB
+[INFO] 20-Nov-26 19:45:20 - 	Final CPU memory usage: 3627.28 MB
+[INFO] 20-Nov-26 19:45:20 - 	Max CPU memory usage: 3627.28 MB
+[INFO] 20-Nov-26 19:45:20 - 	Initial GPU 0 memory usage: 166.00 MB
+[INFO] 20-Nov-26 19:45:20 - 	Average GPU 0 memory usage: 1266.00 MB
+[INFO] 20-Nov-26 19:45:20 - 	Final GPU 0 memory usage: 1266.00 MB
+[INFO] 20-Nov-26 19:45:20 - 	Max GPU 0 memory usage: 1266.00 MB
+[INFO] 20-Nov-26 19:45:20 - Logging results and arguments in data/results/class-il/seq-cifar10/derpp/logs.pyd

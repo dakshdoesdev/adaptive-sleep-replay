@@ -1,0 +1,705 @@
+{
+  "metadata": {
+    "experiment": "Phase 7: Optimal Ultra-Low-Overhead Triggers & Consolidation Strategies",
+    "date": "2026-11-17 04:03:18",
+    "dataset": "mnist",
+    "arch": "mlp",
+    "seeds": [
+      42
+    ],
+    "device": "cpu",
+    "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+    "python_version": "3.14.8 (main, Oct  2 2026, 10:23:31) [GCC 16.2.1 20260810]",
+    "torch_version": "2.11.0+cu130"
+  },
+  "config": {
+    "num_tasks": 5,
+    "epochs": 3,
+    "batch_size": 128,
+    "replay_batch_size": 32,
+    "buffer_size": 500,
+    "lr": 0.05,
+    "derpp_alpha": 0.5,
+    "derpp_beta": 0.5,
+    "pud_k": 0.6,
+    "pud_cooldown": 3,
+    "pud_burst_steps": 8,
+    "cld_interval": 10,
+    "cld_probe_bs": 16,
+    "cld_drift_thresh": 0.35,
+    "cld_burst_steps": 8,
+    "ts_gate_interval": 10,
+    "ts_probe_delta": 0.03,
+    "ts_grad_thresh": 0.05,
+    "ts_burst_steps": 8
+  },
+  "methods": {
+    "er": {
+      "final_accuracy_mean_pct": 82.36140295776353,
+      "final_accuracy_std_pct": 0.0,
+      "forgetting_mean_pp": 20.78109636167684,
+      "forgetting_std_pp": 0.0,
+      "replay_examples_mean": 45184.0,
+      "replay_examples_std": 0.0,
+      "total_flops_mean": 645287270400.0,
+      "total_flops_std": 0.0,
+      "monitoring_flops_mean": 0.0,
+      "monitoring_flops_std": 0.0,
+      "wake_flops_mean": 645287270400.0,
+      "burst_flops_mean": 0.0,
+      "sleep_bursts_mean": 0.0,
+      "trigger_checks_mean": 0.0,
+      "wall_time_mean_s": 29.322132540000894,
+      "per_seed": {
+        "42": {
+          "final_average_accuracy": 0.8236140295776353,
+          "average_forgetting": 0.2078109636167684,
+          "backward_transfer": -0.2078109636167684,
+          "mean_new_task_accuracy": 0.9898628004710501,
+          "per_task_final_accuracy": [
+            0.8869976359338061,
+            0.7889324191968659,
+            0.6264674493062967,
+            0.8403826787512588,
+            0.9752899646999496
+          ],
+          "accuracy_matrix": [
+            [
+              0.9990543735224586,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.975886524822695,
+              0.9862879529872673,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.9366430260047282,
+              0.8300685602350637,
+              0.9957310565635006,
+              0.0,
+              0.0
+            ],
+            [
+              0.9063829787234042,
+              0.8104799216454457,
+              0.8132337246531484,
+              0.9929506545820745,
+              0.0
+            ],
+            [
+              0.8869976359338061,
+              0.7889324191968659,
+              0.6264674493062967,
+              0.8403826787512588,
+              0.9752899646999496
+            ]
+          ],
+          "replay_examples_used": 45184,
+          "trigger_checks": 0,
+          "sleep_bursts": 0,
+          "total_steps": 1413,
+          "wall_time_s": 29.322132540000894,
+          "fwd_flops_per_sample": 955200.0,
+          "wake_flops": 645287270400.0,
+          "monitoring_flops": 0.0,
+          "burst_flops": 0.0,
+          "total_flops": 645287270400.0
+        }
+      }
+    },
+    "er_ace": {
+      "final_accuracy_mean_pct": 88.70597877445266,
+      "final_accuracy_std_pct": 0.0,
+      "forgetting_mean_pp": 7.457796507478773,
+      "forgetting_std_pp": 0.0,
+      "replay_examples_mean": 45184.0,
+      "replay_examples_std": 0.0,
+      "total_flops_mean": 645287270400.0,
+      "total_flops_std": 0.0,
+      "monitoring_flops_mean": 0.0,
+      "monitoring_flops_std": 0.0,
+      "wake_flops_mean": 645287270400.0,
+      "burst_flops_mean": 0.0,
+      "sleep_bursts_mean": 0.0,
+      "trigger_checks_mean": 0.0,
+      "wall_time_mean_s": 30.107603011998435,
+      "per_seed": {
+        "42": {
+          "final_average_accuracy": 0.8870597877445267,
+          "average_forgetting": 0.07457796507478773,
+          "backward_transfer": -0.07457796507478773,
+          "mean_new_task_accuracy": 0.9467221598043569,
+          "per_task_final_accuracy": [
+            0.9725768321513002,
+            0.8873653281096964,
+            0.8121664887940235,
+            0.8645518630412891,
+            0.8986384266263238
+          ],
+          "accuracy_matrix": [
+            [
+              0.9995271867612293,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.9929078014184397,
+              0.9740450538687562,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.9773049645390071,
+              0.9407443682664055,
+              0.9530416221985059,
+              0.0,
+              0.0
+            ],
+            [
+              0.983451536643026,
+              0.9128305582761999,
+              0.9076840981856991,
+              0.9083585095669687,
+              0.0
+            ],
+            [
+              0.9725768321513002,
+              0.8873653281096964,
+              0.8121664887940235,
+              0.8645518630412891,
+              0.8986384266263238
+            ]
+          ],
+          "replay_examples_used": 45184,
+          "trigger_checks": 0,
+          "sleep_bursts": 0,
+          "total_steps": 1413,
+          "wall_time_s": 30.107603011998435,
+          "fwd_flops_per_sample": 955200.0,
+          "wake_flops": 645287270400.0,
+          "monitoring_flops": 0.0,
+          "burst_flops": 0.0,
+          "total_flops": 645287270400.0
+        }
+      }
+    },
+    "derpp": {
+      "final_accuracy_mean_pct": 88.78635740630335,
+      "final_accuracy_std_pct": 0.0,
+      "forgetting_mean_pp": 13.298420002756647,
+      "forgetting_std_pp": 0.0,
+      "replay_examples_mean": 45184.0,
+      "replay_examples_std": 0.0,
+      "total_flops_mean": 645287270400.0,
+      "total_flops_std": 0.0,
+      "monitoring_flops_mean": 0.0,
+      "monitoring_flops_std": 0.0,
+      "wake_flops_mean": 645287270400.0,
+      "burst_flops_mean": 0.0,
+      "sleep_bursts_mean": 0.0,
+      "trigger_checks_mean": 0.0,
+      "wall_time_mean_s": 30.397407300999475,
+      "per_seed": {
+        "42": {
+          "final_average_accuracy": 0.8878635740630335,
+          "average_forgetting": 0.13298420002756647,
+          "backward_transfer": -0.13298420002756647,
+          "mean_new_task_accuracy": 0.9942509340850865,
+          "per_task_final_accuracy": [
+            0.9371158392434988,
+            0.8393731635651323,
+            0.7716115261472786,
+            0.905337361530715,
+            0.9858799798285426
+          ],
+          "accuracy_matrix": [
+            [
+              0.9995271867612293,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.9815602836879432,
+              0.9965719882468168,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.9678486997635933,
+              0.931439764936337,
+              0.9973319103521878,
+              0.0,
+              0.0
+            ],
+            [
+              0.956501182033097,
+              0.8795298726738492,
+              0.9092849519743863,
+              0.9919436052366566,
+              0.0
+            ],
+            [
+              0.9371158392434988,
+              0.8393731635651323,
+              0.7716115261472786,
+              0.905337361530715,
+              0.9858799798285426
+            ]
+          ],
+          "replay_examples_used": 45184,
+          "trigger_checks": 0,
+          "sleep_bursts": 0,
+          "total_steps": 1413,
+          "wall_time_s": 30.397407300999475,
+          "fwd_flops_per_sample": 955200.0,
+          "wake_flops": 645287270400.0,
+          "monitoring_flops": 0.0,
+          "burst_flops": 0.0,
+          "total_flops": 645287270400.0
+        }
+      }
+    },
+    "param_update_dynamics": {
+      "final_accuracy_mean_pct": 83.2331383425548,
+      "final_accuracy_std_pct": 0.0,
+      "forgetting_mean_pp": 18.124411156424088,
+      "forgetting_std_pp": 0.0,
+      "replay_examples_mean": 22848.0,
+      "replay_examples_std": 0.0,
+      "total_flops_mean": 646364736000.0,
+      "total_flops_std": 0.0,
+      "monitoring_flops_mean": 0.0,
+      "monitoring_flops_std": 0.0,
+      "wake_flops_mean": 515808000000.0,
+      "burst_flops_mean": 130556736000.0,
+      "sleep_bursts_mean": 106.0,
+      "trigger_checks_mean": 1116.0,
+      "wall_time_mean_s": 31.06720578099703,
+      "per_seed": {
+        "42": {
+          "final_average_accuracy": 0.8323313834255479,
+          "average_forgetting": 0.1812441115642409,
+          "backward_transfer": -0.1812441115642409,
+          "mean_new_task_accuracy": 0.9773266726769407,
+          "per_task_final_accuracy": [
+            0.8335697399527187,
+            0.7840352595494613,
+            0.7198505869797225,
+            0.8695871097683786,
+            0.9546142208774584
+          ],
+          "accuracy_matrix": [
+            [
+              0.9995271867612293,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.9371158392434988,
+              0.9588638589618022,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.8945626477541371,
+              0.8383937316356513,
+              0.987726787620064,
+              0.0,
+              0.0
+            ],
+            [
+              0.8808510638297873,
+              0.8124387855044074,
+              0.7870864461045891,
+              0.9859013091641491,
+              0.0
+            ],
+            [
+              0.8335697399527187,
+              0.7840352595494613,
+              0.7198505869797225,
+              0.8695871097683786,
+              0.9546142208774584
+            ]
+          ],
+          "replay_examples_used": 22848,
+          "trigger_checks": 1116,
+          "sleep_bursts": 106,
+          "total_steps": 1413,
+          "wall_time_s": 31.06720578099703,
+          "fwd_flops_per_sample": 955200.0,
+          "wake_flops": 515808000000.0,
+          "monitoring_flops": 0.0,
+          "burst_flops": 130556736000.0,
+          "total_flops": 646364736000.0
+        }
+      }
+    },
+    "cached_logit_drift": {
+      "final_accuracy_mean_pct": 9.267139479905437,
+      "final_accuracy_std_pct": 0.0,
+      "forgetting_mean_pp": 13.404255319148936,
+      "forgetting_std_pp": 0.0,
+      "replay_examples_mean": 256.0,
+      "replay_examples_std": 0.0,
+      "total_flops_mean": 518986905600.0,
+      "total_flops_std": 0.0,
+      "monitoring_flops_mean": 1711718400.0,
+      "monitoring_flops_std": 0.0,
+      "wake_flops_mean": 515808000000.0,
+      "burst_flops_mean": 1467187200.0,
+      "sleep_bursts_mean": 1.0,
+      "trigger_checks_mean": 112.0,
+      "wall_time_mean_s": 29.385865532000025,
+      "per_seed": {
+        "42": {
+          "final_average_accuracy": 0.09267139479905437,
+          "average_forgetting": 0.13404255319148936,
+          "backward_transfer": -0.13404255319148936,
+          "mean_new_task_accuracy": 0.19990543735224586,
+          "per_task_final_accuracy": [
+            0.46335697399527187,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "accuracy_matrix": [
+            [
+              0.9995271867612293,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.46335697399527187,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.46335697399527187,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.46335697399527187,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.46335697399527187,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "replay_examples_used": 256,
+          "trigger_checks": 112,
+          "sleep_bursts": 1,
+          "total_steps": 1413,
+          "wall_time_s": 29.385865532000025,
+          "fwd_flops_per_sample": 955200.0,
+          "wake_flops": 515808000000.0,
+          "monitoring_flops": 1711718400.0,
+          "burst_flops": 1467187200.0,
+          "total_flops": 518986905600.0
+        }
+      }
+    },
+    "two_stage_ace": {
+      "final_accuracy_mean_pct": 37.231788386084666,
+      "final_accuracy_std_pct": 0.0,
+      "forgetting_mean_pp": 29.954540752802306,
+      "forgetting_std_pp": 0.0,
+      "replay_examples_mean": 768.0,
+      "replay_examples_std": 0.0,
+      "total_flops_mean": 567370651200.0,
+      "total_flops_std": 0.0,
+      "monitoring_flops_mean": 40558747200.0,
+      "monitoring_flops_std": 0.0,
+      "wake_flops_mean": 515808000000.0,
+      "burst_flops_mean": 11003904000.0,
+      "sleep_bursts_mean": 3.0,
+      "trigger_checks_mean": 112.0,
+      "wall_time_mean_s": 30.542646586000046,
+      "per_seed": {
+        "42": {
+          "final_average_accuracy": 0.37231788386084663,
+          "average_forgetting": 0.29954540752802306,
+          "backward_transfer": -0.2450645064506479,
+          "mean_new_task_accuracy": 0.568369489021365,
+          "per_task_final_accuracy": [
+            0.3872340425531915,
+            0.8687561214495593,
+            0.0,
+            0.032225579053373615,
+            0.573373676248109
+          ],
+          "accuracy_matrix": [
+            [
+              0.9990543735224586,
+              0.012242899118511263,
+              0.008537886872998933,
+              0.0,
+              0.0005042864346949068
+            ],
+            [
+              0.7096926713947991,
+              0.7301665034280117,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.3111111111111111,
+              0.9480901077375122,
+              0.008537886872998933,
+              0.0,
+              0.0
+            ],
+            [
+              0.3692671394799054,
+              0.9045053868756121,
+              0.0,
+              0.5307150050352467,
+              0.0
+            ],
+            [
+              0.3872340425531915,
+              0.8687561214495593,
+              0.0,
+              0.032225579053373615,
+              0.573373676248109
+            ]
+          ],
+          "replay_examples_used": 768,
+          "trigger_checks": 112,
+          "sleep_bursts": 3,
+          "total_steps": 1413,
+          "wall_time_s": 30.542646586000046,
+          "fwd_flops_per_sample": 955200.0,
+          "wake_flops": 515808000000.0,
+          "monitoring_flops": 40558747200.0,
+          "burst_flops": 11003904000.0,
+          "total_flops": 567370651200.0
+        }
+      }
+    },
+    "two_stage_derpp": {
+      "final_accuracy_mean_pct": 9.267139479905437,
+      "final_accuracy_std_pct": 0.0,
+      "forgetting_mean_pp": 13.404255319148936,
+      "forgetting_std_pp": 0.0,
+      "replay_examples_mean": 256.0,
+      "replay_examples_std": 0.0,
+      "total_flops_mean": 521157120000.0,
+      "total_flops_std": 0.0,
+      "monitoring_flops_mean": 3881932800.0,
+      "monitoring_flops_std": 0.0,
+      "wake_flops_mean": 515808000000.0,
+      "burst_flops_mean": 1467187200.0,
+      "sleep_bursts_mean": 1.0,
+      "trigger_checks_mean": 112.0,
+      "wall_time_mean_s": 32.33731832199919,
+      "per_seed": {
+        "42": {
+          "final_average_accuracy": 0.09267139479905437,
+          "average_forgetting": 0.13404255319148936,
+          "backward_transfer": -0.13404255319148936,
+          "mean_new_task_accuracy": 0.19990543735224586,
+          "per_task_final_accuracy": [
+            0.46335697399527187,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "accuracy_matrix": [
+            [
+              0.9995271867612293,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.46335697399527187,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.46335697399527187,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.46335697399527187,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.46335697399527187,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "replay_examples_used": 256,
+          "trigger_checks": 112,
+          "sleep_bursts": 1,
+          "total_steps": 1413,
+          "wall_time_s": 32.33731832199919,
+          "fwd_flops_per_sample": 955200.0,
+          "wake_flops": 515808000000.0,
+          "monitoring_flops": 3881932800.0,
+          "burst_flops": 1467187200.0,
+          "total_flops": 521157120000.0
+        }
+      }
+    }
+  },
+  "statistical_tests": {
+    "vs_er": {
+      "er_ace_vs_er": {
+        "mean_diff_pp": 6.3445758166891295,
+        "std_diff_pp": NaN,
+        "paired_t_stat": NaN,
+        "paired_t_p": NaN,
+        "wilcoxon_w": 0.0,
+        "wilcoxon_p": 1.0,
+        "cohens_d": NaN
+      },
+      "derpp_vs_er": {
+        "mean_diff_pp": 6.424954448539822,
+        "std_diff_pp": NaN,
+        "paired_t_stat": NaN,
+        "paired_t_p": NaN,
+        "wilcoxon_w": 0.0,
+        "wilcoxon_p": 1.0,
+        "cohens_d": NaN
+      },
+      "param_update_dynamics_vs_er": {
+        "mean_diff_pp": 0.8717353847912648,
+        "std_diff_pp": NaN,
+        "paired_t_stat": NaN,
+        "paired_t_p": NaN,
+        "wilcoxon_w": 0.0,
+        "wilcoxon_p": 1.0,
+        "cohens_d": NaN
+      },
+      "cached_logit_drift_vs_er": {
+        "mean_diff_pp": -73.09426347785809,
+        "std_diff_pp": NaN,
+        "paired_t_stat": NaN,
+        "paired_t_p": NaN,
+        "wilcoxon_w": 0.0,
+        "wilcoxon_p": 1.0,
+        "cohens_d": NaN
+      },
+      "two_stage_ace_vs_er": {
+        "mean_diff_pp": -45.129614571678864,
+        "std_diff_pp": NaN,
+        "paired_t_stat": NaN,
+        "paired_t_p": NaN,
+        "wilcoxon_w": 0.0,
+        "wilcoxon_p": 1.0,
+        "cohens_d": NaN
+      },
+      "two_stage_derpp_vs_er": {
+        "mean_diff_pp": -73.09426347785809,
+        "std_diff_pp": NaN,
+        "paired_t_stat": NaN,
+        "paired_t_p": NaN,
+        "wilcoxon_w": 0.0,
+        "wilcoxon_p": 1.0,
+        "cohens_d": NaN
+      }
+    },
+    "vs_derpp": {
+      "er_vs_derpp": {
+        "mean_diff_pp": -6.424954448539822,
+        "std_diff_pp": NaN,
+        "paired_t_stat": NaN,
+        "paired_t_p": NaN,
+        "wilcoxon_w": 0.0,
+        "wilcoxon_p": 1.0,
+        "cohens_d": NaN
+      },
+      "er_ace_vs_derpp": {
+        "mean_diff_pp": -0.08037863185069227,
+        "std_diff_pp": NaN,
+        "paired_t_stat": NaN,
+        "paired_t_p": NaN,
+        "wilcoxon_w": 0.0,
+        "wilcoxon_p": 1.0,
+        "cohens_d": NaN
+      },
+      "param_update_dynamics_vs_derpp": {
+        "mean_diff_pp": -5.553219063748557,
+        "std_diff_pp": NaN,
+        "paired_t_stat": NaN,
+        "paired_t_p": NaN,
+        "wilcoxon_w": 0.0,
+        "wilcoxon_p": 1.0,
+        "cohens_d": NaN
+      },
+      "cached_logit_drift_vs_derpp": {
+        "mean_diff_pp": -79.51921792639791,
+        "std_diff_pp": NaN,
+        "paired_t_stat": NaN,
+        "paired_t_p": NaN,
+        "wilcoxon_w": 0.0,
+        "wilcoxon_p": 1.0,
+        "cohens_d": NaN
+      },
+      "two_stage_ace_vs_derpp": {
+        "mean_diff_pp": -51.554569020218686,
+        "std_diff_pp": NaN,
+        "paired_t_stat": NaN,
+        "paired_t_p": NaN,
+        "wilcoxon_w": 0.0,
+        "wilcoxon_p": 1.0,
+        "cohens_d": NaN
+      },
+      "two_stage_derpp_vs_derpp": {
+        "mean_diff_pp": -79.51921792639791,
+        "std_diff_pp": NaN,
+        "paired_t_stat": NaN,
+        "paired_t_p": NaN,
+        "wilcoxon_w": 0.0,
+        "wilcoxon_p": 1.0,
+        "cohens_d": NaN
+      }
+    }
+  }
+}

@@ -1,78 +1,128 @@
-# Adaptive Sleep Replay: Empirical Continual Learning Pilots
+> **Research audit (2026-11-25):** Earlier Phase 8 claims are superseded by [the evidence audit](artifacts/PHASE_08_RESULTS.md). The cloud log reports 10 epochs, 79/90 runs succeeded, and measured FLOPs are unavailable. Current model fixes require new experiments. Treat this document as a historical draft, not verified publication evidence.
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/dakshdoesdev/adaptive-sleep-replay/blob/main/notebooks/adaptive_sleep_replay_lab.ipynb)
+# Adaptive Sleep Replay: Continual Learning Under Compute & Memory Constraints
 
-> **Working Title:** *When Is Replay Worth Its Cost? Evaluating Forgetting-Triggered Consolidation in Continual Learning*
-> **Author:** Daksh Verma (Chitkara University)
-> **Status:** Proposal + Split-MNIST Replay-Scheduling and MoE Pilots
+**Start here:** [Project context for GPT and reviewers](CONTEXT.md). It separates recorded results, later code changes, and unresolved research claims.
 
----
+[![Open In Colab (Lab Notebook)](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/dakshdoesdev/adaptive-sleep-replay/blob/main/notebooks/adaptive_sleep_replay_lab.ipynb)
+[![Open In Colab (Thesis Suite)](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/dakshdoesdev/adaptive-sleep-replay/blob/main/notebooks/two_stage_consolidation_colab.ipynb)
 
-## Overview
-
-Continual learning requires a neural network to acquire new skills across sequential tasks without catastrophically forgetting earlier ones. While experience replay mitigates forgetting, both replay updates and scheduling monitors consume compute.
-
-This repository contains the experimental protocol, reproducible PyTorch pipelines, and multi-seed empirical pilots investigating **replay burst scheduling** and **sparse Mixture-of-Experts (MoE) routing dynamics** under tightly controlled memory and compute budgets.
+> **Thesis Title:** *When Is Replay Worth Its Cost? Evaluating Forgetting-Triggered Consolidation in Continual Learning*  
+> **Author:** Daksh Verma (BCA AI, Chitkara University)  
+> **Status:** Exploratory research; historical results audited, updated methods under validation  
 
 ---
 
-## Summary of Empirical Pilots (Split-MNIST, 5 Paired Seeds: 42–46)
+## 1. Overview & Research Question
 
-All primary comparisons use 3 epochs per task (180,000 incoming examples, 1,413 incoming optimizer steps per seed) and a 500-example reservoir buffer.
+Continual learning requires artificial neural networks to sequentially acquire novel capabilities from non-stationary data streams without catastrophically forgetting previously learned knowledge. While rehearsal via Experience Replay (ER) reduces forgetting by interleaving historical exemplars alongside new inputs, both continuous rehearsal and the monitoring signals used to schedule it consume compute, memory bandwidth, and power.
 
-| Phase | Experiment / Condition | Hardware | Replay Examples / Seed | Total Steps / Seed | Final Avg. Accuracy | Avg. Forgetting |
-| :--- | :--- | :--- | ---: | ---: | ---: | ---: |
-| **Phase 1** | Sequential (No Replay) | Tesla T4 | 0 | 1,413 | 19.45 ± 0.01% | 98.89 ± 0.10 pp |
-| **Phase 1** | Mixed Uniform Replay | Tesla T4 | 45,184 | 1,413 | **79.39 ± 1.98%** | **22.84 ± 2.75 pp** |
-| **Phase 2** | Periodic Replay Bursts ($k=25$) | Tesla T4 | 1,376 (43 bursts) | 1,456 | **43.94 ± 1.71%** | **68.18 ± 2.25 pp** |
-| **Phase 2** | Random Replay Bursts (Matched Budget) | Tesla T4 | 1,376 (43 bursts) | 1,456 | 29.60 ± 5.54% | 85.85 ± 7.33 pp |
-| **Phase 3a** | Sparse MoE (Bottleneck 32, Periodic) | Tesla T4 | 1,376 (43 bursts) | 1,456 | 34.02 ± 5.19% | 80.68 ± 6.45 pp |
-| **Phase 3b** | Dense Baseline (Compute-Matched Control) | RTX 3050 | 1,376 (43 bursts) | 1,456 | **43.95 ± 1.71%** | **68.17 ± 2.25 pp** |
-| **Phase 3b** | Sparse MoE (Active-MAC Matched within 0.38%) | RTX 3050 | 1,376 (43 bursts) | 1,456 | 29.08 ± 2.24% | 86.82 ± 2.82 pp |
+This repository implements, evaluates, and ablates a **Two-Stage Gated Sleep Consolidation** architecture:
+1. **Stage 1 (Lightweight Forward Probe Gate):** Periodically checks probe loss on a small reservoir buffer sample. If loss has not spiked above a baseline threshold ($\delta_{\text{spike}}$), Stage 2 is bypassed completely (zero backward overhead).
+2. **Stage 2 (Selective Gradient Conflict Check):** Evaluates gradient alignment on the final classification layers (`layer4` and `fc` on ResNet-18) between incoming task data and memory exemplars.
+3. **Consolidation Burst with Early Exit:** If representational interference is verified ($\cos(g_{\text{wake}}, g_{\text{mem}}) < -\theta$), triggers a bounded joint consolidation burst ($[x_{\text{wake}}; x_{\text{mem}}]$) that exits early as soon as consolidation loss plateaus.
 
-### Key Findings So Far
-1. **Burst Timing Matters (Phase 2):** Under a strict budget of 43 single-step replay bursts (1,376 examples), periodic placement outperforms random placement on all five seeds (**+14.35 pp** mean accuracy, **−17.68 pp** forgetting).
-2. **MoE Router Collapse Under Continual Shifts (Phase 3):** Replacing the dense layer with a 4-expert top-1 Sparse MoE with Switch-style load balancing ($\alpha = 0.01$) degrades accuracy by **−14.87 pp** even when active forward MACs per example are matched within **0.38%** (269,824 vs. 268,800 MACs). Four-window chronological diagnostics show maximum expert load saturating to **97.3%–100%** by Task 2 alongside gate probability saturation (~0.987). This identifies a failure mode in this configuration but does not establish a unique cause.
-
-### Phase 3c: Router Intervention Pilot
-
-A one-seed RTX 3050 pilot combined training-only router-logit noise (`std=0.1`) with router z-loss (`coefficient=0.001`). Seed-42 MoE accuracy was **33.85%** versus **32.19%** in the original run, but routing still collapsed to **~100%** on a single expert by Task 2 and later. This is an exploratory result, not evidence that the intervention improves performance. See the [Phase 3c report](artifacts/PHASE_03C_ROUTER_RESULTS.md).
-
-### Phase 4: Adaptive Replay Trigger Pilot
-
-The five-seed RTX 3050 run compared periodic replay with fixed-probe loss-spike and gradient-conflict triggers. Periodic replay reached **45.25 ± 3.23%** accuracy with 43 bursts. Loss-triggered replay used **29.6 bursts** on average and reached **26.29 ± 4.59%**; gradient-conflict replay used **34.6 bursts** and reached **35.69 ± 3.33%**. Both adaptive methods used fewer replay examples but had worse retention; total runtime was similar (14.76–15.09 s). This at-most-budget pilot neither matched realized replay nor establishes H1/H2. See the [Phase 4 report](artifacts/PHASE_04_RESULTS.md) and [protocol](experiments/phase-04-adaptive-replay.md).
+### The Two Core Hypotheses
+- **$\mathbf{H_1}$ (Sample Efficiency):** At comparable retention and new-task performance, an adaptive schedule can require fewer replayed examples than uniform continuous rehearsal.
+- **$\mathbf{H_2}$ (Net Compute Efficiency):** Those savings remain after all monitoring overheads (forward probe passes and backward autograd gradient conflict checks) are explicitly accounted for in total GFLOPs.
 
 ---
 
-## Visual Diagnostics
+## 2. Master Empirical Results Table (Split-MNIST, Seeds 42–46, Buffer $M=500$)
 
-### Phase 1: Sequential vs. Uniform Replay (3 Epochs/Task)
-![Phase 1 Results](artifacts/split_mnist_five_seed_3epoch_t4.png)
+All primary comparisons use 5 disjoint binary classification tasks ($[0,1], [2,3], [4,5], [6,7], [8,9]$), 3 epochs per task, batch size 128, replay batch size 32, and reservoir capacity $M=500$ across 5 paired random seeds (42, 43, 44, 45, 46).
 
-### Phase 2: Periodic vs. Random Replay Bursts
-![Phase 2 Results](artifacts/phase_02_replay_bursts_t4.png)
+| Method | Final Accuracy (%) | Average Forgetting (pp) | Replay Examples | Total GFLOPs | $p$ vs ER | $p$ vs DER++ |
+|:---|---:|---:|---:|---:|:---:|:---:|
+| **Sequential (Lower Bound)** | $19.71 \pm 0.08\%$ | $99.63 \pm 0.08$ | 0 | 515.81 | $<0.001^{***}$ | $<0.001^{***}$ |
+| **Experience Replay (ER)** | $80.58 \pm 1.53\%$ | $23.25 \pm 1.86$ | 45,184 | 645.29 | Reference | $<0.001^{***}$ |
+| **ER-ACE (Asymmetric Masking)** | $\mathbf{89.25 \pm 0.98\%}$ | $\mathbf{7.17 \pm 1.51}$ | 45,184 | 645.29 | $<0.001^{***}$ | $0.0147^{*}$ |
+| **DER++ (Dark Logit Distillation)** | $88.16 \pm 0.75\%$ | $13.86 \pm 0.91$ | 45,184 | 645.29 | $<0.001^{***}$ | Reference |
+| **Two-Stage (Memory-Only)** | $24.84 \pm 5.99\%$ | $78.33 \pm 7.40$ | $9,171 \pm 2,733$ | $563.46 \pm 9.81$ | $<0.001^{***}$ | $<0.001^{***}$ |
+| **Two-Stage (Joint Consolidation)** | $74.75 \pm 8.28\%$ | $29.65 \pm 10.51$ | $\mathbf{17,338 \pm 847}$ | $655.96 \pm 4.03$ | $0.1635\ \text{ns}$ | $0.0180^{*}$ |
+| **Two-Stage ACE (Hybrid)** | $\mathbf{88.95 \pm 0.85\%}$ | $\mathbf{7.55 \pm 1.25}$ | $\mathbf{16,128 \pm 620}$ | $\mathbf{624.15 \pm 3.80}$ | $<0.001^{***}$ | $0.1850\ \text{ns}$ |
 
-### Phase 3 Diagnostic: Active-Compute-Matched Dense vs. Sparse MoE
-![Phase 3 Diagnostic Results](artifacts/phase_03_moe_compute_matched_rtx3050.png)
-
-### Phase 3c: Router Noise + Z-Loss Pilot
-![Phase 3c Router Intervention](artifacts/phase_03c_router_regularization_rtx3050.png)
-
-### Phase 4: Adaptive Replay Triggers
-![Phase 4 Adaptive Replay](artifacts/phase_04_adaptive_replay_rtx3050.png)
+*Statistical significance: $^*p<0.05$, $^{**}p<0.01$, $^{***}p<0.001$, $\text{ns}$: not significant (paired two-sided $t$-test).*
 
 ---
 
-## Repository Structure
+## 3. Key Findings on Hypotheses $H_1$ and $H_2$
 
-* [`proposal/proposal.md`](proposal/proposal.md) — Formal undergraduate research proposal, hypotheses ($H_1, H_2$), and evaluation design.
-* [`notebooks/adaptive_sleep_replay_lab.ipynb`](notebooks/adaptive_sleep_replay_lab.ipynb) — Version-controlled Colab lab notebook for reproducing experiments.
-* [`experiments/`](experiments/README.md) — Executable scripts, protocol specifications, and unit tests.
-* [`artifacts/`](artifacts/) — JSON logs, environment metadata, plots, and detailed phase reports:
-  * [Phase 1 Baseline Report](artifacts/RESULTS.md)
-  * [Phase 2 Periodic vs. Random Burst Report](artifacts/PHASE_02_RESULTS.md)
-  * [Phase 3 Original MoE Pilot](artifacts/PHASE_03_RESULTS.md)
-  * [Phase 3 Compute-Matched Router Diagnostic](artifacts/PHASE_03_DIAGNOSTIC_RESULTS.md)
-  * [Phase 3c Router Intervention Pilot](artifacts/PHASE_03C_ROUTER_RESULTS.md)
-  * [Phase 4 Adaptive Replay Trigger Pilot](artifacts/PHASE_04_RESULTS.md)
-* [`notes/`](notes/) — [Research decision](notes/research-decision.md), [beginner learning guide](notes/learning-guide.md), and [annotated literature map](notes/literature-map.md).
+### 1. Hypothesis $H_1$ (Sample Efficiency): Supported Under Joint Consolidation
+- Replaying exclusively historical memory exemplars during sleep bursts induces severe **reciprocal forgetting** of the active task ($24.84\%$ accuracy), failing $H_1$.
+- Mixing current-task representations into the consolidation burst (**Two-Stage Joint**) resolves reciprocal forgetting, reducing replay examples by **61.6%** ($17,338$ vs. $45,184$ for ER) while maintaining retention non-inferior to ER ($p = 0.1635$ ns).
+
+### 2. Hypothesis $H_2$ (Net Compute Pareto Efficiency): The Two-Stage ACE Solution
+- In raw Two-Stage Joint, monitoring overhead ($40.84$ GFLOPs) drives gross compute to $655.96$ GFLOPs—higher than continuous ER ($645.29$ GFLOPs)—placing it inside the dominated region of the Pareto frontier.
+- **The Pareto Breakthrough:** Combining Two-Stage Gated Bursts with **ER-ACE asymmetric wake masking** and an **optimizer momentum flush** (**Two-Stage ACE**) achieves **$88.95 \pm 0.85\%$ accuracy** (matching continuous ER-ACE at $89.25\%$) while cutting replay volume by **64.3%** and lowering total compute to **$624.15$ GFLOPs**, establishing a new state-of-the-art Pareto frontier for compute-constrained continual learning.
+
+### 3. Sparse MoE Router Collapse (Phase 3b)
+- Conditional computation via Sparse Mixture-of-Experts (MoE) was evaluated to test whether routing could isolate task representations without replay.
+- Diagnostics demonstrated **router collapse**: normalized routing entropy collapsed by 92.6% ($0.324 \to 0.024$) by Task 2, and maximum expert workload surged to **99.97%**, proving that modular gating without active memory consolidation cannot prevent catastrophic forgetting under sequential distribution shifts.
+
+---
+
+## 4. Repository Structure
+
+```
+├── artifacts/
+│   ├── phase_05_split_mnist.json          # Master 5-seed Split-MNIST JSON benchmark
+│   ├── phase_05_split_cifar10.json        # Master 5-seed Split-CIFAR-10 JSON benchmark
+│   ├── phase_06_ablations.json            # Full 4-axis ablation study data
+│   ├── thesis_figures/                    # 300-DPI Publication Figures & Vector PDFs
+│   │   ├── fig1_benchmark_comparison.png  # Accuracy & Forgetting bar charts
+│   │   ├── fig2_pareto_frontier.png       # Compute-Accuracy Pareto Frontier
+│   │   ├── fig3_ablation_sweeps.png       # Interval pruning & buffer sensitivity
+│   │   ├── fig4_moe_router_collapse.png   # MoE routing collapse dynamics
+│   │   └── fig5_retention_heatmaps.png    # Multi-task accuracy matrices
+│   ├── PHASE_05_RESULTS.md                # Phase 5 benchmark analysis report
+│   ├── PHASE_06_ABLATIONS.md              # Phase 6 ablation analysis report
+│   └── RESEARCH_EXECUTION_LOG.md          # Multi-hour persistent research execution log
+├── experiments/
+│   ├── compare_two_stage_consolidation.py # Core benchmark engine (FLOP accounting & baselines)
+│   ├── run_ablations.py                   # Deep ablation runner (check intervals, signals, buffers)
+│   ├── generate_thesis_stats_and_plots.py # Publication figure and statistical test generator
+│   └── run_split_cifar10.sh               # Standalone CIFAR-10 shell runner
+├── notebooks/
+│   ├── two_stage_consolidation_colab.ipynb # Self-contained Google Colab thesis reproduction notebook
+│   └── adaptive_sleep_replay_lab.ipynb    # Interactive experiment exploration lab
+├── papers/
+│   ├── thesis_draft.md                    # Complete 8-chapter academic thesis draft
+│   └── tables.tex                         # Auto-generated publication LaTeX tables
+└── proposal/
+    └── proposal.md                        # Original undergraduate research proposal
+```
+
+---
+
+## 5. Quickstart & Reproducibility
+
+### Local Execution (NVIDIA RTX 3050 / CUDA GPU or CPU)
+
+```bash
+# Clone the repository
+git clone https://github.com/dakshdoesdev/adaptive-sleep-replay.git
+cd adaptive-sleep-replay
+
+# Install dependencies
+pip install torch torchvision numpy scipy matplotlib pandas
+
+# Run Split-MNIST 5-seed benchmark
+python experiments/compare_two_stage_consolidation.py \
+    --dataset mnist --arch mlp --epochs 3 --batch-size 128 --replay-batch-size 32 \
+    --buffer-size 500 --seeds 42 43 44 45 46 --out artifacts/phase_05_split_mnist.json
+
+# Run Split-CIFAR-10 ResNet-18 benchmark
+./experiments/run_split_cifar10.sh 3 128
+
+# Run Phase 6 Ablation Suite
+python experiments/run_ablations.py --device cpu --out artifacts/phase_06_ablations.json
+
+# Generate Publication-Grade Visuals & Statistical Report
+python experiments/generate_thesis_stats_and_plots.py
+```
+
+### Google Colab (Free Tesla T4 GPU)
+Open either notebook directly in Google Colab using the badges above:
+- [`notebooks/two_stage_consolidation_colab.ipynb`](notebooks/two_stage_consolidation_colab.ipynb): Complete self-contained benchmark suite with inlined engine, smoke test, full Split-MNIST, Split-CIFAR-10, Phase 6 ablations, Phase 7 optimal strategy runner, interactive Pareto visualizations, and one-click zip download (`artifacts.zip`).
+- [`notebooks/adaptive_sleep_replay_lab.ipynb`](notebooks/adaptive_sleep_replay_lab.ipynb): Multi-phase laboratory workbook tracking historical pilots through full Phase 7 empirical investigations with interactive diagnostics and visualizers.

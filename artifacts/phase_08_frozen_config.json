@@ -1,0 +1,181 @@
+{
+  "project": "adaptive-sleep-replay",
+  "author": "Daksh Verma (Roll No. 2610997633, BCA AI, Chitkara University)",
+  "benchmark_framework": "aimagelab/mammoth (verbatim upstream)",
+  "frozen_timestamp": "2026-11-17T11:58:30+05:30",
+  "status": "FROZEN_BEFORE_TEST_SEEDS",
+  "dataset": {
+    "name": "seq-cifar10",
+    "n_tasks": 5,
+    "classes_per_task": 2,
+    "total_classes": 10,
+    "setting": "class-il",
+    "input_shape": [3, 32, 32],
+    "transforms": "Mammoth default seq-cifar10 (RandomCrop(32, padding=4), RandomHorizontalFlip, Normalize)"
+  },
+  "backbone": {
+    "model": "resnet18",
+    "pretrained": false,
+    "num_classes": 10,
+    "parameters": 11173962
+  },
+  "training_protocol": {
+    "n_epochs": 50,
+    "batch_size": 32,
+    "buffer_size": 500,
+    "optimizer": "sgd",
+    "lr": 0.1,
+    "momentum": 0.9,
+    "weight_decay": 0.0005,
+    "nesterov": false
+  },
+  "evaluation_protocol": {
+    "frequency": "end_of_task",
+    "metrics": [
+      "final_class_il_accuracy",
+      "final_task_il_accuracy",
+      "catastrophic_forgetting",
+      "replay_sample_count",
+      "gross_gflops"
+    ],
+    "seeds": {
+      "dev_seeds": [42, 43, 44, 45, 46],
+      "test_seeds": [47, 48, 49, 50, 51],
+      "total_seeds": 10,
+      "statistical_tests": [
+        "paired_t_test_df9",
+        "wilcoxon_signed_rank_n10",
+        "cohens_dz",
+        "bootstrap_ci_95"
+      ]
+    }
+  },
+  "methods": {
+    "sgd": {
+      "description": "Lower bound naive sequential fine-tuning with no rehearsal memory",
+      "args": {
+        "model": "sgd"
+      }
+    },
+    "er": {
+      "description": "Standard Experience Replay with uniform continuous rehearsal",
+      "args": {
+        "model": "er",
+        "buffer_size": 500,
+        "minibatch_size": 32
+      }
+    },
+    "er_ace": {
+      "description": "ER with Asymmetric Cross-Entropy representation masking",
+      "args": {
+        "model": "er_ace",
+        "buffer_size": 500,
+        "minibatch_size": 32
+      }
+    },
+    "derpp": {
+      "description": "Dark Experience Replay++ with logit distillation and cross-entropy",
+      "args": {
+        "model": "derpp",
+        "buffer_size": 500,
+        "minibatch_size": 32,
+        "alpha": 0.3,
+        "beta": 0.5
+      }
+    },
+    "gdumb": {
+      "description": "Greedy Sampler and Dumb Learner baseline",
+      "args": {
+        "model": "gdumb",
+        "buffer_size": 500,
+        "minibatch_size": 32,
+        "fitting_epochs": 256,
+        "max_iter": 1000
+      }
+    },
+    "two_stage_pud": {
+      "description": "Proposed Zero-FLOP Parameter Update Dynamics gated consolidation",
+      "args": {
+        "model": "two_stage_pud",
+        "buffer_size": 500,
+        "trigger_type": "pud",
+        "pud_factor": 1.2,
+        "burst_steps": 4,
+        "burst_batch_size": 32,
+        "sleep_lr": 0.01,
+        "monitoring_flops": 0.0
+      }
+    },
+    "two_stage_cld": {
+      "description": "Proposed Cached Logit Drift micro-probe gated consolidation",
+      "args": {
+        "model": "two_stage_cld",
+        "buffer_size": 500,
+        "trigger_type": "cld",
+        "cld_threshold": 0.99,
+        "gate_interval": 10,
+        "probe_batch_size": 16,
+        "burst_steps": 4,
+        "burst_batch_size": 32,
+        "sleep_lr": 0.01
+      }
+    },
+    "two_stage_joint": {
+      "description": "Classical two-stage gating (loss probe + gradient conflict) with joint consolidation burst",
+      "args": {
+        "model": "two_stage_joint",
+        "buffer_size": 500,
+        "trigger_type": "two_stage_joint",
+        "gate_interval": 10,
+        "loss_threshold": 1.1,
+        "grad_cos_threshold": -0.05,
+        "probe_batch_size": 16,
+        "burst_steps": 4,
+        "burst_batch_size": 32,
+        "sleep_lr": 0.01
+      }
+    },
+    "two_stage_mem": {
+      "description": "Classical two-stage gating with memory-only burst (Reciprocal Forgetting negative-result arm)",
+      "args": {
+        "model": "two_stage_mem",
+        "buffer_size": 500,
+        "trigger_type": "two_stage_mem",
+        "gate_interval": 10,
+        "loss_threshold": 1.1,
+        "grad_cos_threshold": -0.05,
+        "probe_batch_size": 16,
+        "burst_steps": 4,
+        "burst_batch_size": 32,
+        "sleep_lr": 0.01
+      }
+    },
+    "periodic_matched": {
+      "description": "Non-adaptive periodic rehearsal control matched to adaptive sample count",
+      "args": {
+        "model": "periodic_matched",
+        "buffer_size": 500,
+        "trigger_type": "periodic_matched",
+        "periodic_interval": 20,
+        "burst_steps": 4,
+        "burst_batch_size": 32,
+        "sleep_lr": 0.01,
+        "monitoring_flops": 0.0
+      }
+    },
+    "periodic_gflop_matched": {
+      "description": "Non-adaptive periodic rehearsal control matched to adaptive GFLOPs",
+      "args": {
+        "model": "periodic_gflop_matched",
+        "buffer_size": 500,
+        "trigger_type": "periodic_gflop_matched",
+        "periodic_interval_flops": 18,
+        "burst_steps": 4,
+        "burst_batch_size": 32,
+        "sleep_lr": 0.01,
+        "monitoring_flops": 0.0
+      }
+    }
+  },
+  "mir_omission_note": "Maximally Interfered Retrieval (MIR) is not present in official aimagelab/mammoth upstream codebase. Documented in PHASE_08_RESULTS.md to preserve verbatim comparability with upstream."
+}

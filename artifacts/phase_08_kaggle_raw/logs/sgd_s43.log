@@ -1,0 +1,72 @@
+[INFO] 20-Nov-26 20:34:44 - Running Mammoth! on aee10aa607b7. 
+[INFO] 20-Nov-26 20:34:52 - NumExpr defaulting to 4 threads.
+[WARNING] 20-Nov-26 20:34:54 - Error in model tak
+[WARNING] 20-Nov-26 20:34:54 - Please install the CLIP package by running: pip install git+https://github.com/openai/CLIP.git
+[WARNING] 20-Nov-26 20:34:55 - Error in model moe-adapters
+[WARNING] 20-Nov-26 20:34:55 - [Errno 2] No such file or directory: '/kaggle/working/vendor/mammoth/models/moe_adapters_utils/bpe_simple_vocab_16e6.txt.gz'
+[WARNING] 20-Nov-26 20:34:55 - Error in model first-stage-starprompt
+[WARNING] 20-Nov-26 20:34:55 - Please install the CLIP package by running: pip install git+https://github.com/openai/CLIP.git (requires also `huggingface-hub`)
+[WARNING] 20-Nov-26 20:34:55 - Error in model icarl-casper
+[WARNING] 20-Nov-26 20:34:55 - No module named 'xitorch'
+[WARNING] 20-Nov-26 20:34:55 - Error in model starprompt
+[WARNING] 20-Nov-26 20:34:55 - Error in model lws
+[WARNING] 20-Nov-26 20:34:55 - kmeans_pytorch not installed. Please run `pip install kmeans-pytorch`.
+[WARNING] 20-Nov-26 20:34:55 - Error in model derpp-casper
+[WARNING] 20-Nov-26 20:34:55 - Error in model second-stage-starprompt
+[WARNING] 20-Nov-26 20:34:55 - Error in model clip
+[WARNING] 20-Nov-26 20:34:55 - Error in model xder-rpc-casper
+[WARNING] 20-Nov-26 20:34:55 - Error in model zscl
+[WARNING] 20-Nov-26 20:34:55 - [Errno 2] No such file or directory: '/kaggle/working/vendor/mammoth/models/zscl_utils/clip/bpe_simple_vocab_16e6.txt.gz'
+[WARNING] 20-Nov-26 20:34:55 - Error in model er-ace-casper
+[WARNING] 20-Nov-26 20:34:55 - Error in model attriclip
+[WARNING] 20-Nov-26 20:34:55 - [Errno 2] No such file or directory: '/kaggle/working/vendor/mammoth/models/attriclip_utils/clip/bpe_simple_vocab_16e6.txt.gz'
+[WARNING] 20-Nov-26 20:34:55 - Error in model cgil
+[WARNING] 20-Nov-26 20:34:55 - No backbone specified. Using default backbone (set by the dataset).
+[INFO] 20-Nov-26 20:34:55 - Trying to load default configuration for model sgd but no configuration file found in None.
+usage: main.py [--loadcheck LOADCHECK]
+               [--dataset {seq-eurosat-rgb,seq-cifar10-224-rs,seq-dtd,perm-mnist,mnist-360,seq-imagenet-r,seq-resisc45,seq-gtsrb,seq-isic,seq-sun397,seq-mit67,seq-cub200,seq-cub200-rs,seq-tinyimg,seq-tinyimg-r,seq-cars196,seq-mnist-224,seq-svhn,seq-8vision,seq-cropdisease,seq-cifar10,seq-chestx,seq-cifar100-224,seq-mnist,rot-mnist,seq-cifar10-224,seq-cifar100,seq-cifar100-224-rs,seq-celeba}]
+               [--model {tak,llava,agem,idefics,ranpac,xder-rpc,slca,er,xder-rpc-star,icarl-cscct,rpc,gdumb-lider,mer,second-order,moe-adapters,icarl,xder-ce,dualprompt,first-stage-starprompt,pnn,dap,gdumb,lwf,er-ace-cscct,er-ace-star,derpp-cscct,coda-prompt,lwf-mc,er-ace-lider,joint-gcl,der,icarl-lider,icarl-casper,l2p,cnll,joint,hal,er-star,lucir,puridiver,xder,starprompt,gss,fdr,er-ace-tricks,derpp-star,twf,gem,derpp-lider,bic,agem-r,xder-rpc-cscct,er-ace,lws,sgd,er-tricks,er-ace-aer-abs,two-stage-base,two-stage-pud,two-stage-cld,two-stage-joint,two-stage-mem,periodic-matched,periodic-gflop-matched,si,derpp-casper,spr,second-stage-starprompt,derpp,clip,ccic,xder-rpc-casper,zscl,er-ace-casper,attriclip,ewc-on,cgil}]
+               [--backbone {mnistmlp,mnistmlp-pnn,efficientnet,preact-resnet18,resnet18,resnet18-7x7-pt,reduced-resnet18,resnet34,resnet18-spr,resnet18-pnn,resnet32,vit,resnet50,resnet50-pt}]
+               [--load_best_args]
+               [--dataset_config {online,er_ace,test,cnll,default}]
+               [--model_config MODEL_CONFIG] [-h]
+               [--transform_type TRANSFORM_TYPE] [--num_classes NUM_CLASSES]
+               [--num_filters NUM_FILTERS] [--seed SEED]
+               [--permute_classes PERMUTE_CLASSES] [--base_path BASE_PATH]
+               [--checkpoint_path CHECKPOINT_PATH]
+               [--results_path RESULTS_PATH] [--device DEVICE] [--notes NOTES]
+               [--eval_epochs EVAL_EPOCHS] [--non_verbose NON_VERBOSE]
+               [--disable_log DISABLE_LOG] [--num_workers NUM_WORKERS]
+               [--enable_other_metrics ENABLE_OTHER_METRICS]
+               [--debug_mode DEBUG_MODE] [--inference_only INFERENCE_ONLY]
+               [-O {0,1,2,3}] [--distributed {no,dp,ddp}]
+               [--savecheck {last,task}]
+               [--save_checkpoint_mode {old_pickle,safe}]
+               [--ckpt_name CKPT_NAME] [--start_from START_FROM]
+               [--stop_after STOP_AFTER]
+               [--save_after_interrupt SAVE_AFTER_INTERRUPT]
+               [--wandb_name WANDB_NAME] [--wandb_entity WANDB_ENTITY]
+               [--wandb_project WANDB_PROJECT] --lr LR
+               [--batch_size BATCH_SIZE] [--label_perc_by_task LABEL_PERC]
+               [--label_perc_by_class LABEL_PERC_BY_CLASS] [--joint {0,1}]
+               [--eval_future EVAL_FUTURE]
+               [--custom_task_order CUSTOM_TASK_ORDER]
+               [--custom_class_order CUSTOM_CLASS_ORDER]
+               [--validation VALIDATION]
+               [--validation_mode {complete,current}]
+               [--fitting_mode {epochs,iters,time,early_stopping}]
+               [--early_stopping_patience EARLY_STOPPING_PATIENCE]
+               [--early_stopping_metric {loss,accuracy}]
+               [--early_stopping_freq EARLY_STOPPING_FREQ]
+               [--early_stopping_epsilon EARLY_STOPPING_EPSILON]
+               [--n_epochs N_EPOCHS] [--n_iters N_ITERS]
+               [--optimizer {sgd,adam,adamw}] [--optim_wd OPTIM_WD]
+               [--optim_mom OPTIM_MOM] [--optim_nesterov OPTIM_NESTEROV]
+               [--drop_last DROP_LAST] [--lr_scheduler LR_SCHEDULER]
+               [--scheduler_mode {epoch,iter}]
+               [--lr_milestones LR_MILESTONES [LR_MILESTONES ...]]
+               [--sched_multistep_lr_gamma SCHED_MULTISTEP_LR_GAMMA]
+               [--noise_type NOISE_TYPE] [--noise_rate NOISE_RATE]
+               [--disable_noisy_labels_cache DISABLE_NOISY_LABELS_CACHE]
+               [--cache_path_noisy_labels CACHE_PATH_NOISY_LABELS]
+main.py: error: unrecognized arguments: --buffer_size 500

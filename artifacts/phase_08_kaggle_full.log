@@ -1,0 +1,142 @@
+[{"stream_name":"stderr","time":6.524095961,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.524160625,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.524166967,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.524170451,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.081408606,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.081440988,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.081445418,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.081449016,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":8.157857275,"data":"Fri Nov 20 15:19:48 2026       \r\n"}
+,{"stream_name":"stdout","time":8.157885484,"data":"+-----------------------------------------------------------------------------------------+\r\n"}
+,{"stream_name":"stdout","time":8.157891035,"data":"| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\r\n"}
+,{"stream_name":"stdout","time":8.157895124,"data":"+-----------------------------------------+------------------------+----------------------+\r\n"}
+,{"stream_name":"stdout","time":8.15789905,"data":"| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\r\n"}
+,{"stream_name":"stdout","time":8.15790334,"data":"| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\r\n"}
+,{"stream_name":"stdout","time":8.157906951,"data":"|                                         |                        |               MIG M. |\r\n"}
+,{"stream_name":"stdout","time":8.15791144,"data":"|=========================================+========================+======================|\r\n"}
+,{"stream_name":"stdout","time":8.208675222,"data":"|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\r\n"}
+,{"stream_name":"stdout","time":8.208703656,"data":"| N/A   53C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |\r\n"}
+,{"stream_name":"stdout","time":8.208708588,"data":"|                                         |                        |                  N/A |\r\n"}
+,{"stream_name":"stdout","time":8.208712243,"data":"+-----------------------------------------+------------------------+----------------------+\r\n"}
+,{"stream_name":"stdout","time":8.208719118,"data":"|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\r\n"}
+,{"stream_name":"stdout","time":8.208724467,"data":"| N/A   51C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |\r\n"}
+,{"stream_name":"stdout","time":8.208730836,"data":"|                                         |                        |                  N/A |\r\n"}
+,{"stream_name":"stdout","time":8.208733368,"data":"+-----------------------------------------+------------------------+----------------------+\r\n"}
+,{"stream_name":"stdout","time":8.208736039,"data":"\r\n"}
+,{"stream_name":"stdout","time":8.208738315,"data":"+-----------------------------------------------------------------------------------------+\r\n"}
+,{"stream_name":"stdout","time":8.208740652,"data":"| Processes:                                                                              |\r\n"}
+,{"stream_name":"stdout","time":8.208752087,"data":"|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\r\n"}
+,{"stream_name":"stdout","time":8.208754741,"data":"|        ID   ID                                                               Usage      |\r\n"}
+,{"stream_name":"stdout","time":8.20875734,"data":"|=========================================================================================|\r\n"}
+,{"stream_name":"stdout","time":8.208760001,"data":"|  No running processes found                                                             |\r\n"}
+,{"stream_name":"stdout","time":8.20877654,"data":"+-----------------------------------------------------------------------------------------+\r\n"}
+,{"stream_name":"stdout","time":13.890644963,"data":"PyTorch Version: 2.11.0+cu130\n"}
+,{"stream_name":"stdout","time":13.89068961,"data":"CUDA Available: True\n"}
+,{"stream_name":"stdout","time":13.890696247,"data":"GPU Device: Tesla T4\n"}
+,{"stream_name":"stdout","time":22.569369413,"data":"Copying unpacked bundle from /kaggle/input/datasets/duxdoestech/mammoth-continual-learning-bundle to /kaggle/working...\n"}
+,{"stream_name":"stdout","time":51.285247713,"data":"Workspace Ready: ['=0.7.0', 'vendor', 'experiments', 'README.md', 'notes', 'notebooks', 'papers', '.gitignore', '__notebook__.ipynb', 'proposal', 'scripts']\n"}
+,{"stream_name":"stdout","time":51.363106714,"data":"Starting Shard 0 (GPU 0) and Shard 1 (GPU 1) in parallel...\n"}
+,{"stream_name":"stdout","time":51.414010018,"data":"[GPU 0] Shard 0/2 started: 45 runs (epochs=10)\r\n"}
+,{"stream_name":"stdout","time":51.414039507,"data":"[GPU 1] Shard 1/2 started: 45 runs (epochs=10)\r\n"}
+,{"stream_name":"stdout","time":81.922447289,"data":"[GPU 1][1/45] FAIL er_s43 (exit code 1) in 30.5s\r\n"}
+,{"stream_name":"stdout","time":2737.697028954,"data":"[GPU 0][1/45] OK er_s42 in 2686.3s (Acc: 53.5%)\r\n"}
+,{"stream_name":"stdout","time":2799.726267434,"data":"[GPU 1][2/45] OK er_s45 in 2717.8s (Acc: 55.49%)\r\n"}
+,{"stream_name":"stdout","time":3873.604493338,"data":"[GPU 0][2/45] OK er_s44 in 1135.9s (Acc: 56.89%)\r\n"}
+,{"stream_name":"stdout","time":3987.913555713,"data":"[GPU 1][3/45] OK er_s47 in 1188.2s (Acc: 58.44%)\r\n"}
+,{"stream_name":"stdout","time":5010.17789858,"data":"[GPU 0][3/45] OK er_s46 in 1136.6s (Acc: 61.2%)\r\n"}
+,{"stream_name":"stdout","time":5175.414274905,"data":"[GPU 1][4/45] OK er_s49 in 1187.5s (Acc: 61.69%)\r\n"}
+,{"stream_name":"stdout","time":6144.371944467,"data":"[GPU 0][4/45] OK er_s48 in 1134.2s (Acc: 59.95%)\r\n"}
+,{"stream_name":"stdout","time":6363.983347834,"data":"[GPU 1][5/45] OK er_s51 in 1188.6s (Acc: 56.36%)\r\n"}
+,{"stream_name":"stdout","time":7277.226267716,"data":"[GPU 0][5/45] OK er_s50 in 1132.9s (Acc: 46.81%)\r\n"}
+,{"stream_name":"stdout","time":7282.474440011,"data":"[GPU 1][6/45] OK er_ace_s43 in 918.5s (Acc: 69.53%)\r\n"}
+,{"stream_name":"stdout","time":8175.704462163,"data":"[GPU 0][6/45] OK er_ace_s42 in 898.5s (Acc: 68.34%)\r\n"}
+,{"stream_name":"stdout","time":8193.572936566,"data":"[GPU 1][7/45] OK er_ace_s45 in 911.1s (Acc: 69.56%)\r\n"}
+,{"stream_name":"stdout","time":9075.403434386,"data":"[GPU 0][7/45] OK er_ace_s44 in 899.7s (Acc: 65.2%)\r\n"}
+,{"stream_name":"stdout","time":9106.473364673,"data":"[GPU 1][8/45] OK er_ace_s47 in 912.9s (Acc: 67.49%)\r\n"}
+,{"stream_name":"stdout","time":9975.093356729,"data":"[GPU 0][8/45] OK er_ace_s46 in 899.7s (Acc: 69.13%)\r\n"}
+,{"stream_name":"stdout","time":10021.110747005,"data":"[GPU 1][9/45] OK er_ace_s49 in 914.6s (Acc: 68.25%)\r\n"}
+,{"stream_name":"stdout","time":10875.33204805,"data":"[GPU 0][9/45] OK er_ace_s48 in 900.2s (Acc: 66.02%)\r\n"}
+,{"stream_name":"stdout","time":10935.858764306,"data":"[GPU 1][10/45] OK er_ace_s51 in 914.8s (Acc: 68.39%)\r\n"}
+,{"stream_name":"stdout","time":11771.124472289,"data":"[GPU 0][10/45] OK er_ace_s50 in 895.8s (Acc: 51.04%)\r\n"}
+,{"stream_name":"stdout","time":12366.207585911,"data":"[GPU 1][11/45] OK derpp_s43 in 1430.4s (Acc: 46.52%)\r\n"}
+,{"stream_name":"stdout","time":13161.729395,"data":"[GPU 0][11/45] OK derpp_s42 in 1390.6s (Acc: 56.73%)\r\n"}
+,{"stream_name":"stdout","time":13788.246483004,"data":"[GPU 1][12/45] OK derpp_s45 in 1422.0s (Acc: 58.59%)\r\n"}
+,{"stream_name":"stdout","time":14552.692419167,"data":"[GPU 0][12/45] OK derpp_s44 in 1391.0s (Acc: 50.4%)\r\n"}
+,{"stream_name":"stdout","time":15204.645403599,"data":"[GPU 1][13/45] OK derpp_s47 in 1416.4s (Acc: 44.63%)\r\n"}
+,{"stream_name":"stdout","time":15941.567579282,"data":"[GPU 0][13/45] OK derpp_s46 in 1388.9s (Acc: 54.86%)\r\n"}
+,{"stream_name":"stdout","time":16627.190477857,"data":"[GPU 1][14/45] OK derpp_s49 in 1422.6s (Acc: 51.68%)\r\n"}
+,{"stream_name":"stdout","time":17328.404461035,"data":"[GPU 0][14/45] OK derpp_s48 in 1386.9s (Acc: 59.82%)\r\n"}
+,{"stream_name":"stdout","time":18046.682183895,"data":"[GPU 1][15/45] OK derpp_s51 in 1419.4s (Acc: 47.95%)\r\n"}
+,{"stream_name":"stdout","time":18216.867303513,"data":"[GPU 1][16/45] OK gdumb_s43 in 170.2s (Acc: 42.16%)\r\n"}
+,{"stream_name":"stdout","time":18386.18279706,"data":"[GPU 1][17/45] OK gdumb_s45 in 169.3s (Acc: 43.19%)\r\n"}
+,{"stream_name":"stdout","time":18555.627950749,"data":"[GPU 1][18/45] OK gdumb_s47 in 169.4s (Acc: 45.29%)\r\n"}
+,{"stream_name":"stdout","time":18710.795186856,"data":"[GPU 0][15/45] OK derpp_s50 in 1382.4s (Acc: 45.19%)\r\n"}
+,{"stream_name":"stdout","time":18724.59199178,"data":"[GPU 1][19/45] OK gdumb_s49 in 169.0s (Acc: 42.33%)\r\n"}
+,{"stream_name":"stdout","time":18884.410431026,"data":"[GPU 0][16/45] OK gdumb_s42 in 173.6s (Acc: 45.02%)\r\n"}
+,{"stream_name":"stdout","time":18902.214838273,"data":"[GPU 1][20/45] OK gdumb_s51 in 177.6s (Acc: 43.07%)\r\n"}
+,{"stream_name":"stdout","time":18916.57385208,"data":"[GPU 1][21/45] FAIL sgd_s43 (exit code 2) in 14.4s\r\n"}
+,{"stream_name":"stdout","time":18929.552119522,"data":"[GPU 1][22/45] FAIL sgd_s45 (exit code 2) in 13.0s\r\n"}
+,{"stream_name":"stdout","time":18941.465887859,"data":"[GPU 1][23/45] FAIL sgd_s47 (exit code 2) in 11.9s\r\n"}
+,{"stream_name":"stdout","time":18952.517845612,"data":"[GPU 1][24/45] FAIL sgd_s49 (exit code 2) in 11.1s\r\n"}
+,{"stream_name":"stdout","time":18963.55632975,"data":"[GPU 1][25/45] FAIL sgd_s51 (exit code 2) in 11.0s\r\n"}
+,{"stream_name":"stdout","time":19055.081604993,"data":"[GPU 0][17/45] OK gdumb_s44 in 170.7s (Acc: 44.69%)\r\n"}
+,{"stream_name":"stdout","time":19224.856925781,"data":"[GPU 0][18/45] OK gdumb_s46 in 169.8s (Acc: 44.56%)\r\n"}
+,{"stream_name":"stdout","time":19392.737952296,"data":"[GPU 0][19/45] OK gdumb_s48 in 167.9s (Acc: 43.12%)\r\n"}
+,{"stream_name":"stdout","time":19561.586327821,"data":"[GPU 0][20/45] OK gdumb_s50 in 168.8s (Acc: 44.37%)\r\n"}
+,{"stream_name":"stdout","time":19573.926193482,"data":"[GPU 0][21/45] FAIL sgd_s42 (exit code 2) in 12.4s\r\n"}
+,{"stream_name":"stdout","time":19586.012411184,"data":"[GPU 0][22/45] FAIL sgd_s44 (exit code 2) in 12.1s\r\n"}
+,{"stream_name":"stdout","time":19598.050524896,"data":"[GPU 0][23/45] FAIL sgd_s46 (exit code 2) in 12.0s\r\n"}
+,{"stream_name":"stdout","time":19610.013495637,"data":"[GPU 0][24/45] FAIL sgd_s48 (exit code 2) in 11.9s\r\n"}
+,{"stream_name":"stdout","time":19622.29671046,"data":"[GPU 0][25/45] FAIL sgd_s50 (exit code 2) in 12.3s\r\n"}
+,{"stream_name":"stdout","time":20243.674582039,"data":"[GPU 1][26/45] OK two_stage_pud_s43 in 1280.1s (Acc: 58.73%)\r\n"}
+,{"stream_name":"stdout","time":20833.075081211,"data":"[GPU 0][26/45] OK two_stage_pud_s42 in 1210.8s (Acc: 56.15%)\r\n"}
+,{"stream_name":"stdout","time":21528.322338483,"data":"[GPU 1][27/45] OK two_stage_pud_s45 in 1284.7s (Acc: 47.27%)\r\n"}
+,{"stream_name":"stdout","time":22078.334525628,"data":"[GPU 0][27/45] OK two_stage_pud_s44 in 1245.3s (Acc: 60.88%)\r\n"}
+,{"stream_name":"stdout","time":22861.829241889,"data":"[GPU 1][28/45] OK two_stage_pud_s47 in 1333.5s (Acc: 61.72%)\r\n"}
+,{"stream_name":"stdout","time":23340.468171702,"data":"[GPU 0][28/45] OK two_stage_pud_s46 in 1262.1s (Acc: 60.46%)\r\n"}
+,{"stream_name":"stdout","time":24213.911320056,"data":"[GPU 1][29/45] OK two_stage_pud_s49 in 1352.1s (Acc: 62.88%)\r\n"}
+,{"stream_name":"stdout","time":24583.270848188,"data":"[GPU 0][29/45] OK two_stage_pud_s48 in 1242.8s (Acc: 65.43%)\r\n"}
+,{"stream_name":"stdout","time":25549.558565759,"data":"[GPU 1][30/45] OK two_stage_pud_s51 in 1335.6s (Acc: 59.94%)\r\n"}
+,{"stream_name":"stdout","time":25794.192474381,"data":"[GPU 0][30/45] OK two_stage_pud_s50 in 1210.9s (Acc: 57.04%)\r\n"}
+,{"stream_name":"stdout","time":26501.299415338,"data":"[GPU 1][31/45] OK two_stage_cld_s43 in 951.8s (Acc: 61.87%)\r\n"}
+,{"stream_name":"stdout","time":26711.600494248,"data":"[GPU 0][31/45] OK two_stage_cld_s42 in 917.4s (Acc: 66.97%)\r\n"}
+,{"stream_name":"stdout","time":27454.019126052,"data":"[GPU 1][32/45] OK two_stage_cld_s45 in 952.7s (Acc: 62.37%)\r\n"}
+,{"stream_name":"stdout","time":27629.751659591,"data":"[GPU 0][32/45] OK two_stage_cld_s44 in 918.2s (Acc: 64.57%)\r\n"}
+,{"stream_name":"stdout","time":28411.013850193,"data":"[GPU 1][33/45] OK two_stage_cld_s47 in 957.0s (Acc: 63.94%)\r\n"}
+,{"stream_name":"stdout","time":28547.945059669,"data":"[GPU 0][33/45] OK two_stage_cld_s46 in 918.2s (Acc: 45.88%)\r\n"}
+,{"stream_name":"stdout","time":29363.341574764,"data":"[GPU 1][34/45] OK two_stage_cld_s49 in 952.3s (Acc: 64.33%)\r\n"}
+,{"stream_name":"stdout","time":29464.738661997,"data":"[GPU 0][34/45] OK two_stage_cld_s48 in 916.8s (Acc: 60.98%)\r\n"}
+,{"stream_name":"stdout","time":30320.715619925,"data":"[GPU 1][35/45] OK two_stage_cld_s51 in 957.4s (Acc: 64.48%)\r\n"}
+,{"stream_name":"stdout","time":30381.275453512,"data":"[GPU 0][35/45] OK two_stage_cld_s50 in 916.6s (Acc: 59.1%)\r\n"}
+,{"stream_name":"stdout","time":30857.197346605,"data":"[GPU 1][36/45] OK two_stage_joint_s43 in 536.4s (Acc: 18.89%)\r\n"}
+,{"stream_name":"stdout","time":30904.686627564,"data":"[GPU 0][36/45] OK two_stage_joint_s42 in 523.4s (Acc: 19.32%)\r\n"}
+,{"stream_name":"stdout","time":31400.931069179,"data":"[GPU 1][37/45] OK two_stage_joint_s45 in 543.7s (Acc: 19.31%)\r\n"}
+,{"stream_name":"stdout","time":31433.518725587,"data":"[GPU 0][37/45] OK two_stage_joint_s44 in 528.8s (Acc: 19.21%)\r\n"}
+,{"stream_name":"stdout","time":31943.727959204,"data":"[GPU 1][38/45] OK two_stage_joint_s47 in 542.8s (Acc: 18.89%)\r\n"}
+,{"stream_name":"stdout","time":31961.930670926,"data":"[GPU 0][38/45] OK two_stage_joint_s46 in 528.4s (Acc: 19.26%)\r\n"}
+,{"stream_name":"stdout","time":32486.545434462,"data":"[GPU 1][39/45] OK two_stage_joint_s49 in 542.8s (Acc: 19.36%)\r\n"}
+,{"stream_name":"stdout","time":32489.837353609,"data":"[GPU 0][39/45] OK two_stage_joint_s48 in 527.9s (Acc: 19.38%)\r\n"}
+,{"stream_name":"stdout","time":33014.956749081,"data":"[GPU 0][40/45] OK two_stage_joint_s50 in 525.2s (Acc: 19.15%)\r\n"}
+,{"stream_name":"stdout","time":33032.477209979,"data":"[GPU 1][40/45] OK two_stage_joint_s51 in 545.9s (Acc: 18.8%)\r\n"}
+,{"stream_name":"stdout","time":33542.674863108,"data":"[GPU 0][41/45] OK two_stage_mem_s42 in 527.7s (Acc: 19.27%)\r\n"}
+,{"stream_name":"stdout","time":33568.201804777,"data":"[GPU 1][41/45] OK two_stage_mem_s43 in 535.7s (Acc: 18.87%)\r\n"}
+,{"stream_name":"stdout","time":34066.003119835,"data":"[GPU 0][42/45] OK two_stage_mem_s44 in 523.3s (Acc: 19.35%)\r\n"}
+,{"stream_name":"stdout","time":34100.328095319,"data":"[GPU 1][42/45] OK two_stage_mem_s45 in 532.1s (Acc: 19.34%)\r\n"}
+,{"stream_name":"stdout","time":34591.283534047,"data":"[GPU 0][43/45] OK two_stage_mem_s46 in 525.3s (Acc: 19.18%)\r\n"}
+,{"stream_name":"stdout","time":34633.767412764,"data":"[GPU 1][43/45] OK two_stage_mem_s47 in 533.4s (Acc: 19.05%)\r\n"}
+,{"stream_name":"stdout","time":35114.267789381,"data":"[GPU 0][44/45] OK two_stage_mem_s48 in 523.0s (Acc: 19.3%)\r\n"}
+,{"stream_name":"stdout","time":35166.566507999,"data":"[GPU 1][44/45] OK two_stage_mem_s49 in 532.8s (Acc: 18.69%)\r\n"}
+,{"stream_name":"stdout","time":35639.216364053,"data":"[GPU 0][45/45] OK two_stage_mem_s50 in 524.9s (Acc: 19.05%)\r\n"}
+,{"stream_name":"stdout","time":35639.216401914,"data":"[GPU 0] Shard 0 complete!\r\n"}
+,{"stream_name":"stdout","time":35704.827697151,"data":"[GPU 1][45/45] OK two_stage_mem_s51 in 538.3s (Acc: 19.04%)\r\n"}
+,{"stream_name":"stdout","time":35704.827779747,"data":"[GPU 1] Shard 1 complete!\r\n"}
+,{"stream_name":"stdout","time":35704.924564651,"data":"All dual-GPU runs finished!\n"}
+,{"stream_name":"stderr","time":35708.053611605,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":35708.053638457,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":35708.203763501,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":35708.203798283,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":35708.923456617,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":35709.01272186,"data":"[NbConvertApp] Writing 21731 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":35711.450208561,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":35711.939963023,"data":"[NbConvertApp] Writing 297753 bytes to __results__.html\n"}
+]

@@ -1,0 +1,436 @@
+{
+  "config": {
+    "dataset": "mnist",
+    "arch": "mlp",
+    "data_dir": "./data",
+    "num_tasks": 5,
+    "epochs": 1,
+    "batch_size": 128,
+    "replay_batch_size": 32,
+    "buffer_size": 500,
+    "lr": 0.05,
+    "derpp_alpha": 0.5,
+    "derpp_beta": 0.5,
+    "gate_interval": 20,
+    "probe_delta": 0.15,
+    "grad_conflict_thresh": 0.05,
+    "max_burst_steps": 4,
+    "flat_eps": 0.01,
+    "sweep": false,
+    "sweep_seeds": [
+      42,
+      43
+    ],
+    "seeds": [
+      42
+    ],
+    "methods": [
+      "sequential",
+      "er",
+      "er_ace",
+      "derpp",
+      "two_stage"
+    ],
+    "out": "artifacts/smoke_test.json"
+  },
+  "environment": {
+    "pytorch": "2.11.0+cu130",
+    "python": "3.14.8",
+    "numpy": "2.5.4",
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "cuda": "13.0",
+    "git_commit": "0bcceb1"
+  },
+  "methods": {
+    "sequential": {
+      "final_accuracy_mean_pct": 19.66717095310136,
+      "final_accuracy_std_pct": 0.0,
+      "forgetting_mean_pp": 99.33781168206895,
+      "forgetting_std_pp": 0.0,
+      "replay_examples_mean": 0.0,
+      "replay_examples_std": 0.0,
+      "wall_time_mean_s": 12.851566112,
+      "total_flops_mean": 171936000000.0,
+      "total_flops_std": 0.0,
+      "per_seed": {
+        "42": {
+          "final_average_accuracy": 0.1966717095310136,
+          "average_forgetting": 0.9933781168206894,
+          "backward_transfer": -0.9933781168206894,
+          "mean_new_task_accuracy": 0.9913742029875652,
+          "per_task_final_accuracy": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.983358547655068
+          ],
+          "accuracy_matrix": [
+            [
+              0.9995271867612293,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.9833496571988247,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.9946638207043756,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.9959718026183283,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.983358547655068
+            ]
+          ],
+          "replay_examples_used": 0,
+          "trigger_checks": 0,
+          "sleep_bursts": 0,
+          "total_steps": 471,
+          "wall_time_s": 12.851566112,
+          "fwd_flops_per_sample": 955200.0,
+          "total_flops": 171936000000.0,
+          "monitoring_flops": 0.0,
+          "train_fwd_samples": 60000,
+          "train_bwd_samples": 60000,
+          "probe_fwd_samples": 0,
+          "gcheck_fwd_samples": 0,
+          "gcheck_bwd_samples": 0,
+          "replay_fwd_samples": 0,
+          "replay_bwd_samples": 0
+        }
+      }
+    },
+    "er": {
+      "final_accuracy_mean_pct": 71.57409352154147,
+      "final_accuracy_std_pct": 0.0,
+      "forgetting_mean_pp": 33.41642024841298,
+      "forgetting_std_pp": 0.0,
+      "replay_examples_mean": 15040.0,
+      "replay_examples_std": 0.0,
+      "wall_time_mean_s": 12.800459418998798,
+      "total_flops_mean": 215034624000.0,
+      "total_flops_std": 0.0,
+      "per_seed": {
+        "42": {
+          "final_average_accuracy": 0.7157409352154147,
+          "average_forgetting": 0.3341642024841298,
+          "backward_transfer": -0.3341642024841298,
+          "mean_new_task_accuracy": 0.9830722972027186,
+          "per_task_final_accuracy": [
+            0.9144208037825059,
+            0.7066601371204702,
+            0.3030949839914621,
+            0.6898288016112789,
+            0.9646999495713565
+          ],
+          "accuracy_matrix": [
+            [
+              0.9990543735224586,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.9300236406619385,
+              0.9784524975514202,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.9375886524822695,
+              0.7722820763956905,
+              0.9882604055496265,
+              0.0,
+              0.0
+            ],
+            [
+              0.8817966903073287,
+              0.8050930460333007,
+              0.8287086446104589,
+              0.9848942598187311,
+              0.0
+            ],
+            [
+              0.9144208037825059,
+              0.7066601371204702,
+              0.3030949839914621,
+              0.6898288016112789,
+              0.9646999495713565
+            ]
+          ],
+          "replay_examples_used": 15040,
+          "trigger_checks": 0,
+          "sleep_bursts": 0,
+          "total_steps": 471,
+          "wall_time_s": 12.800459418998798,
+          "fwd_flops_per_sample": 955200.0,
+          "total_flops": 215034624000.0,
+          "monitoring_flops": 0.0,
+          "train_fwd_samples": 75040,
+          "train_bwd_samples": 75040,
+          "probe_fwd_samples": 0,
+          "gcheck_fwd_samples": 0,
+          "gcheck_bwd_samples": 0,
+          "replay_fwd_samples": 0,
+          "replay_bwd_samples": 0
+        }
+      }
+    },
+    "er_ace": {
+      "final_accuracy_mean_pct": 88.34548587102496,
+      "final_accuracy_std_pct": 0.0,
+      "forgetting_mean_pp": 6.8418315797410285,
+      "forgetting_std_pp": 0.0,
+      "replay_examples_mean": 15040.0,
+      "replay_examples_std": 0.0,
+      "wall_time_mean_s": 12.87530933599919,
+      "total_flops_mean": 215034624000.0,
+      "total_flops_std": 0.0,
+      "per_seed": {
+        "42": {
+          "final_average_accuracy": 0.8834548587102496,
+          "average_forgetting": 0.06841831579741028,
+          "backward_transfer": -0.06841831579741028,
+          "mean_new_task_accuracy": 0.9381895113481777,
+          "per_task_final_accuracy": [
+            0.9588652482269504,
+            0.8452497551420176,
+            0.8228388473852721,
+            0.9315206445115811,
+            0.8587997982854261
+          ],
+          "accuracy_matrix": [
+            [
+              0.9985815602836879,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.992434988179669,
+              0.9505386875612145,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.9664302600472813,
+              0.9329089128305583,
+              0.9258271077908218,
+              0.0,
+              0.0
+            ],
+            [
+              0.9527186761229315,
+              0.8516160626836435,
+              0.8356456776947705,
+              0.9572004028197382,
+              0.0
+            ],
+            [
+              0.9588652482269504,
+              0.8452497551420176,
+              0.8228388473852721,
+              0.9315206445115811,
+              0.8587997982854261
+            ]
+          ],
+          "replay_examples_used": 15040,
+          "trigger_checks": 0,
+          "sleep_bursts": 0,
+          "total_steps": 471,
+          "wall_time_s": 12.87530933599919,
+          "fwd_flops_per_sample": 955200.0,
+          "total_flops": 215034624000.0,
+          "monitoring_flops": 0.0,
+          "train_fwd_samples": 75040,
+          "train_bwd_samples": 75040,
+          "probe_fwd_samples": 0,
+          "gcheck_fwd_samples": 0,
+          "gcheck_bwd_samples": 0,
+          "replay_fwd_samples": 0,
+          "replay_bwd_samples": 0
+        }
+      }
+    },
+    "derpp": {
+      "final_accuracy_mean_pct": 89.54859066505713,
+      "final_accuracy_std_pct": 0.0,
+      "forgetting_mean_pp": 11.370312990453485,
+      "forgetting_std_pp": 0.0,
+      "replay_examples_mean": 15040.0,
+      "replay_examples_std": 0.0,
+      "wall_time_mean_s": 13.966612596999767,
+      "total_flops_mean": 215034624000.0,
+      "total_flops_std": 0.0,
+      "per_seed": {
+        "42": {
+          "final_average_accuracy": 0.8954859066505714,
+          "average_forgetting": 0.11370312990453485,
+          "backward_transfer": -0.11370312990453485,
+          "mean_new_task_accuracy": 0.9864484105741994,
+          "per_task_final_accuracy": [
+            0.9479905437352246,
+            0.8359451518119491,
+            0.8068303094983992,
+            0.9154078549848943,
+            0.9712556732223904
+          ],
+          "accuracy_matrix": [
+            [
+              0.9995271867612293,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.9820330969267139,
+              0.9872673849167483,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.9744680851063829,
+              0.9147894221351616,
+              0.9887940234791889,
+              0.0,
+              0.0
+            ],
+            [
+              0.9498817966903074,
+              0.8903036238981391,
+              0.9108858057630737,
+              0.9853977844914401,
+              0.0
+            ],
+            [
+              0.9479905437352246,
+              0.8359451518119491,
+              0.8068303094983992,
+              0.9154078549848943,
+              0.9712556732223904
+            ]
+          ],
+          "replay_examples_used": 15040,
+          "trigger_checks": 0,
+          "sleep_bursts": 0,
+          "total_steps": 471,
+          "wall_time_s": 13.966612596999767,
+          "fwd_flops_per_sample": 955200.0,
+          "total_flops": 215034624000.0,
+          "monitoring_flops": 0.0,
+          "train_fwd_samples": 75040,
+          "train_bwd_samples": 75040,
+          "probe_fwd_samples": 0,
+          "gcheck_fwd_samples": 0,
+          "gcheck_bwd_samples": 0,
+          "replay_fwd_samples": 0,
+          "replay_bwd_samples": 0
+        }
+      }
+    },
+    "two_stage": {
+      "final_accuracy_mean_pct": 19.536056480080685,
+      "final_accuracy_std_pct": 0.0,
+      "forgetting_mean_pp": 98.89142003856932,
+      "forgetting_std_pp": 0.0,
+      "replay_examples_mean": 256.0,
+      "replay_examples_std": 0.0,
+      "wall_time_mean_s": 12.688492787998257,
+      "total_flops_mean": 177957580800.0,
+      "total_flops_std": 0.0,
+      "per_seed": {
+        "42": {
+          "final_average_accuracy": 0.19536056480080685,
+          "average_forgetting": 0.9889142003856932,
+          "backward_transfer": -0.9889142003856932,
+          "mean_new_task_accuracy": 0.9864919251093613,
+          "per_task_final_accuracy": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.9768028240040343
+          ],
+          "accuracy_matrix": [
+            [
+              0.9995271867612293,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.9715964740450539,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.9935965848452508,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.9909365558912386,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.9768028240040343
+            ]
+          ],
+          "replay_examples_used": 256,
+          "trigger_checks": 23,
+          "sleep_bursts": 2,
+          "total_steps": 471,
+          "wall_time_s": 12.688492787998257,
+          "fwd_flops_per_sample": 955200.0,
+          "total_flops": 177957580800.0,
+          "monitoring_flops": 5287987200.0,
+          "train_fwd_samples": 60000,
+          "train_bwd_samples": 60000,
+          "probe_fwd_samples": 736,
+          "gcheck_fwd_samples": 1600,
+          "gcheck_bwd_samples": 1600,
+          "replay_fwd_samples": 256,
+          "replay_bwd_samples": 256
+        }
+      }
+    }
+  }
+}

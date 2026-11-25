@@ -1,0 +1,724 @@
+{
+  "methods": {
+    "derpp": {
+      "dev": {
+        "mean": 53.42,
+        "std": 4.911440725489823,
+        "n": 5
+      },
+      "eval": {
+        "mean": 49.854,
+        "std": 6.231446862487074,
+        "n": 5
+      },
+      "all": {
+        "mean": 51.637,
+        "std": 5.613511576742513,
+        "n": 10
+      },
+      "mean_elapsed_seconds": 1405.046529340744,
+      "runtime_n": 10,
+      "missing_seeds": []
+    },
+    "er": {
+      "dev": {
+        "mean": 56.769999999999996,
+        "std": 3.2644856664820376,
+        "n": 4
+      },
+      "eval": {
+        "mean": 56.65,
+        "std": 5.839636118800553,
+        "n": 5
+      },
+      "all": {
+        "mean": 56.70333333333333,
+        "std": 4.588136876772531,
+        "n": 9
+      },
+      "mean_elapsed_seconds": 1500.8731531037224,
+      "runtime_n": 9,
+      "missing_seeds": [
+        43
+      ]
+    },
+    "er_ace": {
+      "dev": {
+        "mean": 68.352,
+        "std": 1.8294452711136224,
+        "n": 5
+      },
+      "eval": {
+        "mean": 64.238,
+        "std": 7.437632015635083,
+        "n": 5
+      },
+      "all": {
+        "mean": 66.29499999999999,
+        "std": 5.547506446844184,
+        "n": 10
+      },
+      "mean_elapsed_seconds": 906.5769902467728,
+      "runtime_n": 10,
+      "missing_seeds": []
+    },
+    "gdumb": {
+      "dev": {
+        "mean": 43.924,
+        "std": 1.2086066357587177,
+        "n": 5
+      },
+      "eval": {
+        "mean": 43.636,
+        "std": 1.1796948758047567,
+        "n": 5
+      },
+      "all": {
+        "mean": 43.78,
+        "std": 1.1361240151399759,
+        "n": 10
+      },
+      "mean_elapsed_seconds": 170.63019087314606,
+      "runtime_n": 10,
+      "missing_seeds": []
+    },
+    "two_stage_cld": {
+      "dev": {
+        "mean": 60.33200000000001,
+        "std": 8.327707967982544,
+        "n": 5
+      },
+      "eval": {
+        "mean": 62.565999999999995,
+        "std": 2.407878734488097,
+        "n": 5
+      },
+      "all": {
+        "mean": 61.449,
+        "std": 5.8979402242553185,
+        "n": 10
+      },
+      "mean_elapsed_seconds": 935.8276230335235,
+      "runtime_n": 10,
+      "missing_seeds": []
+    },
+    "two_stage_joint": {
+      "dev": {
+        "mean": 19.198,
+        "std": 0.1776794867169531,
+        "n": 5
+      },
+      "eval": {
+        "mean": 19.116,
+        "std": 0.2651980392084368,
+        "n": 5
+      },
+      "all": {
+        "mean": 19.157000000000004,
+        "std": 0.2171558580067931,
+        "n": 10
+      },
+      "mean_elapsed_seconds": 534.5407522678375,
+      "runtime_n": 10,
+      "missing_seeds": []
+    },
+    "two_stage_mem": {
+      "dev": {
+        "mean": 19.201999999999998,
+        "std": 0.19766132651583596,
+        "n": 5
+      },
+      "eval": {
+        "mean": 19.026,
+        "std": 0.2175545908502045,
+        "n": 5
+      },
+      "all": {
+        "mean": 19.114,
+        "std": 0.2168050839912301,
+        "n": 10
+      },
+      "mean_elapsed_seconds": 529.6595068216324,
+      "runtime_n": 10,
+      "missing_seeds": []
+    },
+    "two_stage_pud": {
+      "dev": {
+        "mean": 56.698,
+        "std": 5.58923697833613,
+        "n": 5
+      },
+      "eval": {
+        "mean": 61.402,
+        "std": 3.149399942846259,
+        "n": 5
+      },
+      "all": {
+        "mean": 59.05,
+        "std": 4.9435951829952,
+        "n": 10
+      },
+      "mean_elapsed_seconds": 1275.7902428865432,
+      "runtime_n": 10,
+      "missing_seeds": []
+    }
+  },
+  "paired_tests": {
+    "eval_exploratory": [
+      {
+        "method": "two_stage_pud",
+        "baseline": "er",
+        "seeds": [
+          47,
+          48,
+          49,
+          50,
+          51
+        ],
+        "n": 5,
+        "mean_difference_pp": 4.752000000000001,
+        "p_unadjusted": 0.03595583003983071,
+        "p_holm_four_contrasts": 0.07191166007966142
+      },
+      {
+        "method": "two_stage_pud",
+        "baseline": "derpp",
+        "seeds": [
+          47,
+          48,
+          49,
+          50,
+          51
+        ],
+        "n": 5,
+        "mean_difference_pp": 11.548,
+        "p_unadjusted": 0.003171934759897999,
+        "p_holm_four_contrasts": 0.012687739039591996
+      },
+      {
+        "method": "two_stage_cld",
+        "baseline": "er",
+        "seeds": [
+          47,
+          48,
+          49,
+          50,
+          51
+        ],
+        "n": 5,
+        "mean_difference_pp": 5.9159999999999995,
+        "p_unadjusted": 0.041838700761643206,
+        "p_holm_four_contrasts": 0.07191166007966142
+      },
+      {
+        "method": "two_stage_cld",
+        "baseline": "derpp",
+        "seeds": [
+          47,
+          48,
+          49,
+          50,
+          51
+        ],
+        "n": 5,
+        "mean_difference_pp": 12.712,
+        "p_unadjusted": 0.014948731697892504,
+        "p_holm_four_contrasts": 0.044846195093677516
+      }
+    ],
+    "all_exploratory": [
+      {
+        "method": "two_stage_pud",
+        "baseline": "er",
+        "seeds": [
+          42,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51
+        ],
+        "n": 9,
+        "mean_difference_pp": 2.382222222222223,
+        "p_unadjusted": 0.19043267864295987,
+        "p_holm_four_contrasts": 0.2722205746078019
+      },
+      {
+        "method": "two_stage_pud",
+        "baseline": "derpp",
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51
+        ],
+        "n": 10,
+        "mean_difference_pp": 7.412999999999999,
+        "p_unadjusted": 0.018617577085646566,
+        "p_holm_four_contrasts": 0.055852731256939694
+      },
+      {
+        "method": "two_stage_cld",
+        "baseline": "er",
+        "seeds": [
+          42,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51
+        ],
+        "n": 9,
+        "mean_difference_pp": 4.698888888888887,
+        "p_unadjusted": 0.13611028730390096,
+        "p_holm_four_contrasts": 0.2722205746078019
+      },
+      {
+        "method": "two_stage_cld",
+        "baseline": "derpp",
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51
+        ],
+        "n": 10,
+        "mean_difference_pp": 9.811999999999998,
+        "p_unadjusted": 0.005890260373311518,
+        "p_holm_four_contrasts": 0.02356104149324607
+      }
+    ]
+  },
+  "sources": {
+    "derpp": {
+      "42": {
+        "accuracy": 56.73,
+        "elapsed_seconds": 1390.6183483600616,
+        "source": "artifacts/phase_08_checkpoints/derpp_s42.json"
+      },
+      "43": {
+        "accuracy": 46.52,
+        "elapsed_seconds": 1430.3513276576996,
+        "source": "artifacts/phase_08_checkpoints/derpp_s43.json"
+      },
+      "44": {
+        "accuracy": 50.4,
+        "elapsed_seconds": 1390.9583230018616,
+        "source": "artifacts/phase_08_checkpoints/derpp_s44.json"
+      },
+      "45": {
+        "accuracy": 58.59,
+        "elapsed_seconds": 1422.0200836658478,
+        "source": "artifacts/phase_08_checkpoints/derpp_s45.json"
+      },
+      "46": {
+        "accuracy": 54.86,
+        "elapsed_seconds": 1388.8507940769196,
+        "source": "artifacts/phase_08_checkpoints/derpp_s46.json"
+      },
+      "47": {
+        "accuracy": 44.63,
+        "elapsed_seconds": 1416.3739168643951,
+        "source": "artifacts/phase_08_checkpoints/derpp_s47.json"
+      },
+      "48": {
+        "accuracy": 59.82,
+        "elapsed_seconds": 1386.8624355793,
+        "source": "artifacts/phase_08_checkpoints/derpp_s48.json"
+      },
+      "49": {
+        "accuracy": 51.68,
+        "elapsed_seconds": 1422.5808520317078,
+        "source": "artifacts/phase_08_checkpoints/derpp_s49.json"
+      },
+      "50": {
+        "accuracy": 45.19,
+        "elapsed_seconds": 1382.3998942375183,
+        "source": "artifacts/phase_08_checkpoints/derpp_s50.json"
+      },
+      "51": {
+        "accuracy": 47.95,
+        "elapsed_seconds": 1419.449317932129,
+        "source": "artifacts/phase_08_checkpoints/derpp_s51.json"
+      }
+    },
+    "er_ace": {
+      "42": {
+        "accuracy": 68.34,
+        "elapsed_seconds": 898.4913802146912,
+        "source": "artifacts/phase_08_checkpoints/er_ace_s42.json"
+      },
+      "43": {
+        "accuracy": 69.53,
+        "elapsed_seconds": 918.4913873672485,
+        "source": "artifacts/phase_08_checkpoints/er_ace_s43.json"
+      },
+      "44": {
+        "accuracy": 65.2,
+        "elapsed_seconds": 899.7060797214508,
+        "source": "artifacts/phase_08_checkpoints/er_ace_s44.json"
+      },
+      "45": {
+        "accuracy": 69.56,
+        "elapsed_seconds": 911.1013886928558,
+        "source": "artifacts/phase_08_checkpoints/er_ace_s45.json"
+      },
+      "46": {
+        "accuracy": 69.13,
+        "elapsed_seconds": 899.6758003234863,
+        "source": "artifacts/phase_08_checkpoints/er_ace_s46.json"
+      },
+      "47": {
+        "accuracy": 67.49,
+        "elapsed_seconds": 912.9198262691498,
+        "source": "artifacts/phase_08_checkpoints/er_ace_s47.json"
+      },
+      "48": {
+        "accuracy": 66.02,
+        "elapsed_seconds": 900.2110579013824,
+        "source": "artifacts/phase_08_checkpoints/er_ace_s48.json"
+      },
+      "49": {
+        "accuracy": 68.25,
+        "elapsed_seconds": 914.624635219574,
+        "source": "artifacts/phase_08_checkpoints/er_ace_s49.json"
+      },
+      "50": {
+        "accuracy": 51.04,
+        "elapsed_seconds": 895.7917382717133,
+        "source": "artifacts/phase_08_checkpoints/er_ace_s50.json"
+      },
+      "51": {
+        "accuracy": 68.39,
+        "elapsed_seconds": 914.7566084861755,
+        "source": "artifacts/phase_08_checkpoints/er_ace_s51.json"
+      }
+    },
+    "er": {
+      "42": {
+        "accuracy": 53.5,
+        "elapsed_seconds": 2686.282779932022,
+        "source": "artifacts/phase_08_checkpoints/er_s42.json"
+      },
+      "44": {
+        "accuracy": 56.89,
+        "elapsed_seconds": 1135.8964085578918,
+        "source": "artifacts/phase_08_checkpoints/er_s44.json"
+      },
+      "45": {
+        "accuracy": 55.49,
+        "elapsed_seconds": 2717.774787425995,
+        "source": "artifacts/phase_08_checkpoints/er_s45.json"
+      },
+      "46": {
+        "accuracy": 61.2,
+        "elapsed_seconds": 1136.5764391422272,
+        "source": "artifacts/phase_08_checkpoints/er_s46.json"
+      },
+      "47": {
+        "accuracy": 58.44,
+        "elapsed_seconds": 1188.1813769340515,
+        "source": "artifacts/phase_08_checkpoints/er_s47.json"
+      },
+      "48": {
+        "accuracy": 59.95,
+        "elapsed_seconds": 1134.177934885025,
+        "source": "artifacts/phase_08_checkpoints/er_s48.json"
+      },
+      "49": {
+        "accuracy": 61.69,
+        "elapsed_seconds": 1187.5157947540283,
+        "source": "artifacts/phase_08_checkpoints/er_s49.json"
+      },
+      "50": {
+        "accuracy": 46.81,
+        "elapsed_seconds": 1132.8758482933044,
+        "source": "artifacts/phase_08_checkpoints/er_s50.json"
+      },
+      "51": {
+        "accuracy": 56.36,
+        "elapsed_seconds": 1188.577008008957,
+        "source": "artifacts/phase_08_checkpoints/er_s51.json"
+      }
+    },
+    "gdumb": {
+      "42": {
+        "accuracy": 45.02,
+        "elapsed_seconds": 173.60244846343994,
+        "source": "artifacts/phase_08_checkpoints/gdumb_s42.json"
+      },
+      "43": {
+        "accuracy": 42.16,
+        "elapsed_seconds": 170.19583010673523,
+        "source": "artifacts/phase_08_checkpoints/gdumb_s43.json"
+      },
+      "44": {
+        "accuracy": 44.69,
+        "elapsed_seconds": 170.67646026611328,
+        "source": "artifacts/phase_08_checkpoints/gdumb_s44.json"
+      },
+      "45": {
+        "accuracy": 43.19,
+        "elapsed_seconds": 169.32382035255432,
+        "source": "artifacts/phase_08_checkpoints/gdumb_s45.json"
+      },
+      "46": {
+        "accuracy": 44.56,
+        "elapsed_seconds": 169.7992558479309,
+        "source": "artifacts/phase_08_checkpoints/gdumb_s46.json"
+      },
+      "47": {
+        "accuracy": 45.29,
+        "elapsed_seconds": 169.44408535957336,
+        "source": "artifacts/phase_08_checkpoints/gdumb_s47.json"
+      },
+      "48": {
+        "accuracy": 43.12,
+        "elapsed_seconds": 167.86770248413086,
+        "source": "artifacts/phase_08_checkpoints/gdumb_s48.json"
+      },
+      "49": {
+        "accuracy": 42.33,
+        "elapsed_seconds": 168.97314310073853,
+        "source": "artifacts/phase_08_checkpoints/gdumb_s49.json"
+      },
+      "50": {
+        "accuracy": 44.37,
+        "elapsed_seconds": 168.8156933784485,
+        "source": "artifacts/phase_08_checkpoints/gdumb_s50.json"
+      },
+      "51": {
+        "accuracy": 43.07,
+        "elapsed_seconds": 177.60346937179565,
+        "source": "artifacts/phase_08_checkpoints/gdumb_s51.json"
+      }
+    },
+    "two_stage_cld": {
+      "42": {
+        "accuracy": 66.97,
+        "elapsed_seconds": 917.4089300632477,
+        "source": "artifacts/phase_08_checkpoints/two_stage_cld_s42.json"
+      },
+      "43": {
+        "accuracy": 61.87,
+        "elapsed_seconds": 951.7536113262177,
+        "source": "artifacts/phase_08_checkpoints/two_stage_cld_s43.json"
+      },
+      "44": {
+        "accuracy": 64.57,
+        "elapsed_seconds": 918.1544704437256,
+        "source": "artifacts/phase_08_checkpoints/two_stage_cld_s44.json"
+      },
+      "45": {
+        "accuracy": 62.37,
+        "elapsed_seconds": 952.7244830131531,
+        "source": "artifacts/phase_08_checkpoints/two_stage_cld_s45.json"
+      },
+      "46": {
+        "accuracy": 45.88,
+        "elapsed_seconds": 918.1700518131256,
+        "source": "artifacts/phase_08_checkpoints/two_stage_cld_s46.json"
+      },
+      "47": {
+        "accuracy": 63.94,
+        "elapsed_seconds": 956.9526131153107,
+        "source": "artifacts/phase_08_checkpoints/two_stage_cld_s47.json"
+      },
+      "48": {
+        "accuracy": 60.98,
+        "elapsed_seconds": 916.8128321170807,
+        "source": "artifacts/phase_08_checkpoints/two_stage_cld_s48.json"
+      },
+      "49": {
+        "accuracy": 64.33,
+        "elapsed_seconds": 952.3494827747345,
+        "source": "artifacts/phase_08_checkpoints/two_stage_cld_s49.json"
+      },
+      "50": {
+        "accuracy": 59.1,
+        "elapsed_seconds": 916.5539004802704,
+        "source": "artifacts/phase_08_checkpoints/two_stage_cld_s50.json"
+      },
+      "51": {
+        "accuracy": 64.48,
+        "elapsed_seconds": 957.3958551883698,
+        "source": "artifacts/phase_08_checkpoints/two_stage_cld_s51.json"
+      }
+    },
+    "two_stage_joint": {
+      "42": {
+        "accuracy": 19.32,
+        "elapsed_seconds": 523.4111983776093,
+        "source": "artifacts/phase_08_checkpoints/two_stage_joint_s42.json"
+      },
+      "43": {
+        "accuracy": 18.89,
+        "elapsed_seconds": 536.4417550563812,
+        "source": "artifacts/phase_08_checkpoints/two_stage_joint_s43.json"
+      },
+      "44": {
+        "accuracy": 19.21,
+        "elapsed_seconds": 528.8207998275757,
+        "source": "artifacts/phase_08_checkpoints/two_stage_joint_s44.json"
+      },
+      "45": {
+        "accuracy": 19.31,
+        "elapsed_seconds": 543.7387850284576,
+        "source": "artifacts/phase_08_checkpoints/two_stage_joint_s45.json"
+      },
+      "46": {
+        "accuracy": 19.26,
+        "elapsed_seconds": 528.4170422554016,
+        "source": "artifacts/phase_08_checkpoints/two_stage_joint_s46.json"
+      },
+      "47": {
+        "accuracy": 18.89,
+        "elapsed_seconds": 542.8061900138855,
+        "source": "artifacts/phase_08_checkpoints/two_stage_joint_s47.json"
+      },
+      "48": {
+        "accuracy": 19.38,
+        "elapsed_seconds": 527.8796582221985,
+        "source": "artifacts/phase_08_checkpoints/two_stage_joint_s48.json"
+      },
+      "49": {
+        "accuracy": 19.36,
+        "elapsed_seconds": 542.808881521225,
+        "source": "artifacts/phase_08_checkpoints/two_stage_joint_s49.json"
+      },
+      "50": {
+        "accuracy": 19.15,
+        "elapsed_seconds": 525.1522693634033,
+        "source": "artifacts/phase_08_checkpoints/two_stage_joint_s50.json"
+      },
+      "51": {
+        "accuracy": 18.8,
+        "elapsed_seconds": 545.9309430122375,
+        "source": "artifacts/phase_08_checkpoints/two_stage_joint_s51.json"
+      }
+    },
+    "two_stage_mem": {
+      "42": {
+        "accuracy": 19.27,
+        "elapsed_seconds": 527.6699259281158,
+        "source": "artifacts/phase_08_checkpoints/two_stage_mem_s42.json"
+      },
+      "43": {
+        "accuracy": 18.87,
+        "elapsed_seconds": 535.7309365272522,
+        "source": "artifacts/phase_08_checkpoints/two_stage_mem_s43.json"
+      },
+      "44": {
+        "accuracy": 19.35,
+        "elapsed_seconds": 523.3423206806183,
+        "source": "artifacts/phase_08_checkpoints/two_stage_mem_s44.json"
+      },
+      "45": {
+        "accuracy": 19.34,
+        "elapsed_seconds": 532.1457469463348,
+        "source": "artifacts/phase_08_checkpoints/two_stage_mem_s45.json"
+      },
+      "46": {
+        "accuracy": 19.18,
+        "elapsed_seconds": 525.2807514667511,
+        "source": "artifacts/phase_08_checkpoints/two_stage_mem_s46.json"
+      },
+      "47": {
+        "accuracy": 19.05,
+        "elapsed_seconds": 533.4365944862366,
+        "source": "artifacts/phase_08_checkpoints/two_stage_mem_s47.json"
+      },
+      "48": {
+        "accuracy": 19.3,
+        "elapsed_seconds": 523.0021204948425,
+        "source": "artifacts/phase_08_checkpoints/two_stage_mem_s48.json"
+      },
+      "49": {
+        "accuracy": 18.69,
+        "elapsed_seconds": 532.8070721626282,
+        "source": "artifacts/phase_08_checkpoints/two_stage_mem_s49.json"
+      },
+      "50": {
+        "accuracy": 19.05,
+        "elapsed_seconds": 524.9290328025818,
+        "source": "artifacts/phase_08_checkpoints/two_stage_mem_s50.json"
+      },
+      "51": {
+        "accuracy": 19.04,
+        "elapsed_seconds": 538.2505667209625,
+        "source": "artifacts/phase_08_checkpoints/two_stage_mem_s51.json"
+      }
+    },
+    "two_stage_pud": {
+      "42": {
+        "accuracy": 56.15,
+        "elapsed_seconds": 1210.7625789642334,
+        "source": "artifacts/phase_08_checkpoints/two_stage_pud_s42.json"
+      },
+      "43": {
+        "accuracy": 58.73,
+        "elapsed_seconds": 1280.1145226955414,
+        "source": "artifacts/phase_08_checkpoints/two_stage_pud_s43.json"
+      },
+      "44": {
+        "accuracy": 60.88,
+        "elapsed_seconds": 1245.2861635684967,
+        "source": "artifacts/phase_08_checkpoints/two_stage_pud_s44.json"
+      },
+      "45": {
+        "accuracy": 47.27,
+        "elapsed_seconds": 1284.680879354477,
+        "source": "artifacts/phase_08_checkpoints/two_stage_pud_s45.json"
+      },
+      "46": {
+        "accuracy": 60.46,
+        "elapsed_seconds": 1262.1426947116852,
+        "source": "artifacts/phase_08_checkpoints/two_stage_pud_s46.json"
+      },
+      "47": {
+        "accuracy": 61.72,
+        "elapsed_seconds": 1333.459356546402,
+        "source": "artifacts/phase_08_checkpoints/two_stage_pud_s47.json"
+      },
+      "48": {
+        "accuracy": 65.43,
+        "elapsed_seconds": 1242.7819216251373,
+        "source": "artifacts/phase_08_checkpoints/two_stage_pud_s48.json"
+      },
+      "49": {
+        "accuracy": 62.88,
+        "elapsed_seconds": 1352.1258635520935,
+        "source": "artifacts/phase_08_checkpoints/two_stage_pud_s49.json"
+      },
+      "50": {
+        "accuracy": 57.04,
+        "elapsed_seconds": 1210.918935060501,
+        "source": "artifacts/phase_08_checkpoints/two_stage_pud_s50.json"
+      },
+      "51": {
+        "accuracy": 59.94,
+        "elapsed_seconds": 1335.6295127868652,
+        "source": "artifacts/phase_08_checkpoints/two_stage_pud_s51.json"
+      }
+    }
+  },
+  "measured_gflops": null
+}

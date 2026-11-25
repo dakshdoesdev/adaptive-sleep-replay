@@ -1,0 +1,115 @@
+[INFO] 20-Nov-26 15:20:33 - Running Mammoth! on aee10aa607b7. 
+[INFO] 20-Nov-26 15:20:53 - NumExpr defaulting to 4 threads.
+[WARNING] 20-Nov-26 15:20:56 - Error in model tak
+[WARNING] 20-Nov-26 15:20:56 - Please install the CLIP package by running: pip install git+https://github.com/openai/CLIP.git
+[WARNING] 20-Nov-26 15:20:57 - Error in model moe-adapters
+[WARNING] 20-Nov-26 15:20:57 - [Errno 2] No such file or directory: '/kaggle/working/vendor/mammoth/models/moe_adapters_utils/bpe_simple_vocab_16e6.txt.gz'
+[WARNING] 20-Nov-26 15:20:57 - Error in model first-stage-starprompt
+[WARNING] 20-Nov-26 15:20:57 - Please install the CLIP package by running: pip install git+https://github.com/openai/CLIP.git (requires also `huggingface-hub`)
+[WARNING] 20-Nov-26 15:20:57 - Error in model icarl-casper
+[WARNING] 20-Nov-26 15:20:57 - No module named 'xitorch'
+[WARNING] 20-Nov-26 15:20:57 - Error in model starprompt
+[WARNING] 20-Nov-26 15:20:57 - Error in model lws
+[WARNING] 20-Nov-26 15:20:57 - kmeans_pytorch not installed. Please run `pip install kmeans-pytorch`.
+[WARNING] 20-Nov-26 15:20:57 - Error in model derpp-casper
+[WARNING] 20-Nov-26 15:20:58 - Error in model second-stage-starprompt
+[WARNING] 20-Nov-26 15:20:58 - Error in model clip
+[WARNING] 20-Nov-26 15:20:58 - Error in model xder-rpc-casper
+[WARNING] 20-Nov-26 15:20:58 - Error in model zscl
+[WARNING] 20-Nov-26 15:20:58 - [Errno 2] No such file or directory: '/kaggle/working/vendor/mammoth/models/zscl_utils/clip/bpe_simple_vocab_16e6.txt.gz'
+[WARNING] 20-Nov-26 15:20:58 - Error in model er-ace-casper
+[WARNING] 20-Nov-26 15:20:58 - Error in model attriclip
+[WARNING] 20-Nov-26 15:20:58 - [Errno 2] No such file or directory: '/kaggle/working/vendor/mammoth/models/attriclip_utils/clip/bpe_simple_vocab_16e6.txt.gz'
+[WARNING] 20-Nov-26 15:20:58 - Error in model cgil
+[WARNING] 20-Nov-26 15:20:58 - No backbone specified. Using default backbone (set by the dataset).
+[WARNING] 20-Nov-26 15:20:58 - No default configuration found in models/config/er.yaml.
+[ERROR] 20-Nov-26 15:20:58 - Could not retrieve git hash.
+[INFO] 20-Nov-26 15:20:58 - 
+╔═══════════════════════ CONFIGURATION ═══════════════════════╗
+║ Basic arguments:
+║   • backbone: resnet18
+║   • dataset: seq-cifar10
+║   • load_best_args: False
+║   • model: er
+║
+║ Configuration arguments:
+║   • model_config: default
+║
+║ Model-specific arguments:
+║   • buffer_size: 500
+║
+║ Dataset arguments:
+║   • transform_type: weak
+║
+║ Backbone arguments:
+║   • num_filters: 64
+║
+║ Management arguments:
+║   • base_path: data/
+║   • checkpoint_path: ./checkpoints/
+║   • code_optimization: 1
+║   • debug_mode: False
+║   • disable_log: False
+║   • distributed: no
+║   • enable_other_metrics: False
+║   • inference_only: False
+║   • non_verbose: True
+║   • num_workers: 2
+║   • permute_classes: False
+║   • results_path: results/
+║   • save_after_interrupt: True
+║   • save_checkpoint_mode: safe
+║   • seed: 43
+║
+║ Wandb arguments:
+║
+║ Experiment arguments:
+║   • batch_size: 64
+║   • eval_future: False
+║   • joint: 0
+║   • label_perc: 1.000000
+║   • label_perc_by_class: 1.000000
+║   • lr: 0.100000
+║
+║ Validation and fitting arguments:
+║   • early_stopping_epsilon: 0.000001
+║   • early_stopping_freq: 1
+║   • early_stopping_metric: loss
+║   • early_stopping_patience: 5
+║   • fitting_mode: epochs
+║   • n_epochs: 10
+║   • validation_mode: current
+║
+║ Optimizer and learning rate scheduler arguments:
+║   • drop_last: False
+║   • lr_milestones: []
+║   • optim_mom: 0.000000
+║   • optim_nesterov: False
+║   • optim_wd: 0.000000
+║   • optimizer: sgd
+║   • sched_multistep_lr_gamma: 0.100000
+║   • scheduler_mode: epoch
+║
+║ Noise arguments:
+║   • cache_path_noisy_labels: noisy_labels
+║   • disable_noisy_labels_cache: False
+║   • noise_rate: 0.000000
+║   • noise_type: symmetric
+║
+╚════════════════════════════════════════════════════════════╝
+[INFO] 20-Nov-26 15:20:59 - Using device cuda:0
+Traceback (most recent call last):
+  File "/kaggle/working/vendor/mammoth/main.py", line 566, in <module>
+    main()
+    ~~~~^^
+  File "/kaggle/working/vendor/mammoth/main.py", line 560, in main
+    model, dataset, args = initialize(args)
+                           ~~~~~~~~~~^^^^^^
+  File "/kaggle/working/vendor/mammoth/main.py", line 477, in initialize
+    base_path(args.base_path)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/kaggle/working/vendor/mammoth/utils/conf.py", line 139, in base_path
+    os.makedirs(override)
+    ~~~~~~~~~~~^^^^^^^^^^
+  File "<frozen os>", line 228, in makedirs
+FileExistsError: [Errno 17] File exists: 'data/'
