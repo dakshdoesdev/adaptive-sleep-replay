@@ -154,6 +154,21 @@ overwritten. Interrupted or failed runs retain available records and a status
 manifest. No model checkpoints, training images, credentials or private notes
 belong in the published evidence.
 
+### Kaggle notebook
+
+[`kaggle_phase09a_forgetting_prediction.ipynb`](../notebooks/kaggle_phase09a_forgetting_prediction.ipynb)
+pins the published experiment, helper and tests to commit
+`440eba5ca94620be6f6a88bab8970c6a20432908` and verifies each file's SHA-256 before
+execution. Its default is 64 batches per task on GPU 0 if available, with a CPU
+fallback and no multi-seed sweep. It runs the regression suite first and packages
+the resulting records, summary, command and source revision for download, including
+failure evidence. Set `STEPS_PER_TASK = 0` for a full one-pass development run.
+
+Use Kaggle's **Code → Import Notebook → GitHub** route with this repository and
+the notebook path above. This avoids uploading a local file through the browser
+extension. Internet is needed for the pinned source and an uncached CIFAR-10
+download. Check actual accelerator availability and account quota before a long run.
+
 ## Literature and next gate
 
 [MIR](https://proceedings.neurips.cc/paper/2019/hash/15825aee15eb335cc13f9b559f166ee8-Abstract.html)

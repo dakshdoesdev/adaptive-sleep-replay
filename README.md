@@ -19,6 +19,11 @@ contains 36 diagnostic checks and eight paired interventions, with raw records,
 source hashes and both parameter-only and BatchNorm-inclusive damage metrics.
 These temporally dependent observations do not establish a controller advantage.
 
+The [Kaggle-ready Phase 9A notebook](notebooks/kaggle_phase09a_forgetting_prediction.ipynb)
+downloads only the required public source files, verifies their commit and SHA-256
+pins, runs the 14 regression tests, then runs a bounded diagnostic trajectory.
+Import it in Kaggle using **Import Notebook → GitHub**, with Internet enabled.
+
 ```bash
 python3 -m unittest experiments.test_forgetting_prediction
 python3 experiments/forgetting_prediction.py --steps-per-task 64 --out artifacts/phase_09a_new
