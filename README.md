@@ -2,6 +2,28 @@
 
 # Adaptive Sleep Replay: Continual Learning Under Compute & Memory Constraints
 
+## Phase 9A: forgetting-prediction diagnostics
+
+The [Phase 9A experiment](experiments/forgetting_prediction.py) measures whether
+gradient magnitude, actual optimizer movement, cached logit drift, old-memory loss
+and classifier/full-gradient interference predict damage on a separate
+training-only diagnostic split. Paired replay/no-replay branches measure short-horizon
+benefit and current-task cost without altering the main training trajectory.
+
+This is a diagnostic study, **not a validated adaptive controller or a new
+accuracy/compute result**. The backbone differs from the historical Mammoth grid.
+Read the [protocol, costs and limits](notes/phase09a-forgetting-prediction.md).
+
+The [one-pass seed-42 development evidence](artifacts/phase_09a_development_final_seed42_20261126/README.md)
+contains 36 diagnostic checks and eight paired interventions, with raw records,
+source hashes and both parameter-only and BatchNorm-inclusive damage metrics.
+These temporally dependent observations do not establish a controller advantage.
+
+```bash
+python3 -m unittest experiments.test_forgetting_prediction
+python3 experiments/forgetting_prediction.py --steps-per-task 64 --out artifacts/phase_09a_new
+```
+
 **Start here:** [Project context for GPT and reviewers](CONTEXT.md). It separates recorded results, later code changes, and unresolved research claims.
 
 [![Open In Colab (Lab Notebook)](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/dakshdoesdev/adaptive-sleep-replay/blob/main/notebooks/adaptive_sleep_replay_lab.ipynb)

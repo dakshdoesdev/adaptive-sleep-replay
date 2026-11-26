@@ -64,6 +64,28 @@ Closest comparison families include k-FPF, learned replay scheduling, adaptive m
 
 > Read CONTEXT.md first, then the raw evidence and current implementation. Separate historical results from later code changes. Check experimental fairness, causal explanations, matched periodic controls, multiplicity corrections, and complete compute accounting. Treat paper drafts as hypotheses rather than facts. Suggest the smallest discriminating experiment before a large GPU grid; do not invent missing measurements or claim novelty from a single seed.
 
+## Phase 9A: forgetting-prediction diagnostics (2026-11-26)
+
+The [new diagnostic runner](experiments/forgetting_prediction.py) implements the
+[Phase 9A protocol](notes/phase09a-forgetting-prediction.md): signal probes use
+replay memory, while harmful-update outcomes use disjoint training-only diagnostic
+examples. Paired temporary replay/no-replay learners share initial model/optimizer
+state and future wake batches; they never alter the master training trajectory.
+
+The [recorded development run](artifacts/phase_09a_development_final_seed42_20261126/README.md)
+completed one pass through 49,840 training examples, with 36 diagnostic checks and
+eight interventions on seed 42. It uses the Phase 5 torchvision model builder,
+not the historical Mammoth setup. Scores with and without the wake BatchNorm
+update are reported separately; post-wake displacement is not a pre-update
+forecast. The raw records and exact source hashes are published. Fourteen focused
+CPU tests cover state/RNG isolation, optimizer displacement, gradient sign, split
+separation, metrics and branch scheduling.
+
+This is an exploratory diagnostic result. The official test set, independent
+evaluation seeds, controller comparisons and actual net FLOP savings remain
+unvalidated. Existing historical replay results still do not validate newer
+replay implementations.
+
 ## Publication boundaries
 
 Training datasets, model checkpoints, duplicate distribution bundles, downloaded paper PDFs, private correspondence drafts, credentials, and local orchestration state are excluded. Historical logs retain execution arguments and environment paths as provenance; do not execute stored log representations as code.
