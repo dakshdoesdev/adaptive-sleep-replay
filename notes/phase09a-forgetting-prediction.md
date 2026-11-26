@@ -169,6 +169,17 @@ the notebook path above. This avoids uploading a local file through the browser
 extension. Internet is needed for the pinned source and an uncached CIFAR-10
 download. Check actual accelerator availability and account quota before a long run.
 
+The [first hosted attempt](../artifacts/phase_09a_kaggle_failed_download_20261126/README.md)
+passed all tests but failed the dataset integrity check before training. Its
+failure manifest and command are retained rather than counted as a result.
+The notebook bootstrap now downloads the canonical archive from the public
+[Kaggle mirror](https://www.kaggle.com/datasets/pankrzysiu/cifar10-python), enforcing
+torchvision's archive MD5 (`c58f30108f718f92721af3b95e74349a`) and extracted-file
+checksums. The mirrored archive was independently streamed and hashed before the
+retry. Dataset setup time is recorded separately in `source_revision.json`.
+Setup failures are packaged and fail the notebook without starting training.
+The diagnostic implementation remains pinned to the original tested commit.
+
 ## Literature and next gate
 
 [MIR](https://proceedings.neurips.cc/paper/2019/hash/15825aee15eb335cc13f9b559f166ee8-Abstract.html)

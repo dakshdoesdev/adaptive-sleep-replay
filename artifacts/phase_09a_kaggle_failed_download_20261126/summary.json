@@ -1,0 +1,39 @@
+{
+  "status": "FAILED",
+  "config": {
+    "arch": "resnet18",
+    "device": "cuda:0",
+    "data_dir": "/kaggle/working/cifar10",
+    "seed": 42,
+    "task_limit": 5,
+    "steps_per_task": 64,
+    "batch_size": 32,
+    "diagnostic_per_class": 16,
+    "probe_size": 32,
+    "buffer_size": 500,
+    "check_every": 8,
+    "branch_every": 32,
+    "branch_horizon": 2,
+    "wake_loss": "ace",
+    "lr": 0.03,
+    "momentum": 0.9,
+    "weight_decay": 0.0005,
+    "damage_threshold": 0.0001,
+    "synthetic": false,
+    "out": "/kaggle/working/phase09a_results_20261126_130757"
+  },
+  "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+  "torch": "2.11.0+cu130",
+  "numpy": "2.1.3",
+  "source_sha256": {
+    "forgetting_prediction.py": "78abeccd80dce4da59badaa8bdb9d6f480f49ba32ac7af99edcc9c95839a3a18",
+    "compare_two_stage_consolidation.py": "86814fcc3f510d2e40556b238c22c8e182b7bd625e5a77b97d3dc8c597b96de9"
+  },
+  "git_head": null,
+  "test_set_accessed": false,
+  "training_replay_policy": "none; probes and branches are offline diagnostics",
+  "data_kind": "CIFAR10_training_partition",
+  "hardware": "Tesla T4",
+  "error": "RuntimeError: File not found or corrupted.",
+  "elapsed_seconds": 765.7218657609999
+}

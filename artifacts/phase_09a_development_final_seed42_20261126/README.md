@@ -35,6 +35,8 @@ On this trajectory the expensive full-gradient reference was more informative ab
 
 All 8 replay interventions reduced the held-out old-class loss over their two-step horizon. 3 also increased current-task diagnostic loss. Both outcomes, unequal replay compute, and branch timings are retained in the raw records. This does not establish a net Pareto benefit.
 
+The distinction between explanation and prediction matters: for the next sampled check, 32 wake steps later within the same task, the post-wake displacement-based score had Spearman **0.042** and AP **0.637** over 32 pairs, against a positive-damage fraction of **0.656**. The stronger same-update association therefore does not establish a useful forecasting trigger. Per-task and lagged results must be inspected rather than selecting the best pooled column.
+
 ## Reproduction and provenance
 
 ```bash
