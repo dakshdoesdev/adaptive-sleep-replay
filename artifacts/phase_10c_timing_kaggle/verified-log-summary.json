@@ -1,0 +1,31 @@
+{
+  "protocol": "sleep-now-vs-delay-v1",
+  "provenance": "Selected verified private Kaggle Tesla T4 log fields transcribed for public reproducibility; not the raw logs",
+  "primary": "equal-dose endpoint",
+  "delay_wake_updates": 4,
+  "horizon_wake_updates": 8,
+  "utility_penalty": 1,
+  "official_test_loaded": false,
+  "per_seed": [
+    {
+      "seed": 42,
+      "pairs": 32,
+      "old_loss_advantage": -0.017838784959167242,
+      "current_loss_cost": 0.017687946557998657,
+      "endpoint_net": -0.0355267315171659,
+      "path_average_net": 0.08180446721962653,
+      "net_positive_n": 13
+    },
+    {
+      "seed": 43,
+      "pairs": 32,
+      "old_loss_advantage": 0.026744511909782887,
+      "current_loss_cost": -0.03139900416135788,
+      "endpoint_net": 0.058143516071140766,
+      "path_average_net": 0.08000074984738603,
+      "net_positive_n": 19
+    }
+  ],
+  "runner_sha256": "23da1458b22d438452fc9572e9bb2ce3d10012cd1e9481e1a319875f25979734",
+  "scope": "Two development trajectories; checkpoint pairs are correlated. No confirmatory gain."
+}

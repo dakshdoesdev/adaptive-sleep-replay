@@ -41,3 +41,18 @@ The target is **80–90% final mean class-incremental accuracy** on the five-tas
 **What happened.** The masked arm reproduced 18.92% global accuracy and scored 0.00% on the final task globally, but 85.00% when predictions were restricted to its two labels. The restricted number uses task identity and is a diagnostic only. Unmasked sample-count weighting gave 13.56% global accuracy and shifted the failure toward old classes. Class-balanced continuous reached **35.96%**, up **17.04 percentage points** versus the masked reference at matched examples and memory; class-balanced periodic reached **26.88%**. These are single-seed development results. See the [method and commands](phase10b-balance.md) and [recorded metrics](../artifacts/phase_10b_dev42_two_epoch_m500/summary.json).
 
 **Interpretation.** The two-way diagnostic shows the masked model could distinguish the newest pair but failed to select them against all classes. Balancing the unmasked loss partly corrected that trade-off. It did not establish a timing advantage: the continuous arm outperformed the periodic grouping, and the two calculate gradients at different points. A private Kaggle run now measures the separate now-versus-delay contrast on two development seeds.
+
+## 2026-12-03 · Equal-dose sleep timing on two Kaggle T4 trajectories
+
+**Question.** What changes if I move the same replay update four wake batches earlier? I used a split-CIFAR-10 ResNet-18, 500 saved examples, a training-only holdout, a common endpoint at eight wake batches, and a unit current-loss penalty. The two branches reused the same replay batch, wake batches and starting state. The GPU smoke passed before development. Each seed completed 32 score-blind pairs; each branch arm processed 32 replay steps and 256 future wake steps across its pairs.
+
+| Development seed | Endpoint old loss advantage | Endpoint current loss cost | Endpoint net D | Path-average net D | Positive endpoint pairs |
+|---|---:|---:|---:|---:|---:|
+| 42 | −0.01784 | +0.01769 | −0.03553 | +0.08180 | 13/32 |
+| 43 | +0.02674 | −0.03140 | +0.05814 | +0.08000 | 19/32 |
+
+All values are average cross-entropy effects, not percentages. Positive advantage means earlier replay gave lower old loss; positive cost means earlier replay gave higher current loss. Net D is advantage minus cost. Path average is a separate online metric and includes intermediate points before the delayed branch has spent its replay.
+
+**What happened.** Earlier replay improved utility along the path in both trajectories, but the final equal-dose effect reversed across seeds. At the endpoint, the old-class contrast was mostly within-group discrimination on these trajectories, while the current-class contrast was mostly between-group logit competition. That decomposition is descriptive, not an identification of the training mechanism.
+
+**What did not work.** “Always sleep earlier” is not supported. I will keep a fixed schedule as the control and test whether pre-replay within-group loss drift and between-group competition predict the timing effect on new trajectories. I will verify these against old loss alone and task position, not optimize the delay on the two trajectories reported here.
