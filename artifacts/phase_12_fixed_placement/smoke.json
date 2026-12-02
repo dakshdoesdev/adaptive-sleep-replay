@@ -1,0 +1,288 @@
+{
+  "protocol": "phase12-fixed-early-vs-late-dev-v1",
+  "official_test_loaded": false,
+  "smoke_only": true,
+  "primary_metric": "final development Class-IL, all 10 logits, no task ID",
+  "hardware": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "torch": "2.11.0+cu130",
+  "source_sha256": {
+    "phase12_fixed_placement.py": "ee0be06d2c8fa3fc63a55c121fde3a5daf93062149d4d1f96d8d3c152a6670cf",
+    "phase10_balance.py": "ed19a08a4694931f45d370873b1a40b8d5b519869f26fa9b6f451bfbda9c5833",
+    "phase10_training.py": "a6c756ac5475215d82e2bf5c5eee950d7e9a50e8cb75ce97bb030d38ec53e388",
+    "replay_quota.py": "d175d31f2f0cb44a8bcd59ab0f0533dd11780b6a117a10accd7ca42dd9e7fc52",
+    "replay_utility.py": "49fd189999457611a5394299c885f4d8627762ef4058b3b047f85b0026dc3013",
+    "forgetting_prediction.py": "78abeccd80dce4da59badaa8bdb9d6f480f49ba32ac7af99edcc9c95839a3a18",
+    "compare_two_stage_consolidation.py": "86814fcc3f510d2e40556b238c22c8e182b7bd625e5a77b97d3dc8c597b96de9"
+  },
+  "config": {
+    "device": "cuda",
+    "seed": 912,
+    "tasks": 2,
+    "epochs": 1,
+    "steps_per_epoch": 8,
+    "batch_size": 16,
+    "window": 4,
+    "replay_per_wake": 4,
+    "buffer_size": 100,
+    "lr": 0.08,
+    "warmup": 4,
+    "holdout_limit": 12,
+    "no_amp": false,
+    "no_aug": false,
+    "verify_transformed_batches": true
+  },
+  "heldout_partition_sha256": "258b66dd19753d594617f4b022190a4c794627209cfdcecca1ddfc66e4a0a8dc",
+  "transformed_tensor_hash_audit": true,
+  "arm_execution_order": [
+    "early",
+    "late"
+  ],
+  "arms": {
+    "early": {
+      "method": "early",
+      "offset": 0,
+      "initial_state_sha256": "6a1ed3bc8441a6e4fa2f21f1fba714b08fcefdd5f1f797e5d3c9c482b1fe7c4c",
+      "tasks": [
+        {
+          "class_il_by_task": [
+            0.5
+          ],
+          "task_masked_diagnostic": [
+            0.5
+          ],
+          "class_il_predictions_by_label_group": [
+            [
+              24,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "wake_steps": 8,
+          "replay_steps": 0,
+          "chosen_slots": [],
+          "memory_examples": 20,
+          "wake_order_sha256": "6639cc0ee4d5c62effd9796d8e91cee1c4379ec29e5ac3779cc2d6d201d1e84f",
+          "wake_lr_sha256": "40c52b8fd265c10927fd85032f0b188750f4182738f5c71f6fc7be50370db828",
+          "replay_lr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "replay_raw_content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "wake_augmentation_begin_sha256": "cbbbe4d50833c49ba1ff09237221fcaceabc7aa0adf64d5bd3bdfe256defa0d0",
+          "wake_augmentation_end_sha256": "a1fcefd5372112086a5a3775a08779b083b2b59c79b4b9ca9225111918a4b850",
+          "transformed_wake_sha256": "80106bab8fe879531eeea600ca752bfa1efca27aeef066be61fb0f9f28a3d322",
+          "transformed_replay_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "class_il_by_task": [
+            0.5,
+            0.0
+          ],
+          "task_masked_diagnostic": [
+            0.5,
+            0.5
+          ],
+          "class_il_predictions_by_label_group": [
+            [
+              24,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              24,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "wake_steps": 8,
+          "replay_steps": 2,
+          "chosen_slots": [
+            0,
+            4
+          ],
+          "memory_examples": 40,
+          "wake_order_sha256": "0d639f257eab76f534d647a0d976b8f044372db8643978271a800ba30f202c5d",
+          "wake_lr_sha256": "40c52b8fd265c10927fd85032f0b188750f4182738f5c71f6fc7be50370db828",
+          "replay_lr_sha256": "f0ad40e7f33460e52eb1c3b4749099957fc6e4549c8773622225fab22938d301",
+          "replay_raw_content_sha256": "46ed761faa7fa94d13a841ee74005438231f71e9ebab9408b8c946dbcd81f69f",
+          "wake_augmentation_begin_sha256": "a1fcefd5372112086a5a3775a08779b083b2b59c79b4b9ca9225111918a4b850",
+          "wake_augmentation_end_sha256": "e5ad67787b49073e8bb12f32c5cf81323e04a40b71a551a71a906d49f8fe9337",
+          "transformed_wake_sha256": "d4c9b99e1916d00996364b7528b2b0098f390c61d13b7bf9e6facf91f8437be6",
+          "transformed_replay_sha256": "66a5094f738c9cb26348fdf0694bc0a3b95f0dce6260dce0370a10e0ceec4ec6"
+        }
+      ],
+      "wake_examples": 256,
+      "replay_examples": 32,
+      "wake_steps": 16,
+      "replay_steps": 2,
+      "optimizer_steps": 16,
+      "monitor_calls": 0,
+      "monitor_examples": 0,
+      "skipped_updates": 0,
+      "training_seconds_including_audit": 0.5895678269998825,
+      "final_class_il_accuracy": 0.25,
+      "final_old_accuracy": 0.5,
+      "final_last_task_accuracy": 0.0,
+      "mean_forgetting": 0.0,
+      "peak_cuda_bytes": 227702272,
+      "final_state_sha256": "85cda061c7ea55b268246c68069b2d765dcc5df8b2d4622a26b1b631561017c7"
+    },
+    "late": {
+      "method": "late",
+      "offset": 3,
+      "initial_state_sha256": "6a1ed3bc8441a6e4fa2f21f1fba714b08fcefdd5f1f797e5d3c9c482b1fe7c4c",
+      "tasks": [
+        {
+          "class_il_by_task": [
+            0.5
+          ],
+          "task_masked_diagnostic": [
+            0.5
+          ],
+          "class_il_predictions_by_label_group": [
+            [
+              24,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "wake_steps": 8,
+          "replay_steps": 0,
+          "chosen_slots": [],
+          "memory_examples": 20,
+          "wake_order_sha256": "6639cc0ee4d5c62effd9796d8e91cee1c4379ec29e5ac3779cc2d6d201d1e84f",
+          "wake_lr_sha256": "40c52b8fd265c10927fd85032f0b188750f4182738f5c71f6fc7be50370db828",
+          "replay_lr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "replay_raw_content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "wake_augmentation_begin_sha256": "cbbbe4d50833c49ba1ff09237221fcaceabc7aa0adf64d5bd3bdfe256defa0d0",
+          "wake_augmentation_end_sha256": "a1fcefd5372112086a5a3775a08779b083b2b59c79b4b9ca9225111918a4b850",
+          "transformed_wake_sha256": "80106bab8fe879531eeea600ca752bfa1efca27aeef066be61fb0f9f28a3d322",
+          "transformed_replay_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "class_il_by_task": [
+            0.041666666666666664,
+            0.4583333333333333
+          ],
+          "task_masked_diagnostic": [
+            0.375,
+            0.5
+          ],
+          "class_il_predictions_by_label_group": [
+            [
+              2,
+              0,
+              0,
+              22,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              21,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "wake_steps": 8,
+          "replay_steps": 2,
+          "chosen_slots": [
+            3,
+            7
+          ],
+          "memory_examples": 40,
+          "wake_order_sha256": "0d639f257eab76f534d647a0d976b8f044372db8643978271a800ba30f202c5d",
+          "wake_lr_sha256": "40c52b8fd265c10927fd85032f0b188750f4182738f5c71f6fc7be50370db828",
+          "replay_lr_sha256": "f0ad40e7f33460e52eb1c3b4749099957fc6e4549c8773622225fab22938d301",
+          "replay_raw_content_sha256": "46ed761faa7fa94d13a841ee74005438231f71e9ebab9408b8c946dbcd81f69f",
+          "wake_augmentation_begin_sha256": "a1fcefd5372112086a5a3775a08779b083b2b59c79b4b9ca9225111918a4b850",
+          "wake_augmentation_end_sha256": "e5ad67787b49073e8bb12f32c5cf81323e04a40b71a551a71a906d49f8fe9337",
+          "transformed_wake_sha256": "d4c9b99e1916d00996364b7528b2b0098f390c61d13b7bf9e6facf91f8437be6",
+          "transformed_replay_sha256": "66a5094f738c9cb26348fdf0694bc0a3b95f0dce6260dce0370a10e0ceec4ec6"
+        }
+      ],
+      "wake_examples": 256,
+      "replay_examples": 32,
+      "wake_steps": 16,
+      "replay_steps": 2,
+      "optimizer_steps": 16,
+      "monitor_calls": 0,
+      "monitor_examples": 0,
+      "skipped_updates": 0,
+      "training_seconds_including_audit": 0.16815260800012766,
+      "final_class_il_accuracy": 0.25,
+      "final_old_accuracy": 0.041666666666666664,
+      "final_last_task_accuracy": 0.4583333333333333,
+      "mean_forgetting": 0.4583333333333333,
+      "peak_cuda_bytes": 226522624,
+      "final_state_sha256": "601e0ad982caf37f7e808375d4c6f8af8c903069d2027a059e082e7e4ef1bc91"
+    }
+  },
+  "complete": true,
+  "budget_checks": {
+    "initial_state_sha256": true,
+    "wake_examples": true,
+    "replay_examples": true,
+    "wake_steps": true,
+    "replay_steps": true,
+    "optimizer_steps": true,
+    "monitor_calls": true,
+    "monitor_examples": true,
+    "skipped_updates": true,
+    "task_wake_steps": true,
+    "task_replay_steps": true,
+    "task_memory_examples": true,
+    "task_wake_order_sha256": true,
+    "task_wake_lr_sha256": true,
+    "task_replay_lr_sha256": true,
+    "task_replay_raw_content_sha256": true,
+    "task_wake_augmentation_begin_sha256": true,
+    "task_wake_augmentation_end_sha256": true,
+    "task_transformed_wake_sha256": true,
+    "task_transformed_replay_sha256": true,
+    "probes_disabled": true,
+    "zero_skips": true,
+    "early_and_late_offsets": true
+  },
+  "early_minus_late": {
+    "final_class_il_accuracy": 0.0,
+    "final_old_accuracy": 0.4583333333333333,
+    "final_last_task_accuracy": -0.4583333333333333,
+    "mean_forgetting": -0.4583333333333333
+  }
+}

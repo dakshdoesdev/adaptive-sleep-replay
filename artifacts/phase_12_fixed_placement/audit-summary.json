@@ -1,0 +1,33 @@
+{
+  "summary_sha256": {
+    "smoke": "6dd8f76e80c298a16002d52342c44b57ba1d319a3bdb7ca0a54b36af1d718787",
+    "seed-52": "40fc542b47427c86d1b4f47e43b010e812e803a2389d63d6a897f39f4b04638a",
+    "seed-53": "3c04d77f1b176f3162f5b05fc41205e4282f37b00ac63577e812b6e2585bc5f8"
+  },
+  "training_revision": "d407b93",
+  "official_test_loaded": false,
+  "verified": [
+    "source hashes VS published code",
+    "shared holdout partition",
+    "actual placement slots",
+    "per-task and total exposures",
+    "final memory",
+    "initialization and wake order hashes",
+    "wake RNG boundary hashes",
+    "raw replay hashes",
+    "wake and replay LR hashes",
+    "zero probes and AMP skips",
+    "outcomes and forgetting recomputed from per-task metrics",
+    "transformed tensors matched in smoke only"
+  ],
+  "early_minus_late_final_class_il_pp": {
+    "52": -1.4,
+    "53": 1.72
+  },
+  "mean_early_minus_late_final_class_il_pp": 0.16,
+  "development_followup_rule": {
+    "require_same_nonzero_direction": true,
+    "minimum_absolute_mean_pp": 1.0,
+    "passed": false
+  }
+}

@@ -14,7 +14,7 @@
 | Phase 10C | Two 32-pair Kaggle T4 development trajectories completed | Early replay improved utility along training on both seeds, but equal-dose endpoint utility reversed sign. Path metrics have a temporarily unequal dose. |
 | Phase 10D | Four development trajectories; 96 raw forks independently audited | Do not deploy component-drift gate. It underperformed the clock on average and had insufficient calibration for early actions. See results below. |
 | Phase 11 | Four new CUDA development seeds completed; the frozen feasibility gate failed | 96 pairs; ΔSpearman +.04217 vs +.05 required, with 3/4 of seeds positive. Do not deploy or retune. |
-| Phase 12 | Registered; real CUDA mechanics passed; six-epoch GPU pilot running | Sequential seeds 52–53, early offset 0 vs late offset 3, no monitoring, matched window LR. No full result yet. |
+| Phase 12 | Two six-epoch development seed pairs completed and audited | Early minus late: −1.40 and +1.72 points, mean +0.16. The overnight follow-up rule failed; no official-test run or adaptive gate. |
 
 ## Phase 10D audit
 
@@ -43,15 +43,28 @@ overhead was 50–56 forwards per seed and used extra diagnostic images
 outside the nominal 500 replay items. Do not call this exact memory matching
 or a negative result about every possible replay mechanism.
 
+## Phase 12 fixed-placement pilot
+
+Early replay ended with higher old-class accuracy on both seeds (+3.20 and
++4.05 points) and lower mean forgetting (−14.95 and −5.65 points). It also
+ended with lower newest-task accuracy (−19.80 and −7.60 points), offsetting
+the retention gains. The final global effect changed sign across seeds.
+These are two development trajectories, not a stable effect or an adaptive
+policy result. All locked counts and applicable hash checks passed.
+See the [result and interpretation](notes/research-log.md#2026-12-03--phase-12-fixed-placement-pilot)
+and [audit](artifacts/phase_12_fixed_placement/audit-summary.json).
+
 **Open:** Which aspects of real applied parameter movement, optimizer state,
 or normalization make equal-dose timing matter? Is the effect predictable
 beyond training age, and does it survive a stronger recipe? Does sleeping
 earlier buy practically useful earlier retention at a terminal cost?
 The last question is about learning curves, not biology.
 
-**Next:** Review [Phase 12 fixed-placement controls](notes/phase12-fixed-replay-placement.md).
-The stronger-backbone, end-to-end policy experiment is separate from the diagnostic. No official evaluation cohort or paper-level performance
-claim is locked yet. Verify access to university GPU before counting it;
-use only bounded available local/free Kaggle compute.
+**Next:** Keep continuous class-balanced replay as the strongest measured
+development reference. Do not fit another trigger to the failed timing
+screens. Before new GPU work, define and preregister an independent
+development comparison that states the old/new trade-off and distinguishes
+overall accuracy from forgetting. The [fixed-placement protocol](notes/phase12-fixed-replay-placement.md)
+does not justify escalation to the official test. No paper-level performance claim is locked.
 
 [Research log](notes/research-log.md) · [Literature matrix](notes/asr-literature-matrix.md) · [Reviewer challenges](notes/asr-reviewer-objections.md).

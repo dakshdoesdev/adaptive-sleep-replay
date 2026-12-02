@@ -125,3 +125,37 @@ smoke completed with matching initialization, transformed batches, rates,
 exposures and actual update counts, no probes and no AMP skips. The six-epoch
 fixed early/late comparison on seeds 52–53 is running. No final Phase 12
 result is claimed.
+
+## 2026-12-03 · Phase 12 fixed-placement pilot
+
+Both six-epoch RTX 3050 development pairs completed. Each arm used 2,160
+wake/optimizer steps, 276,480 wake exposures, 432 mixed replay events, 55,296
+replay exposures, and 500 final memory slots; neither used probes or skipped
+an AMP update. The model initialization, wake order, wake augmentation RNG
+boundaries, replay payload, and wake/replay learning-rate hashes matched
+within each pair. The CUDA smoke additionally verified the actual augmented
+tensor hashes; the full runs did not collect those hashes. No official test
+was loaded.
+
+| Seed | Placement | Final global Class-IL | Older classes | Newest task | Mean forgetting |
+|---|---|---:|---:|---:|---:|
+| 52 | Early | 38.76% | 33.85% | 58.40% | 35.00% |
+| 52 | Late | 40.16% | 30.65% | 78.20% | 49.95% |
+| 53 | Early | 37.92% | 32.60% | 59.20% | 38.40% |
+| 53 | Late | 36.20% | 28.55% | 66.80% | 44.05% |
+
+**Decision.** Early minus late on the primary endpoint was −1.40 and +1.72
+percentage points (mean +0.16). Neither part of the overnight follow-up rule
+was met: consistent nonzero direction and at least 1 point absolute mean.
+Early placement reduced forgetting in both runs but also reduced newest-task
+accuracy. This is a descriptive trade-off. The mixed update changed which
+wake minibatch was paired with replay, as well as its position in optimizer
+and normalization history. This experiment does not isolate any one of
+those pathways, and two seeds cannot establish their generality. Do not
+escalate to official testing on these results.
+
+**Evidence.** [Protocol](phase12-fixed-replay-placement.md) ·
+[Audit](../artifacts/phase_12_fixed_placement/audit-summary.json) ·
+[Smoke](../artifacts/phase_12_fixed_placement/smoke.json) ·
+[Seed 52](../artifacts/phase_12_fixed_placement/seed-52.json) ·
+[Seed 53](../artifacts/phase_12_fixed_placement/seed-53.json).
