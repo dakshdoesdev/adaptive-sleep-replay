@@ -15,6 +15,8 @@
 | Phase 10D | Four development trajectories; 96 raw forks independently audited | Do not deploy component-drift gate. It underperformed the clock on average and had insufficient calibration for early actions. See results below. |
 | Phase 11 | Source frozen; real CUDA smoke passed, four-seed run launched | 14 checks passed; a matched real-GPU smoke recorded zero feature probe forwards. Development seeds 48–51 running. No performance result yet. |
 
+| Phase 12 | Two-seed development protocol registered; CPU mechanics passed | End-to-end fixed early vs late on the stronger class-balanced recipe; launch only after Phase 11 and a real CUDA smoke. |
+
 ## Phase 10D audit
 
 24 forks each on seeds 44–47. Each fork used eight identical wake batches

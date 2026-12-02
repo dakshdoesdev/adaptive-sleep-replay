@@ -100,3 +100,9 @@ records exact evidence, failures and outstanding objections.
 are available. A real CIFAR-10 RTX 3050 smoke preserved Phase 10D paired exposure,
 replay identities, and clock covariates; 14 tests passed. I launched the four
 frozen development seeds after registering the decision rule. No full result yet.
+
+**End-to-end control prepared.** I registered [Phase 12](phase12-fixed-replay-placement.md)
+on development seeds 52 and 53. A four-wake window moves the same batch from
+offset 0 to 3 on the six-epoch class-balanced backbone, with equal within-window
+LR, matched update counts, and no sensing probes. CPU mechanics passed. The
+full run waits for GPU release and a real CUDA smoke. No result is claimed.
