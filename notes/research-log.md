@@ -73,3 +73,11 @@ All values are average cross-entropy effects, not percentages. Positive advantag
 **What did not work.** The old-loss trigger was 3.20 points below random and 2.12 points below periodic at matched timing work. Moving to a more selective trigger requires evidence that it predicts when replay is useful, not simply that it detects a loss spike.
 
 **Next hypothesis.** Before spending a replay slot, measure whether loss came from losing discrimination *within old classes* or from changing score competition *between old and new classes*. Use sparse training-only probes disjoint from replay, wake updates and evaluation. Measure recent changes separately, then test whether they predict the same-dose now-versus-delay contrast on entirely held-out seeds. Baselines are current total old loss, time since replay and task position. If the split signal cannot beat these controls, do not deploy it. If it can, learn a conservative gate that falls back to periodic when expected timing benefit is small or uncertain, and test it against equal-budget random and periodic schedules.
+
+## 2026-12-03 · Discrimination-drift gate, frozen screen
+
+**What I built.** The [equation and paper rationale](discrimination-drift-sleep.md) separate within-old-class loss from competition with all other logits. I test whether their recent changes predict the same-replay now-versus-delay benefit, beyond age, task position and total old loss. The [code and reproduction commands](sleep-drift-risk-gate.md) reserve independent probe and outcome images, use preselected checkpoints, and fit, calibrate and test on separate full seeds.
+
+**What happened so far.** The real CIFAR-10 CUDA smoke verified the measurement and fork mechanics. Ten tests passed. The frozen four-seed screen is running (seeds 44–47; 24 pairs each; four-wake delay; eight-wake endpoint; no official test). This is a predictor screen, not a deployed scheduler comparison. With one calibration seed per rotation the conservative gate must abstain at the predeclared risk level, so the screen tests ranking, not the controller’s final accuracy.
+
+**What could rule it out.** If component drift does not improve out-of-seed ranking relative to total-loss and clock controls, it does not justify moving the replay slot. A later online experiment must match replay and probe work and count probe storage inside the memory cap.
