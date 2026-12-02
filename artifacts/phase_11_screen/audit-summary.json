@@ -1,0 +1,251 @@
+{
+  "scope": "Frozen development predictor screen, no official test or deployed controller",
+  "gate": {
+    "advance": false,
+    "paired_delta_spearman_mean": 0.04217391304347824,
+    "positive_seeds": 3,
+    "augmented_spearman_mean": 0.22826086956521735,
+    "criterion": "mean paired \u0394\u03c1\u22650.05, positive \u0394\u03c1 on \u22653/4 seeds, augmented mean \u03c1>0; defined on every fold"
+  },
+  "gate_sha256": "8692955f7d61bf2c4c967390990d9cea6f4d158196b01fc8df062b2aaff70618",
+  "source_sha256": {
+    "sleep_displacement.py": "f24fc9ed31eb573c3e3c4c83d52e592d773bc22698b8be884385b5df82d09abd",
+    "sleep_drift_features.py": "3234ce081589acd959f67d63cdbb921e250cd0cef64dc774e262a9b606fa8522",
+    "sleep_timing_effect.py": "23da1458b22d438452fc9572e9bb2ce3d10012cd1e9481e1a319875f25979734",
+    "replay_utility.py": "49fd189999457611a5394299c885f4d8627762ef4058b3b047f85b0026dc3013",
+    "replay_quota.py": "d175d31f2f0cb44a8bcd59ab0f0533dd11780b6a117a10accd7ca42dd9e7fc52",
+    "forgetting_prediction.py": "78abeccd80dce4da59badaa8bdb9d6f480f49ba32ac7af99edcc9c95839a3a18",
+    "compare_two_stage_consolidation.py": "86814fcc3f510d2e40556b238c22c8e182b7bd625e5a77b97d3dc8c597b96de9"
+  },
+  "evaluator_sha256": "1ba6344bd0cadf70f522dfa4b878d71f496f0250bcfb99f7ba823c057027c1dd",
+  "seeds": [
+    {
+      "seed": 48,
+      "pairs": 24,
+      "positive_net": 13,
+      "config": {
+        "device": "cuda",
+        "arch": "resnet18",
+        "synthetic": false,
+        "seed": 48,
+        "tasks": 5,
+        "steps_per_task": 64,
+        "batch_size": 64,
+        "candidate_every": 4,
+        "checkpoints": 6,
+        "horizon": 8,
+        "delay": 4,
+        "quota": 12,
+        "buffer_size": 500,
+        "replay_size": 32,
+        "outcome_n": 16,
+        "lr": 0.03,
+        "utility_penalty": 1.0
+      },
+      "counts": {
+        "wake_updates": 320,
+        "master_replay_updates": 48,
+        "probe_calls": 0,
+        "probe_examples": 0,
+        "pairs": 24,
+        "wake_displacement_updates": 320,
+        "anchor_resets": 48
+      },
+      "instrumentation": {
+        "head_parameters": 5130,
+        "extra_image_memory_slots": 0,
+        "feature_timer_blocks": 718,
+        "host_elapsed_seconds": 1.061622531017747,
+        "cuda_event_elapsed_seconds": 0.029711615529609846,
+        "measurement_note": "Host includes event instrumentation and checkpoint item transfers; CUDA event spans only feature blocks plus enqueue gaps. This is not an uninstrumented speed benchmark."
+      },
+      "scores": {
+        "clock": {
+          "spearman": 0.2982608695652174,
+          "average_precision": 0.7086369770580297,
+          "mae": 0.23004123764718312,
+          "early_calls": 0
+        },
+        "clock_plus_displacement": {
+          "spearman": 0.3426086956521739,
+          "average_precision": 0.7172712914615749,
+          "mae": 0.2276183753456765,
+          "early_calls": 0
+        }
+      },
+      "records_sha256": "220dc77208d9c8a47969d2847c1cb8beb276f6057a908cfd3781db141ff124ab",
+      "summary_sha256": "a733b5039db1cd945acaa2252efad51132d43877cf277711223083fd8e9f8dd2"
+    },
+    {
+      "seed": 49,
+      "pairs": 24,
+      "positive_net": 16,
+      "config": {
+        "device": "cuda",
+        "arch": "resnet18",
+        "synthetic": false,
+        "seed": 49,
+        "tasks": 5,
+        "steps_per_task": 64,
+        "batch_size": 64,
+        "candidate_every": 4,
+        "checkpoints": 6,
+        "horizon": 8,
+        "delay": 4,
+        "quota": 12,
+        "buffer_size": 500,
+        "replay_size": 32,
+        "outcome_n": 16,
+        "lr": 0.03,
+        "utility_penalty": 1.0
+      },
+      "counts": {
+        "wake_updates": 320,
+        "master_replay_updates": 48,
+        "probe_calls": 0,
+        "probe_examples": 0,
+        "pairs": 24,
+        "wake_displacement_updates": 320,
+        "anchor_resets": 48
+      },
+      "instrumentation": {
+        "head_parameters": 5130,
+        "extra_image_memory_slots": 0,
+        "feature_timer_blocks": 718,
+        "host_elapsed_seconds": 1.0596373119888085,
+        "cuda_event_elapsed_seconds": 0.03162307208427228,
+        "measurement_note": "Host includes event instrumentation and checkpoint item transfers; CUDA event spans only feature blocks plus enqueue gaps. This is not an uninstrumented speed benchmark."
+      },
+      "scores": {
+        "clock": {
+          "spearman": 0.1243478260869565,
+          "average_precision": 0.8481317476383265,
+          "mae": 0.11808824297364846,
+          "early_calls": 0
+        },
+        "clock_plus_displacement": {
+          "spearman": 0.10434782608695652,
+          "average_precision": 0.8541146063688633,
+          "mae": 0.12229240015502657,
+          "early_calls": 0
+        }
+      },
+      "records_sha256": "2d7a1a1424135b68cc7bb6763ed5cc0263203d54bc9f671d6e32fcc544429840",
+      "summary_sha256": "b05e9c3c7a4554b91699f9e671f7be8b09206e3b8180d443fa211711f15439dd"
+    },
+    {
+      "seed": 50,
+      "pairs": 24,
+      "positive_net": 12,
+      "config": {
+        "device": "cuda",
+        "arch": "resnet18",
+        "synthetic": false,
+        "seed": 50,
+        "tasks": 5,
+        "steps_per_task": 64,
+        "batch_size": 64,
+        "candidate_every": 4,
+        "checkpoints": 6,
+        "horizon": 8,
+        "delay": 4,
+        "quota": 12,
+        "buffer_size": 500,
+        "replay_size": 32,
+        "outcome_n": 16,
+        "lr": 0.03,
+        "utility_penalty": 1.0
+      },
+      "counts": {
+        "wake_updates": 320,
+        "master_replay_updates": 48,
+        "probe_calls": 0,
+        "probe_examples": 0,
+        "pairs": 24,
+        "wake_displacement_updates": 320,
+        "anchor_resets": 48
+      },
+      "instrumentation": {
+        "head_parameters": 5130,
+        "extra_image_memory_slots": 0,
+        "feature_timer_blocks": 718,
+        "host_elapsed_seconds": 1.074408477003999,
+        "cuda_event_elapsed_seconds": 0.04170723294932395,
+        "measurement_note": "Host includes event instrumentation and checkpoint item transfers; CUDA event spans only feature blocks plus enqueue gaps. This is not an uninstrumented speed benchmark."
+      },
+      "scores": {
+        "clock": {
+          "spearman": 0.31913043478260866,
+          "average_precision": 0.7338139279357815,
+          "mae": 0.1818928785506213,
+          "early_calls": 0
+        },
+        "clock_plus_displacement": {
+          "spearman": 0.3391304347826086,
+          "average_precision": 0.7098633876013907,
+          "mae": 0.20208136137108576,
+          "early_calls": 0
+        }
+      },
+      "records_sha256": "89582519fa84f12012365a4bb52b35a0552ef3594991144e50e551614c0b17bf",
+      "summary_sha256": "bdd019e69ed1ac1fa605e8fce19569a5db37698e72cd22ac00d0bd2fccf542fd"
+    },
+    {
+      "seed": 51,
+      "pairs": 24,
+      "positive_net": 13,
+      "config": {
+        "device": "cuda",
+        "arch": "resnet18",
+        "synthetic": false,
+        "seed": 51,
+        "tasks": 5,
+        "steps_per_task": 64,
+        "batch_size": 64,
+        "candidate_every": 4,
+        "checkpoints": 6,
+        "horizon": 8,
+        "delay": 4,
+        "quota": 12,
+        "buffer_size": 500,
+        "replay_size": 32,
+        "outcome_n": 16,
+        "lr": 0.03,
+        "utility_penalty": 1.0
+      },
+      "counts": {
+        "wake_updates": 320,
+        "master_replay_updates": 48,
+        "probe_calls": 0,
+        "probe_examples": 0,
+        "pairs": 24,
+        "wake_displacement_updates": 320,
+        "anchor_resets": 48
+      },
+      "instrumentation": {
+        "head_parameters": 5130,
+        "extra_image_memory_slots": 0,
+        "feature_timer_blocks": 718,
+        "host_elapsed_seconds": 1.0588993389901589,
+        "cuda_event_elapsed_seconds": 0.03038886366225779,
+        "measurement_note": "Host includes event instrumentation and checkpoint item transfers; CUDA event spans only feature blocks plus enqueue gaps. This is not an uninstrumented speed benchmark."
+      },
+      "scores": {
+        "clock": {
+          "spearman": 0.002608695652173913,
+          "average_precision": 0.5249664302733357,
+          "mae": 0.14963291089937922,
+          "early_calls": 0
+        },
+        "clock_plus_displacement": {
+          "spearman": 0.1269565217391304,
+          "average_precision": 0.547532803453856,
+          "mae": 0.15377563994616128,
+          "early_calls": 0
+        }
+      },
+      "records_sha256": "aefbdf6aa3aa731cd3ba6b9f2c02170af6a59bc7a3a3fc9b97a89d07ad542d21",
+      "summary_sha256": "5b7ca2df794f58ace14f63206648747993f7b38e83dd9f9e324f8cc3cc54742e"
+    }
+  ]
+}

@@ -106,3 +106,22 @@ on development seeds 52 and 53. A four-wake window moves the same batch from
 offset 0 to 3 on the six-epoch class-balanced backbone, with equal within-window
 LR, matched update counts, and no sensing probes. CPU mechanics passed. The
 full run waits for GPU release and a real CUDA smoke. No result is claimed.
+
+## 2026-12-03 · Phase 11 missed the frozen gate; Phase 12 started
+
+Four new development trajectories (48–51) completed 96 paired forks. Clock
+rank correlation averaged +.18609; adding measured head displacement raised
+it to +.22826 (mean paired gain +.04217). It helped on three of four seeds,
+but missed the preregistered +.05 threshold. Per-seed gains were +.04435,
+−.02000, +.02000 and +.12435. AP was .70389 vs .70720, descriptive only.
+The risk gate made zero early calls. No forward probes or extra images were
+used; timed host instrumentation was about 1.06–1.07 s/seed and the GPU
+feature blocks about .030–.042 s. That is not an end-to-end deployment cost.
+See the [audit manifest](../artifacts/phase_11_screen/audit-summary.json).
+I will not retune or deploy the displacement trigger under this recipe.
+
+After Phase 11 released the GPU, the separately registered Phase 12 CUDA
+smoke completed with matching initialization, transformed batches, rates,
+exposures and actual update counts, no probes and no AMP skips. The six-epoch
+fixed early/late comparison on seeds 52–53 is running. No final Phase 12
+result is claimed.

@@ -13,9 +13,8 @@
 | Phase 10A/B | Two- and six-epoch train-holdout calibration completed | At 500 memory and six epochs, continuous class-balanced replay led at 46.24% global Class-IL. Latest/old: 81.60%/37.40%. Periodic 41.56%, random 42.64%, total-old-loss trigger 39.44%. One development seed, not 80–90% overall. |
 | Phase 10C | Two 32-pair Kaggle T4 development trajectories completed | Early replay improved utility along training on both seeds, but equal-dose endpoint utility reversed sign. Path metrics have a temporarily unequal dose. |
 | Phase 10D | Four development trajectories; 96 raw forks independently audited | Do not deploy component-drift gate. It underperformed the clock on average and had insufficient calibration for early actions. See results below. |
-| Phase 11 | Source frozen; real CUDA smoke passed, four-seed run launched | 14 checks passed; a matched real-GPU smoke recorded zero feature probe forwards. Development seeds 48–51 running. No performance result yet. |
-
-| Phase 12 | Two-seed development protocol registered; CPU mechanics passed | End-to-end fixed early vs late on the stronger class-balanced recipe; launch only after Phase 11 and a real CUDA smoke. |
+| Phase 11 | Four new CUDA development seeds completed; the frozen feasibility gate failed | 96 pairs; ΔSpearman +.04217 vs +.05 required, with 3/4 of seeds positive. Do not deploy or retune. |
+| Phase 12 | Registered; real CUDA mechanics passed; six-epoch GPU pilot running | Sequential seeds 52–53, early offset 0 vs late offset 3, no monitoring, matched window LR. No full result yet. |
 
 ## Phase 10D audit
 
@@ -50,9 +49,8 @@ beyond training age, and does it survive a stronger recipe? Does sleeping
 earlier buy practically useful earlier retention at a terminal cost?
 The last question is about learning curves, not biology.
 
-**Next:** [Frozen Phase 11 screen](notes/phase11-displacement-protocol.md).
-A later fixed-placement experiment on a stronger model is separate from
-the diagnostic. No official evaluation cohort or paper-level performance
+**Next:** Review [Phase 12 fixed-placement controls](notes/phase12-fixed-replay-placement.md).
+The stronger-backbone, end-to-end policy experiment is separate from the diagnostic. No official evaluation cohort or paper-level performance
 claim is locked yet. Verify access to university GPU before counting it;
 use only bounded available local/free Kaggle compute.
 
