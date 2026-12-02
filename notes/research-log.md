@@ -56,3 +56,20 @@ All values are average cross-entropy effects, not percentages. Positive advantag
 **What happened.** Earlier replay improved utility along the path in both trajectories, but the final equal-dose effect reversed across seeds. At the endpoint, the old-class contrast was mostly within-group discrimination on these trajectories, while the current-class contrast was mostly between-group logit competition. That decomposition is descriptive, not an identification of the training mechanism.
 
 **What did not work.** “Always sleep earlier” is not supported. I will keep a fixed schedule as the control and test whether pre-replay within-group loss drift and between-group competition predict the timing effect on new trajectories. I will verify these against old loss alone and task position, not optimize the delay on the two trajectories reported here.
+
+## 2026-12-03 · Six-epoch replay comparison
+
+**What I tried.** I increased the class-balanced training recipe to six passes. All four arms processed 276,480 wake examples and 55,296 replay examples with 500 memory slots. The three sleep timing arms had the same 432 replay calls and 27,648 monitor examples. The continuous control grouped the same replay examples into 1,728 smaller calls, so it is a stronger reference rather than a timing-only match. Evaluation remained a 2,500-image development holdout with no task ID and no official test results.
+
+| Policy | Final Class-IL | Older classes | Latest classes |
+|---|---:|---:|---:|
+| Continuous class-balanced | **46.24%** | 37.40% | 81.60% |
+| Periodic sleep | 41.56% | 35.60% | 65.40% |
+| Random sleep | 42.64% | 37.40% | 63.60% |
+| Total-old-loss-triggered sleep | 39.44% | 31.00% | 73.20% |
+
+**What happened.** Continuous gained 10.28 points relative to its two-pass run, still on one development seed. The 81.60% result is for the newest classes only; it is not the overall target. The full [development summary](../artifacts/phase_10b_dev42_six_epoch_m500/summary.json) includes matched budget checks and per-task metrics.
+
+**What did not work.** The old-loss trigger was 3.20 points below random and 2.12 points below periodic at matched timing work. Moving to a more selective trigger requires evidence that it predicts when replay is useful, not simply that it detects a loss spike.
+
+**Next hypothesis.** Before spending a replay slot, measure whether loss came from losing discrimination *within old classes* or from changing score competition *between old and new classes*. Use sparse training-only probes disjoint from replay, wake updates and evaluation. Measure recent changes separately, then test whether they predict the same-dose now-versus-delay contrast on entirely held-out seeds. Baselines are current total old loss, time since replay and task position. If the split signal cannot beat these controls, do not deploy it. If it can, learn a conservative gate that falls back to periodic when expected timing benefit is small or uncertain, and test it against equal-budget random and periodic schedules.
