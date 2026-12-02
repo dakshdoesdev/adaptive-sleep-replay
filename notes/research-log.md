@@ -95,3 +95,8 @@ that gate from these data.
 against the clock on new development seeds 48–51. Displacement is inspired
 by prior work, not claimed as new. The [research state](../RESEARCH_STATE.md)
 records exact evidence, failures and outstanding objections.
+
+**Implementation checkpoint.** Phase 11 sources and [reproduction notes](phase11-head-displacement.md)
+are available. A real CIFAR-10 RTX 3050 smoke preserved Phase 10D paired exposure,
+replay identities, and clock covariates; 14 tests passed. I launched the four
+frozen development seeds after registering the decision rule. No full result yet.

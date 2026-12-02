@@ -13,7 +13,7 @@
 | Phase 10A/B | Two- and six-epoch train-holdout calibration completed | At 500 memory and six epochs, continuous class-balanced replay led at 46.24% global Class-IL. Latest/old: 81.60%/37.40%. Periodic 41.56%, random 42.64%, total-old-loss trigger 39.44%. One development seed, not 80–90% overall. |
 | Phase 10C | Two 32-pair Kaggle T4 development trajectories completed | Early replay improved utility along training on both seeds, but equal-dose endpoint utility reversed sign. Path metrics have a temporarily unequal dose. |
 | Phase 10D | Four development trajectories; 96 raw forks independently audited | Do not deploy component-drift gate. It underperformed the clock on average and had insufficient calibration for early actions. See results below. |
-| Phase 11 | Protocol frozen; implementation and smoke work underway | Test applied head-weight displacement beyond the ordinary clock on new development trajectories. No performance result yet. |
+| Phase 11 | Source frozen; real CUDA smoke passed, four-seed run launched | 14 checks passed; a matched real-GPU smoke recorded zero feature probe forwards. Development seeds 48–51 running. No performance result yet. |
 
 ## Phase 10D audit
 
