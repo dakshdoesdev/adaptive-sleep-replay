@@ -81,3 +81,17 @@ All values are average cross-entropy effects, not percentages. Positive advantag
 **What happened so far.** The real CIFAR-10 CUDA smoke verified the measurement and fork mechanics. Ten tests passed. The frozen four-seed screen is running (seeds 44–47; 24 pairs each; four-wake delay; eight-wake endpoint; no official test). This is a predictor screen, not a deployed scheduler comparison. With one calibration seed per rotation the conservative gate must abstain at the predeclared risk level, so the screen tests ranking, not the controller’s final accuracy.
 
 **What could rule it out.** If component drift does not improve out-of-seed ranking relative to total-loss and clock controls, it does not justify moving the replay slot. A later online experiment must match replay and probe work and count probe storage inside the memory cap.
+
+## 2026-12-03 · Audited Phase 10D and froze Phase 11
+
+**Result.** I audited all 96 raw matched pairs and independently reproduced
+the held-seed ranking. The separated loss drift averaged −0.0622 Spearman /
+.5873 AP versus −0.0102 / .6178 for the simple clock. It did not beat both
+old-loss controls on AP on any seed. The calibrated policy abstained by
+design; this was not a deployed policy trial. I will not tune or promote
+that gate from these data.
+
+**Next.** I froze a single-change [applied classifier-displacement screen](phase11-displacement-protocol.md)
+against the clock on new development seeds 48–51. Displacement is inspired
+by prior work, not claimed as new. The [research state](../RESEARCH_STATE.md)
+records exact evidence, failures and outstanding objections.

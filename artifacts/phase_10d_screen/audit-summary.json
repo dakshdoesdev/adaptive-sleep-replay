@@ -1,0 +1,313 @@
+{
+  "scope": "Development-only raw-record audit, not a deployed controller",
+  "seeds": [
+    {
+      "seed": 44,
+      "pairs": 24,
+      "records_sha256": "b99eaa9de0356a3074074bd1c0901191a4f6156cb2f223571564a93fd9b6d145",
+      "summary_sha256": "03e6aceaf346227c0ab09d5d834ee4db7895eb2edd5e194a0c9871abfb12bc9d",
+      "gate_sha256": "832d3b94f9364a89900806fb2f8f864674dffdfa17008c117f3ad1829039895b",
+      "config": {
+        "device": "cuda",
+        "arch": "resnet18",
+        "synthetic": false,
+        "seed": 44,
+        "tasks": 5,
+        "steps_per_task": 64,
+        "batch_size": 64,
+        "candidate_every": 4,
+        "checkpoints": 6,
+        "horizon": 8,
+        "delay": 4,
+        "quota": 12,
+        "buffer_size": 500,
+        "replay_size": 32,
+        "probe_n": 4,
+        "outcome_n": 16,
+        "lr": 0.03,
+        "utility_penalty": 1.0
+      },
+      "source_sha256": {
+        "sleep_drift_features.py": "3234ce081589acd959f67d63cdbb921e250cd0cef64dc774e262a9b606fa8522",
+        "sleep_timing_effect.py": "23da1458b22d438452fc9572e9bb2ce3d10012cd1e9481e1a319875f25979734",
+        "replay_utility.py": "49fd189999457611a5394299c885f4d8627762ef4058b3b047f85b0026dc3013",
+        "replay_quota.py": "d175d31f2f0cb44a8bcd59ab0f0533dd11780b6a117a10accd7ca42dd9e7fc52",
+        "forgetting_prediction.py": "78abeccd80dce4da59badaa8bdb9d6f480f49ba32ac7af99edcc9c95839a3a18",
+        "compare_two_stage_consolidation.py": "86814fcc3f510d2e40556b238c22c8e182b7bd625e5a77b97d3dc8c597b96de9"
+      },
+      "partition_sha256": "9027e9d5876f81f8e2fd8dca4dab1b28dd778bfd00f22f47c164153d3c9b4e64",
+      "probes": {
+        "wake_updates": 320,
+        "master_replay_updates": 48,
+        "probe_calls": 56,
+        "probe_examples": 1120,
+        "pairs": 24
+      },
+      "endpoint": {
+        "mean": {
+          "old_loss_advantage": 0.07201344706118107,
+          "current_loss_cost": -0.07373551527659099,
+          "net": 0.14574896233777204,
+          "old_within_group_ce_advantage": 0.07207549611727397,
+          "current_within_group_ce_cost": -0.0076438697675863905,
+          "net_within_group_ce": 0.07971936588486035,
+          "old_between_group_ce_advantage": -6.204237615747843e-05,
+          "current_between_group_ce_cost": -0.06609171628952026,
+          "net_between_group_ce": 0.06602967391336279
+        },
+        "median_net": 0.04643052816390991,
+        "net_positive_n": 17,
+        "old_improves_without_current_cost_n": 10
+      },
+      "ranks": {
+        "position_only": {
+          "spearman": 0.15130434782608695,
+          "average_precision": 0.7494332707499708
+        },
+        "old_loss_and_position": {
+          "spearman": 0.04869565217391304,
+          "average_precision": 0.6749126932882168
+        },
+        "old_total_drift": {
+          "spearman": 0.1391304347826087,
+          "average_precision": 0.7805551570689979
+        },
+        "decomposed_drift": {
+          "spearman": -0.07652173913043478,
+          "average_precision": 0.6940730564888278
+        }
+      }
+    },
+    {
+      "seed": 45,
+      "pairs": 24,
+      "records_sha256": "7f6997fa9f4eef46cafebab5c2be12db6d0c3b0443058f1b2f9e57e2fe607909",
+      "summary_sha256": "a1c5b6d18e66cd625c93d366684a5a9a06b9ab3cf100d0e22ad432e372233063",
+      "gate_sha256": "8102f5dfc85dd9cacf63b56923d91a2f24bd51f10678be2d34a9cee6f508bc27",
+      "config": {
+        "device": "cuda",
+        "arch": "resnet18",
+        "synthetic": false,
+        "seed": 45,
+        "tasks": 5,
+        "steps_per_task": 64,
+        "batch_size": 64,
+        "candidate_every": 4,
+        "checkpoints": 6,
+        "horizon": 8,
+        "delay": 4,
+        "quota": 12,
+        "buffer_size": 500,
+        "replay_size": 32,
+        "probe_n": 4,
+        "outcome_n": 16,
+        "lr": 0.03,
+        "utility_penalty": 1.0
+      },
+      "source_sha256": {
+        "sleep_drift_features.py": "3234ce081589acd959f67d63cdbb921e250cd0cef64dc774e262a9b606fa8522",
+        "sleep_timing_effect.py": "23da1458b22d438452fc9572e9bb2ce3d10012cd1e9481e1a319875f25979734",
+        "replay_utility.py": "49fd189999457611a5394299c885f4d8627762ef4058b3b047f85b0026dc3013",
+        "replay_quota.py": "d175d31f2f0cb44a8bcd59ab0f0533dd11780b6a117a10accd7ca42dd9e7fc52",
+        "forgetting_prediction.py": "78abeccd80dce4da59badaa8bdb9d6f480f49ba32ac7af99edcc9c95839a3a18",
+        "compare_two_stage_consolidation.py": "86814fcc3f510d2e40556b238c22c8e182b7bd625e5a77b97d3dc8c597b96de9"
+      },
+      "partition_sha256": "9027e9d5876f81f8e2fd8dca4dab1b28dd778bfd00f22f47c164153d3c9b4e64",
+      "probes": {
+        "wake_updates": 320,
+        "master_replay_updates": 48,
+        "probe_calls": 50,
+        "probe_examples": 1040,
+        "pairs": 24
+      },
+      "endpoint": {
+        "mean": {
+          "old_loss_advantage": -0.007898464178045591,
+          "current_loss_cost": 0.026197890440622967,
+          "net": -0.034096354618668556,
+          "old_within_group_ce_advantage": -0.008166849613189697,
+          "current_within_group_ce_cost": -0.021349957833687466,
+          "net_within_group_ce": 0.013183108220497767,
+          "old_between_group_ce_advantage": 0.00026839419994454755,
+          "current_between_group_ce_cost": 0.04754795630772909,
+          "net_between_group_ce": -0.047279562107784535
+        },
+        "median_net": -0.0017317533493041992,
+        "net_positive_n": 12,
+        "old_improves_without_current_cost_n": 10
+      },
+      "ranks": {
+        "position_only": {
+          "spearman": -0.13217391304347825,
+          "average_precision": 0.5300594872963293
+        },
+        "old_loss_and_position": {
+          "spearman": -0.11130434782608695,
+          "average_precision": 0.5360118682487103
+        },
+        "old_total_drift": {
+          "spearman": -0.0608695652173913,
+          "average_precision": 0.553085803085803
+        },
+        "decomposed_drift": {
+          "spearman": -0.06956521739130435,
+          "average_precision": 0.5280587059998825
+        }
+      }
+    },
+    {
+      "seed": 46,
+      "pairs": 24,
+      "records_sha256": "00a332e324feb4701283dfcfd707312434e20532bd8a37f7578fbde1e74ac792",
+      "summary_sha256": "25a41a043950d2930f9d0ea1e51b88f3ede56799d32d6631aab69301a2800598",
+      "gate_sha256": "0e83ac5ea46d8a7cbef0d63467b75b60093c9b53fa05374b5efddb7d96af32c1",
+      "config": {
+        "device": "cuda",
+        "arch": "resnet18",
+        "synthetic": false,
+        "seed": 46,
+        "tasks": 5,
+        "steps_per_task": 64,
+        "batch_size": 64,
+        "candidate_every": 4,
+        "checkpoints": 6,
+        "horizon": 8,
+        "delay": 4,
+        "quota": 12,
+        "buffer_size": 500,
+        "replay_size": 32,
+        "probe_n": 4,
+        "outcome_n": 16,
+        "lr": 0.03,
+        "utility_penalty": 1.0
+      },
+      "source_sha256": {
+        "sleep_drift_features.py": "3234ce081589acd959f67d63cdbb921e250cd0cef64dc774e262a9b606fa8522",
+        "sleep_timing_effect.py": "23da1458b22d438452fc9572e9bb2ce3d10012cd1e9481e1a319875f25979734",
+        "replay_utility.py": "49fd189999457611a5394299c885f4d8627762ef4058b3b047f85b0026dc3013",
+        "replay_quota.py": "d175d31f2f0cb44a8bcd59ab0f0533dd11780b6a117a10accd7ca42dd9e7fc52",
+        "forgetting_prediction.py": "78abeccd80dce4da59badaa8bdb9d6f480f49ba32ac7af99edcc9c95839a3a18",
+        "compare_two_stage_consolidation.py": "86814fcc3f510d2e40556b238c22c8e182b7bd625e5a77b97d3dc8c597b96de9"
+      },
+      "partition_sha256": "9027e9d5876f81f8e2fd8dca4dab1b28dd778bfd00f22f47c164153d3c9b4e64",
+      "probes": {
+        "wake_updates": 320,
+        "master_replay_updates": 48,
+        "probe_calls": 53,
+        "probe_examples": 1072,
+        "pairs": 24
+      },
+      "endpoint": {
+        "mean": {
+          "old_loss_advantage": -0.006937795008222262,
+          "current_loss_cost": 0.014273802439371744,
+          "net": -0.021211597447594006,
+          "old_within_group_ce_advantage": -0.006456001351277034,
+          "current_within_group_ce_cost": 0.012819819152355194,
+          "net_within_group_ce": -0.01927582050363223,
+          "old_between_group_ce_advantage": -0.00048178369650031527,
+          "current_between_group_ce_cost": 0.0014541248480478923,
+          "net_between_group_ce": -0.0019359085445482076
+        },
+        "median_net": 0.021839790046215057,
+        "net_positive_n": 13,
+        "old_improves_without_current_cost_n": 8
+      },
+      "ranks": {
+        "position_only": {
+          "spearman": -0.10434782608695652,
+          "average_precision": 0.5987528064272527
+        },
+        "old_loss_and_position": {
+          "spearman": -0.12956521739130433,
+          "average_precision": 0.6056674808877716
+        },
+        "old_total_drift": {
+          "spearman": -0.31565217391304345,
+          "average_precision": 0.48016376561772983
+        },
+        "decomposed_drift": {
+          "spearman": -0.19999999999999998,
+          "average_precision": 0.5616880419949474
+        }
+      }
+    },
+    {
+      "seed": 47,
+      "pairs": 24,
+      "records_sha256": "40be1b1f0afcc2a2edb02b2d8194d29f9cd59d3bc17d8516d4921fb5ccced3f9",
+      "summary_sha256": "3529591eff542b39acfe963f1e4645697f9bc0c07e7e53543605aa0004568d94",
+      "gate_sha256": "c14e5dcfabfdbe1c56fc3b2ab7e860e8b3d842b7b6c89eef22e4a1456b887cfe",
+      "config": {
+        "device": "cuda",
+        "arch": "resnet18",
+        "synthetic": false,
+        "seed": 47,
+        "tasks": 5,
+        "steps_per_task": 64,
+        "batch_size": 64,
+        "candidate_every": 4,
+        "checkpoints": 6,
+        "horizon": 8,
+        "delay": 4,
+        "quota": 12,
+        "buffer_size": 500,
+        "replay_size": 32,
+        "probe_n": 4,
+        "outcome_n": 16,
+        "lr": 0.03,
+        "utility_penalty": 1.0
+      },
+      "source_sha256": {
+        "sleep_drift_features.py": "3234ce081589acd959f67d63cdbb921e250cd0cef64dc774e262a9b606fa8522",
+        "sleep_timing_effect.py": "23da1458b22d438452fc9572e9bb2ce3d10012cd1e9481e1a319875f25979734",
+        "replay_utility.py": "49fd189999457611a5394299c885f4d8627762ef4058b3b047f85b0026dc3013",
+        "replay_quota.py": "d175d31f2f0cb44a8bcd59ab0f0533dd11780b6a117a10accd7ca42dd9e7fc52",
+        "forgetting_prediction.py": "78abeccd80dce4da59badaa8bdb9d6f480f49ba32ac7af99edcc9c95839a3a18",
+        "compare_two_stage_consolidation.py": "86814fcc3f510d2e40556b238c22c8e182b7bd625e5a77b97d3dc8c597b96de9"
+      },
+      "partition_sha256": "9027e9d5876f81f8e2fd8dca4dab1b28dd778bfd00f22f47c164153d3c9b4e64",
+      "probes": {
+        "wake_updates": 320,
+        "master_replay_updates": 48,
+        "probe_calls": 53,
+        "probe_examples": 1072,
+        "pairs": 24
+      },
+      "endpoint": {
+        "mean": {
+          "old_loss_advantage": 0.022642077257235844,
+          "current_loss_cost": -0.019517709811528523,
+          "net": 0.042159787068764366,
+          "old_within_group_ce_advantage": 0.02217533439397812,
+          "current_within_group_ce_cost": -0.021823015064001083,
+          "net_within_group_ce": 0.0439983494579792,
+          "old_between_group_ce_advantage": 0.000466753588246623,
+          "current_between_group_ce_cost": 0.0023052990436553955,
+          "net_between_group_ce": -0.0018385454554087726
+        },
+        "median_net": -0.019055545330047607,
+        "net_positive_n": 10,
+        "old_improves_without_current_cost_n": 8
+      },
+      "ranks": {
+        "position_only": {
+          "spearman": 0.04434782608695652,
+          "average_precision": 0.5929188948306596
+        },
+        "old_loss_and_position": {
+          "spearman": 0.02260869565217391,
+          "average_precision": 0.6138526570048309
+        },
+        "old_total_drift": {
+          "spearman": 0.02260869565217391,
+          "average_precision": 0.6138526570048309
+        },
+        "decomposed_drift": {
+          "spearman": 0.09739130434782609,
+          "average_precision": 0.5652164502164503
+        }
+      }
+    }
+  ]
+}
