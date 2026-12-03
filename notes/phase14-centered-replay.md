@@ -105,3 +105,40 @@ Run real CUDA smoke before the development matrix. Run one GPU experiment
 at a time; Phase 13A and this matrix must not contend. The new runner has
 passed synthetic CPU objective, replay-alignment, and four-arm checks.
 No real CIFAR result or paper-level claim yet.
+
+## 2026-12-03: smoke-only numerical repair
+
+The original CUDA smoke failed on the fixed smoke seed 916. Per-step
+diagnostics reproduced the first AMP skip in the seen arm at zero-based
+task 1, step 1 (sixth attempted update): loss 3338.17, with nonfinite scaled
+gradients. The FP32 diagnostic first produced nonfinite loss in the centered
+arm at task 2, step 3 (twelfth attempted update). Its preceding losses were 20873.34,
+5947956.5, and 15001735659520; the last finite backward had maximum gradient
+magnitude about 4.74e11. This is numerical divergence, not evidence of an
+accuracy difference. The old partial outputs remain failures.
+
+Batch size alone does not explain it: a separate 128/32 wake/replay diagnostic
+at LR 0.08 still skipped an AMP update (seen, task 1, step 3). All these
+diagnostics used the abbreviated four-step-per-task schedule, for which
+`lr_at` clamps warmup to one step and gives LRs 0.08, 0.08, 0.0408, 0.0016.
+The registered 432-step-per-task schedule instead has a 32-step warmup;
+its first four LRs are 0.014125, 0.01625, 0.018375, 0.0205. These checks do
+not establish whether a full trajectory would diverge.
+
+The plumbing smoke now uses LR **0.008** only. Its fixed seed, three tasks,
+4/1 batches, four steps per task, reservoir, objectives, and rejection rule
+remain unchanged. All four arms must still match 48 wake examples, eight
+forwarded replay examples, 12 updates and 12 training forwards. No clipping,
+AMP-skip recovery, objective change, or post-hoc exclusion was introduced.
+[PyTorch's AMP documentation](https://docs.pytorch.org/docs/stable/notes/amp_examples.html)
+explains that nonfinite gradients cause skipped optimizer updates; accepting
+those skips would violate this experiment's matched-update requirement.
+
+The registered full-run LR 0.08, seeds 62–65, configs, arm order and decision
+gates are unchanged. This is a documented smoke correction after observed
+setup failures, not an amendment to the full-run learning recipe. No
+development seed or full sweep was run during the repair. The regression
+test checks the frozen full config using mocked training, not GPU training.
+See [the smoke evidence](../artifacts/phase14_smoke_repair.json) for actual
+CUDA verification. Smoke accuracy is not a development outcome and does
+not validate the full recipe or imply a paper-level claim.

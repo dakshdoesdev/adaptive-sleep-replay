@@ -109,13 +109,14 @@ def train_arm(args, mode, xs, ys, schedules, held, device):
                 if task and mode != "balanced":
                     loss = loss + ALPHA * target_loss(scores[len(y):], targets, width, mode)
             if not math.isfinite(float(loss.detach())):
-                raise FloatingPointError("nonfinite loss")
+                raise FloatingPointError(f"{mode} nonfinite loss at task={task}, step={step}")
             scale = scaler.get_scale()
             scaler.scale(loss).backward()
             scaler.step(optim)
             scaler.update()
             if scaler.get_scale() < scale:
-                raise RuntimeError("AMP skip: reject all arms of this seed")
+                raise RuntimeError(f"{mode} AMP skip at task={task}, step={step}: "
+                                   "reject all arms of this seed")
             memory.admit_targets(ids, raw, labels, seen_ids, scores[:len(y)], 2*(task+1))
             counters["wake"] += len(y)
             counters["replay"] += len(yr)
@@ -136,10 +137,12 @@ def train_arm(args, mode, xs, ys, schedules, held, device):
 
 
 def run(seed, index, out, device, smoke, no_amp, xs, ys, train, held):
+    # Four-update smoke collapses warmup to one step; use a smoke-only LR.
     args = SimpleNamespace(seed=seed, tasks=3 if smoke else 5, epochs=1 if smoke else 6,
                            steps_per_epoch=4 if smoke else 0, batch_size=4 if smoke else 128,
                            replay_per_wake=1 if smoke else 32, buffer_size=50 if smoke else 500,
-                           window=4, lr=.08, warmup=4 if smoke else 32, no_amp=no_amp)
+                           window=4, lr=.008 if smoke else .08,
+                           warmup=4 if smoke else 32, no_amp=no_amp)
     schedules, _ = make_schedules(args, ys.numpy(), train)
     limit = 6 if smoke else None
     evals = [np.asarray(held[2*t][:limit] + held[2*t+1][:limit]) for t in range(args.tasks)]

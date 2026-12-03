@@ -10,11 +10,28 @@ import torch
 
 from .phase10_balance import fit as historical_fit
 from .phase10_training import BalancedMemory, make_schedules
-from .phase14_distillation import TargetMemory, run, target_loss
+from .phase14_distillation import SEEDS, TargetMemory, run, target_loss
 from .test_phase12_fixed_placement import tiny_model
 
 
 class DistillationTest(unittest.TestCase):
+    def test_registered_full_recipe_is_unchanged(self):
+        def fake_arm(args, mode, *unused):
+            return dict(mode=mode, initialization_sha256="same", stream_hashes={},
+                        budgets=dict(wake=276480,replay=55296,updates=2160,
+                                     train_forward_calls=2160), tasks=[dict(memory_images=500)])
+        with tempfile.TemporaryDirectory() as tmp, patch(
+            "experiments.phase14_distillation.make_schedules", return_value=([],None)
+        ), patch("experiments.phase14_distillation.train_arm", side_effect=fake_arm):
+            self.assertEqual(SEEDS,(62,63,64,65))
+            for index, seed in enumerate(SEEDS):
+                report=run(seed,index,Path(tmp)/str(seed),torch.device("cuda"),False,False,
+                           None,torch.tensor([]),[],[[] for _ in range(10)])
+                self.assertEqual(report["config"],dict(seed=seed,tasks=5,epochs=6,
+                    steps_per_epoch=0,batch_size=128,replay_per_wake=32,buffer_size=500,
+                    window=4,lr=.08,warmup=32,no_amp=False))
+                self.assertEqual(report["order"][0],("balanced","full","seen","centered")[index])
+
     def test_centering_removes_only_seen_group_mean_penalty(self):
         x = torch.tensor([[3., 1., 200., 300.], [2., 1., 0., 9.]], requires_grad=True)
         z = torch.tensor([[2., 0., -200., -300.], [1., 2., 0., 9.]], requires_grad=True)
@@ -65,7 +82,12 @@ class DistillationTest(unittest.TestCase):
             self.assertTrue(report["smoke_only"])
             self.assertFalse(report["official_test_loaded"])
             self.assertEqual(len(report["arms"]),4)
-            self.assertEqual(report["arms"]["centered"]["budgets"]["replay"],8)
+            self.assertEqual(report["config"]["lr"],.008)
+            self.assertEqual(report["config"]["batch_size"],4)
+            self.assertEqual(report["config"]["replay_per_wake"],1)
+            for arm in report["arms"].values():
+                self.assertEqual(arm["budgets"],dict(wake=48,replay=8,updates=12,
+                                                   train_forward_calls=12))
             args=SimpleNamespace(**report["config"], no_aug=False, probe_size=16,
                                  match_probe=False)
             schedules, _=make_schedules(args,ys.numpy(),train)

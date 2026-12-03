@@ -1,0 +1,1207 @@
+{
+  "scope": "CUDA plumbing smoke only; not full-run outcomes or full-recipe stability",
+  "date": "2026-12-03",
+  "base_commit": "df3e7b1b77cc7b61203026610f6e1d4a5dfc2c2b",
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "original_amp_failure": {
+    "mode": "seen",
+    "task": 1,
+    "step": 1,
+    "lr": 0.08,
+    "loss": 3338.16943359375,
+    "scores_absmax": 162.375,
+    "targets_absmax": 32.1875
+  },
+  "original_amp_nonfinite_gradient_tensors": 19,
+  "original_fp32_last_finite_centered_steps": [
+    {
+      "task": 2,
+      "step": 0,
+      "lr": 0.08,
+      "loss": 20873.337890625,
+      "scores_absmax": 506.3208923339844,
+      "gradient_absmax": 481.3189392089844
+    },
+    {
+      "task": 2,
+      "step": 1,
+      "lr": 0.08,
+      "loss": 5947956.5,
+      "scores_absmax": 8138.53466796875,
+      "gradient_absmax": 45596.11328125
+    },
+    {
+      "task": 2,
+      "step": 2,
+      "lr": 0.0408,
+      "loss": 15001735659520.0,
+      "scores_absmax": 18024706.0,
+      "gradient_absmax": 474272038912.0
+    }
+  ],
+  "original_fp32_first_nonfinite_loss": {
+    "mode": "centered",
+    "task": 2,
+    "step": 3,
+    "indices": "zero-based"
+  },
+  "batch_size_control": {
+    "wake_batch": 128,
+    "replay_batch": 32,
+    "lr": 0.08,
+    "steps_per_task": 4,
+    "outcome": "AMP skip; all arms rejected",
+    "mode": "seen",
+    "task": 1,
+    "step": 3
+  },
+  "interpretation": "Batch size alone does not explain failure. Short-schedule high-LR divergence is reproduced; full-run stability remains unverified.",
+  "full_recipe_changed": false,
+  "development_seeds_run": [],
+  "gates_changed": false,
+  "verification": {
+    "focused_cpu_tests": 15,
+    "result": "passed",
+    "full_recipe_test": "mocked config and arm-order checks only"
+  },
+  "cuda_smokes": [
+    {
+      "precision": "amp",
+      "complete": true,
+      "config": {
+        "seed": 916,
+        "tasks": 3,
+        "epochs": 1,
+        "steps_per_epoch": 4,
+        "batch_size": 4,
+        "replay_per_wake": 1,
+        "buffer_size": 50,
+        "window": 4,
+        "lr": 0.008,
+        "warmup": 4,
+        "no_amp": false
+      },
+      "official_test_loaded": false,
+      "torch": "2.11.0+cu130",
+      "device": "cuda",
+      "source_sha256": {
+        "phase14_distillation.py": "057810a6fa27458c2807b73929dd18d22972d5cb03d37c173bacaed69eef258a",
+        "phase10_balance.py": "ed19a08a4694931f45d370873b1a40b8d5b519869f26fa9b6f451bfbda9c5833",
+        "phase10_training.py": "a6c756ac5475215d82e2bf5c5eee950d7e9a50e8cb75ce97bb030d38ec53e388",
+        "phase12_fixed_placement.py": "93075ba2cb8d3cfc8ec01633328d24acc44079a82f929a5bfc77b4e2135234a0",
+        "replay_quota.py": "d175d31f2f0cb44a8bcd59ab0f0533dd11780b6a117a10accd7ca42dd9e7fc52",
+        "replay_utility.py": "49fd189999457611a5394299c885f4d8627762ef4058b3b047f85b0026dc3013",
+        "forgetting_prediction.py": "78abeccd80dce4da59badaa8bdb9d6f480f49ba32ac7af99edcc9c95839a3a18",
+        "compare_two_stage_consolidation.py": "86814fcc3f510d2e40556b238c22c8e182b7bd625e5a77b97d3dc8c597b96de9"
+      },
+      "heldout_sha256": "258b66dd19753d594617f4b022190a4c794627209cfdcecca1ddfc66e4a0a8dc",
+      "arms": {
+        "balanced": {
+          "mode": "balanced",
+          "initialization_sha256": "40f8d829064a17a36b609ce8ebd6e5ac6d970c5cdc1334f722b615174cf2ba8e",
+          "budgets": {
+            "wake": 48,
+            "replay": 8,
+            "updates": 12,
+            "train_forward_calls": 12
+          },
+          "stream_hashes": {
+            "wake": "acbaa24028e9090cdcbde3f78844cfaad4f39445425097b7ceb70c109d11e1c9",
+            "replay": "95d16c534f679dc018a2573edcec936de54c72b7583b0947d8a6be9ae0382559",
+            "lr": "c4ade784f00b4e05a65315907d5bef294fb427307969279386068cdb229564c0"
+          },
+          "tasks": [
+            {
+              "class_il_by_task": [
+                0.5
+              ],
+              "task_masked": [
+                0.5
+              ],
+              "hist": [
+                [
+                  0,
+                  12,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "memory_images": 10
+            },
+            {
+              "class_il_by_task": [
+                0.0,
+                0.3333333333333333
+              ],
+              "task_masked": [
+                0.5,
+                0.3333333333333333
+              ],
+              "hist": [
+                [
+                  0,
+                  0,
+                  2,
+                  10,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  0,
+                  1,
+                  8,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "memory_images": 20
+            },
+            {
+              "class_il_by_task": [
+                0.0,
+                0.5,
+                0.0
+              ],
+              "task_masked": [
+                0.5,
+                0.5,
+                0.5833333333333334
+              ],
+              "hist": [
+                [
+                  0,
+                  2,
+                  0,
+                  10,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  12,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  12,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "memory_images": 30
+            }
+          ],
+          "class_il": 0.16666666666666666,
+          "old": 0.25,
+          "new": 0.0,
+          "forgetting": 0.16666666666666666,
+          "archived_logit_payload_bytes": 1200,
+          "training_and_evaluation_seconds": 1.2215790750000224
+        },
+        "full": {
+          "mode": "full",
+          "initialization_sha256": "40f8d829064a17a36b609ce8ebd6e5ac6d970c5cdc1334f722b615174cf2ba8e",
+          "budgets": {
+            "wake": 48,
+            "replay": 8,
+            "updates": 12,
+            "train_forward_calls": 12
+          },
+          "stream_hashes": {
+            "wake": "acbaa24028e9090cdcbde3f78844cfaad4f39445425097b7ceb70c109d11e1c9",
+            "replay": "95d16c534f679dc018a2573edcec936de54c72b7583b0947d8a6be9ae0382559",
+            "lr": "c4ade784f00b4e05a65315907d5bef294fb427307969279386068cdb229564c0"
+          },
+          "tasks": [
+            {
+              "class_il_by_task": [
+                0.5
+              ],
+              "task_masked": [
+                0.5
+              ],
+              "hist": [
+                [
+                  0,
+                  12,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "memory_images": 10
+            },
+            {
+              "class_il_by_task": [
+                0.4166666666666667,
+                0.16666666666666666
+              ],
+              "task_masked": [
+                0.5833333333333334,
+                0.4166666666666667
+              ],
+              "hist": [
+                [
+                  1,
+                  7,
+                  2,
+                  2,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  5,
+                  2,
+                  2,
+                  3,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "memory_images": 20
+            },
+            {
+              "class_il_by_task": [
+                0.4166666666666667,
+                0.3333333333333333,
+                0.0
+              ],
+              "task_masked": [
+                0.5,
+                0.5,
+                0.5833333333333334
+              ],
+              "hist": [
+                [
+                  0,
+                  10,
+                  0,
+                  2,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  5,
+                  0,
+                  7,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  7,
+                  0,
+                  5,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "memory_images": 30
+            }
+          ],
+          "class_il": 0.25,
+          "old": 0.375,
+          "new": 0.0,
+          "forgetting": -0.04166666666666667,
+          "archived_logit_payload_bytes": 1200,
+          "training_and_evaluation_seconds": 0.14982516700001725
+        },
+        "seen": {
+          "mode": "seen",
+          "initialization_sha256": "40f8d829064a17a36b609ce8ebd6e5ac6d970c5cdc1334f722b615174cf2ba8e",
+          "budgets": {
+            "wake": 48,
+            "replay": 8,
+            "updates": 12,
+            "train_forward_calls": 12
+          },
+          "stream_hashes": {
+            "wake": "acbaa24028e9090cdcbde3f78844cfaad4f39445425097b7ceb70c109d11e1c9",
+            "replay": "95d16c534f679dc018a2573edcec936de54c72b7583b0947d8a6be9ae0382559",
+            "lr": "c4ade784f00b4e05a65315907d5bef294fb427307969279386068cdb229564c0"
+          },
+          "tasks": [
+            {
+              "class_il_by_task": [
+                0.5
+              ],
+              "task_masked": [
+                0.5
+              ],
+              "hist": [
+                [
+                  0,
+                  12,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "memory_images": 10
+            },
+            {
+              "class_il_by_task": [
+                0.5,
+                0.0
+              ],
+              "task_masked": [
+                0.5,
+                0.4166666666666667
+              ],
+              "hist": [
+                [
+                  0,
+                  12,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  12,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "memory_images": 20
+            },
+            {
+              "class_il_by_task": [
+                0.25,
+                0.5,
+                0.0
+              ],
+              "task_masked": [
+                0.5,
+                0.5,
+                0.5
+              ],
+              "hist": [
+                [
+                  0,
+                  6,
+                  0,
+                  6,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  12,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0,
+                  11,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "memory_images": 30
+            }
+          ],
+          "class_il": 0.25,
+          "old": 0.375,
+          "new": 0.0,
+          "forgetting": -0.125,
+          "archived_logit_payload_bytes": 1200,
+          "training_and_evaluation_seconds": 0.19827643700000408
+        },
+        "centered": {
+          "mode": "centered",
+          "initialization_sha256": "40f8d829064a17a36b609ce8ebd6e5ac6d970c5cdc1334f722b615174cf2ba8e",
+          "budgets": {
+            "wake": 48,
+            "replay": 8,
+            "updates": 12,
+            "train_forward_calls": 12
+          },
+          "stream_hashes": {
+            "wake": "acbaa24028e9090cdcbde3f78844cfaad4f39445425097b7ceb70c109d11e1c9",
+            "replay": "95d16c534f679dc018a2573edcec936de54c72b7583b0947d8a6be9ae0382559",
+            "lr": "c4ade784f00b4e05a65315907d5bef294fb427307969279386068cdb229564c0"
+          },
+          "tasks": [
+            {
+              "class_il_by_task": [
+                0.5
+              ],
+              "task_masked": [
+                0.5
+              ],
+              "hist": [
+                [
+                  0,
+                  12,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "memory_images": 10
+            },
+            {
+              "class_il_by_task": [
+                0.5,
+                0.08333333333333333
+              ],
+              "task_masked": [
+                0.5,
+                0.4166666666666667
+              ],
+              "hist": [
+                [
+                  0,
+                  12,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  10,
+                  2,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "memory_images": 20
+            },
+            {
+              "class_il_by_task": [
+                0.25,
+                0.4166666666666667,
+                0.0
+              ],
+              "task_masked": [
+                0.5,
+                0.5,
+                0.5
+              ],
+              "hist": [
+                [
+                  0,
+                  4,
+                  0,
+                  8,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  4,
+                  0,
+                  8,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  5,
+                  0,
+                  7,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "memory_images": 30
+            }
+          ],
+          "class_il": 0.22222222222222224,
+          "old": 0.33333333333333337,
+          "new": 0.0,
+          "forgetting": -0.041666666666666685,
+          "archived_logit_payload_bytes": 1200,
+          "training_and_evaluation_seconds": 0.17068234200007737
+        }
+      }
+    },
+    {
+      "precision": "fp32",
+      "complete": true,
+      "config": {
+        "seed": 916,
+        "tasks": 3,
+        "epochs": 1,
+        "steps_per_epoch": 4,
+        "batch_size": 4,
+        "replay_per_wake": 1,
+        "buffer_size": 50,
+        "window": 4,
+        "lr": 0.008,
+        "warmup": 4,
+        "no_amp": true
+      },
+      "official_test_loaded": false,
+      "torch": "2.11.0+cu130",
+      "device": "cuda",
+      "source_sha256": {
+        "phase14_distillation.py": "057810a6fa27458c2807b73929dd18d22972d5cb03d37c173bacaed69eef258a",
+        "phase10_balance.py": "ed19a08a4694931f45d370873b1a40b8d5b519869f26fa9b6f451bfbda9c5833",
+        "phase10_training.py": "a6c756ac5475215d82e2bf5c5eee950d7e9a50e8cb75ce97bb030d38ec53e388",
+        "phase12_fixed_placement.py": "93075ba2cb8d3cfc8ec01633328d24acc44079a82f929a5bfc77b4e2135234a0",
+        "replay_quota.py": "d175d31f2f0cb44a8bcd59ab0f0533dd11780b6a117a10accd7ca42dd9e7fc52",
+        "replay_utility.py": "49fd189999457611a5394299c885f4d8627762ef4058b3b047f85b0026dc3013",
+        "forgetting_prediction.py": "78abeccd80dce4da59badaa8bdb9d6f480f49ba32ac7af99edcc9c95839a3a18",
+        "compare_two_stage_consolidation.py": "86814fcc3f510d2e40556b238c22c8e182b7bd625e5a77b97d3dc8c597b96de9"
+      },
+      "heldout_sha256": "258b66dd19753d594617f4b022190a4c794627209cfdcecca1ddfc66e4a0a8dc",
+      "arms": {
+        "balanced": {
+          "mode": "balanced",
+          "initialization_sha256": "40f8d829064a17a36b609ce8ebd6e5ac6d970c5cdc1334f722b615174cf2ba8e",
+          "budgets": {
+            "wake": 48,
+            "replay": 8,
+            "updates": 12,
+            "train_forward_calls": 12
+          },
+          "stream_hashes": {
+            "wake": "acbaa24028e9090cdcbde3f78844cfaad4f39445425097b7ceb70c109d11e1c9",
+            "replay": "95d16c534f679dc018a2573edcec936de54c72b7583b0947d8a6be9ae0382559",
+            "lr": "c4ade784f00b4e05a65315907d5bef294fb427307969279386068cdb229564c0"
+          },
+          "tasks": [
+            {
+              "class_il_by_task": [
+                0.5
+              ],
+              "task_masked": [
+                0.5
+              ],
+              "hist": [
+                [
+                  0,
+                  12,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "memory_images": 10
+            },
+            {
+              "class_il_by_task": [
+                0.0,
+                0.3333333333333333
+              ],
+              "task_masked": [
+                0.6666666666666666,
+                0.3333333333333333
+              ],
+              "hist": [
+                [
+                  0,
+                  0,
+                  3,
+                  9,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  5,
+                  6,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "memory_images": 20
+            },
+            {
+              "class_il_by_task": [
+                0.08333333333333333,
+                0.4166666666666667,
+                0.0
+              ],
+              "task_masked": [
+                0.5,
+                0.5,
+                0.6666666666666666
+              ],
+              "hist": [
+                [
+                  0,
+                  4,
+                  0,
+                  8,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  4,
+                  0,
+                  8,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0,
+                  11,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "memory_images": 30
+            }
+          ],
+          "class_il": 0.16666666666666666,
+          "old": 0.25,
+          "new": 0.0,
+          "forgetting": 0.16666666666666666,
+          "archived_logit_payload_bytes": 1200,
+          "training_and_evaluation_seconds": 0.6554673519999596
+        },
+        "full": {
+          "mode": "full",
+          "initialization_sha256": "40f8d829064a17a36b609ce8ebd6e5ac6d970c5cdc1334f722b615174cf2ba8e",
+          "budgets": {
+            "wake": 48,
+            "replay": 8,
+            "updates": 12,
+            "train_forward_calls": 12
+          },
+          "stream_hashes": {
+            "wake": "acbaa24028e9090cdcbde3f78844cfaad4f39445425097b7ceb70c109d11e1c9",
+            "replay": "95d16c534f679dc018a2573edcec936de54c72b7583b0947d8a6be9ae0382559",
+            "lr": "c4ade784f00b4e05a65315907d5bef294fb427307969279386068cdb229564c0"
+          },
+          "tasks": [
+            {
+              "class_il_by_task": [
+                0.5
+              ],
+              "task_masked": [
+                0.5
+              ],
+              "hist": [
+                [
+                  0,
+                  12,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "memory_images": 10
+            },
+            {
+              "class_il_by_task": [
+                0.3333333333333333,
+                0.08333333333333333
+              ],
+              "task_masked": [
+                0.6666666666666666,
+                0.3333333333333333
+              ],
+              "hist": [
+                [
+                  0,
+                  7,
+                  3,
+                  2,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  5,
+                  4,
+                  1,
+                  2,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "memory_images": 20
+            },
+            {
+              "class_il_by_task": [
+                0.5,
+                0.16666666666666666,
+                0.0
+              ],
+              "task_masked": [
+                0.5,
+                0.5833333333333334,
+                0.4166666666666667
+              ],
+              "hist": [
+                [
+                  0,
+                  12,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  10,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  12,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "memory_images": 30
+            }
+          ],
+          "class_il": 0.2222222222222222,
+          "old": 0.3333333333333333,
+          "new": 0.0,
+          "forgetting": -0.041666666666666664,
+          "archived_logit_payload_bytes": 1200,
+          "training_and_evaluation_seconds": 0.18555698599993775
+        },
+        "seen": {
+          "mode": "seen",
+          "initialization_sha256": "40f8d829064a17a36b609ce8ebd6e5ac6d970c5cdc1334f722b615174cf2ba8e",
+          "budgets": {
+            "wake": 48,
+            "replay": 8,
+            "updates": 12,
+            "train_forward_calls": 12
+          },
+          "stream_hashes": {
+            "wake": "acbaa24028e9090cdcbde3f78844cfaad4f39445425097b7ceb70c109d11e1c9",
+            "replay": "95d16c534f679dc018a2573edcec936de54c72b7583b0947d8a6be9ae0382559",
+            "lr": "c4ade784f00b4e05a65315907d5bef294fb427307969279386068cdb229564c0"
+          },
+          "tasks": [
+            {
+              "class_il_by_task": [
+                0.5
+              ],
+              "task_masked": [
+                0.5
+              ],
+              "hist": [
+                [
+                  0,
+                  12,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "memory_images": 10
+            },
+            {
+              "class_il_by_task": [
+                0.5,
+                0.0
+              ],
+              "task_masked": [
+                0.5,
+                0.25
+              ],
+              "hist": [
+                [
+                  0,
+                  12,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  11,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "memory_images": 20
+            },
+            {
+              "class_il_by_task": [
+                0.4166666666666667,
+                0.3333333333333333,
+                0.0
+              ],
+              "task_masked": [
+                0.5,
+                0.5,
+                0.5
+              ],
+              "hist": [
+                [
+                  0,
+                  9,
+                  0,
+                  3,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  7,
+                  0,
+                  5,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  8,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "memory_images": 30
+            }
+          ],
+          "class_il": 0.25,
+          "old": 0.375,
+          "new": 0.0,
+          "forgetting": -0.125,
+          "archived_logit_payload_bytes": 1200,
+          "training_and_evaluation_seconds": 0.22537175299999035
+        },
+        "centered": {
+          "mode": "centered",
+          "initialization_sha256": "40f8d829064a17a36b609ce8ebd6e5ac6d970c5cdc1334f722b615174cf2ba8e",
+          "budgets": {
+            "wake": 48,
+            "replay": 8,
+            "updates": 12,
+            "train_forward_calls": 12
+          },
+          "stream_hashes": {
+            "wake": "acbaa24028e9090cdcbde3f78844cfaad4f39445425097b7ceb70c109d11e1c9",
+            "replay": "95d16c534f679dc018a2573edcec936de54c72b7583b0947d8a6be9ae0382559",
+            "lr": "c4ade784f00b4e05a65315907d5bef294fb427307969279386068cdb229564c0"
+          },
+          "tasks": [
+            {
+              "class_il_by_task": [
+                0.5
+              ],
+              "task_masked": [
+                0.5
+              ],
+              "hist": [
+                [
+                  0,
+                  12,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "memory_images": 10
+            },
+            {
+              "class_il_by_task": [
+                0.5,
+                0.08333333333333333
+              ],
+              "task_masked": [
+                0.5,
+                0.4166666666666667
+              ],
+              "hist": [
+                [
+                  0,
+                  11,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "memory_images": 20
+            },
+            {
+              "class_il_by_task": [
+                0.5,
+                0.25,
+                0.0
+              ],
+              "task_masked": [
+                0.5,
+                0.5,
+                0.5833333333333334
+              ],
+              "hist": [
+                [
+                  0,
+                  11,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  8,
+                  0,
+                  3,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  10,
+                  0,
+                  2,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "memory_images": 30
+            }
+          ],
+          "class_il": 0.25,
+          "old": 0.375,
+          "new": 0.0,
+          "forgetting": -0.08333333333333334,
+          "archived_logit_payload_bytes": 1200,
+          "training_and_evaluation_seconds": 0.20400442200002544
+        }
+      }
+    }
+  ]
+}
