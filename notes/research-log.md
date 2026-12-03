@@ -183,3 +183,20 @@ independent seeds. Published a [ranked follow-up](asr-methods-after-phase12.md)
 and a CPU scorer for a one-offset classifier diagnostic. Five synthetic
 tests and the CLI smoke passed. Phase 12 count summaries lack logits;
 no CIFAR accuracy result for calibration is claimed.
+
+## Phase 14-FP32-v1 laptop seed 62
+
+On 3 December 2026 the laptop completed the strict FP32 retry of seed 62. The seed and controller both exited 0. The four arms used the same initial weights, wake IDs, replay IDs and learning-rate sequence. Each arm recorded 276,480 wake examples, 55,296 replay examples, 2,160 optimizer updates and 2,160 training forwards. Each finished with 500 retained images. Evaluation used 250 held-out training images per class and left the official test split untouched.
+
+| Replay target | Final global Class-IL | Older tasks | Newest task | Mean forgetting |
+| --- | ---: | ---: | ---: | ---: |
+| Balanced replay (label loss only) | 45.96% | 36.25% | 84.80% | 45.95 pp |
+| Full logits | 39.68% | 36.25% | 53.40% | 19.50 pp |
+| Seen logits, uncentered | 20.00% | 21.50% | 14.00% | 24.60 pp |
+| Seen logits, centered | 42.36% | 36.40% | 66.20% | 34.40 pp |
+
+Centering improved final accuracy by 22.36 percentage points relative to uncentered seen logits. Compared with balanced replay, centering gained 0.15 points on older tasks and lost 18.60 points on the newest task, leaving final accuracy 3.60 points lower. These are paired differences within a single development seed. The advancement gate requires four valid seeds, so there is no advancement.
+
+The interrupted first FP32 attempt saved balanced and full only. Its summary is incomplete and it has no seed exit record. The table uses all four arms from the completed retry alone. All 19 entries in the frozen checksum manifest verified, including the source, training input files and strict FP32 wrapper. That wrapper disables TF32 and checks gradients before each step and parameters and momentum afterward. The retry controller differs from the frozen controller only in limiting its loop to smoke and seed 62. The audit records both controller hashes. The stream hashes cover IDs and learning rates. Augmented tensors and final weights were not archived in the seed summary.
+
+The original AMP cohort remains stopped. Seed 63 was rejected in the seen arm at zero-based task 1, step 60 after an AMP skip. The separate Kaggle FP32 seed 63 was last reported queued. Queue status supplies no result. All numbers above come from the laptop FP32 cohort alone. [Seed 62 audit](../artifacts/phase14_fp32_v1_seed62_audit.json) · [Four-arm definitions and gate](phase14-centered-replay.md#frozen-decision).

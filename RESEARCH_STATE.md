@@ -15,7 +15,8 @@
 | Phase 10D | Four development trajectories; 96 raw forks independently audited | Do not deploy component-drift gate. It underperformed the clock on average and had insufficient calibration for early actions. See results below. |
 | Phase 11 | Four new CUDA development seeds completed; the frozen feasibility gate failed | 96 pairs; ΔSpearman +.04217 vs +.05 required, with 3/4 of seeds positive. Do not deploy or retune. |
 | Phase 13A | Momentum × early/late registered; synthetic four-arm tests passed; CUDA result pending | See [frozen protocol](notes/phase13-momentum-protocol.md). Do not substitute smoke for evidence. |
-| Phase 14 | Centered archived-logit screen registered; synthetic mechanics pass; no CUDA result | See [locked four-arm protocol](notes/phase14-centered-replay.md). No claim over published comparators. |
+| Phase 14 (original AMP) | Seed 62 completed. Seed 63 was rejected after a skipped update in the seen arm. | Original screen stopped with one valid seed. The [four-seed gate](notes/phase14-centered-replay.md#frozen-decision) requires four. |
+| Phase 14-FP32-v1 (laptop) | All four arms completed on seed 62. Balanced led at 45.96% global Class-IL, followed by centered at 42.36%, full logits at 39.68% and seen uncentered at 20.00%. | One valid laptop FP32 development seed. No advancement. See the [results and comparisons](notes/research-log.md#phase-14-fp32-v1-laptop-seed-62) and [audit](artifacts/phase14_fp32_v1_seed62_audit.json). |
 | Phase 12 | Two six-epoch development seed pairs completed and audited | Early minus late: −1.40 and +1.72 points, mean +0.16. The overnight follow-up rule failed; no official-test run or adaptive gate. |
 
 ## Phase 10D audit

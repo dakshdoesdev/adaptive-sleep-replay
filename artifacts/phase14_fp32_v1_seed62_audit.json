@@ -1,0 +1,104 @@
+{
+  "study": "Phase 14-FP32-v1",
+  "date_local": "2026-12-03",
+  "cohort": "laptop CUDA strict FP32",
+  "seed": 62,
+  "seed_exit": 0,
+  "controller_exit": 0,
+  "completed": true,
+  "four_arm_smoke_passed": true,
+  "official_test_loaded": false,
+  "evaluation": "250 held-out training images per class, ten-way predictions",
+  "torch": "2.11.0+cu130",
+  "arm_order": [
+    "balanced",
+    "full",
+    "seen",
+    "centered"
+  ],
+  "accuracy_percent_and_forgetting_pp": {
+    "balanced": {
+      "class_il": 45.96,
+      "old": 36.25,
+      "new": 84.8,
+      "forgetting": 45.95
+    },
+    "full": {
+      "class_il": 39.68,
+      "old": 36.25,
+      "new": 53.4,
+      "forgetting": 19.5
+    },
+    "seen": {
+      "class_il": 20.0,
+      "old": 21.5,
+      "new": 14.0,
+      "forgetting": 24.6
+    },
+    "centered": {
+      "class_il": 42.36,
+      "old": 36.4,
+      "new": 66.2,
+      "forgetting": 34.4
+    }
+  },
+  "paired_differences_pp": {
+    "centered_minus_seen": {
+      "class_il": 22.36,
+      "old": 14.9,
+      "new": 52.2
+    },
+    "centered_minus_balanced": {
+      "class_il": -3.6,
+      "old": 0.15,
+      "new": -18.6
+    }
+  },
+  "matched_counts_per_arm": {
+    "wake": 276480,
+    "replay": 55296,
+    "updates": 2160,
+    "train_forward_calls": 2160
+  },
+  "retained_images_after_tasks": [
+    100,
+    200,
+    300,
+    400,
+    500
+  ],
+  "shared_initialization_sha256": "4e990ec2eab8c06daea661edd9d13fdd06176c7c6a8d4c94e4676584ecbabbc6",
+  "shared_stream_sha256": {
+    "wake": "19a14985fe93b2b515c9e5b3cf507efe9a2a24a4da94b3ed18ab8b54e21eb8f5",
+    "replay": "48878813f9c5a2f7d42c08caaa3579ae47e3619778048683d4de41e6c6ca3115",
+    "lr": "b78dbb4ce413bb20781088609769abf6fb0df8599c1a513ee8ceb5d191c49f2e"
+  },
+  "heldout_sha256": "258b66dd19753d594617f4b022190a4c794627209cfdcecca1ddfc66e4a0a8dc",
+  "raw_summary_sha256": "aebb3b8db28d9c613e57e168e9e10d13efee7dff752f57e77d3e0e0bedf5e46e",
+  "frozen_sha256_manifest_digest": "795730c4a5ca255a3f4bf28721d49ff95dfbaa582739fa87bb1bb93a541d3bd3",
+  "strict_fp32_wrapper_sha256": "8268acd8deb34884e3f6d9356b490435dac97eb23244ad274a0c6b3e62371234",
+  "frozen_protocol_sha256": "c078dcb6c2dde1999dc6a67c8667f270f26da7f6c26691202b82193a1cf7e803",
+  "original_controller_sha256": "3719a30c5625ec7306fec11bed51e1411255c8ed3368deaffea9180429047d72",
+  "retry_controller_sha256": "ad056b97ac5a41116e384d56e4eb7d1c1fbfb53ccd5a85f6ae319364a19c098c",
+  "controller_change": "The retry limited the original loop to smoke and seed 62. Its strict FP32 wrapper matches the frozen wrapper.",
+  "stream_hash_scope": "Wake IDs, replay IDs and learning rates. Full run recorded no per-step augmented-tensor hashes.",
+  "previous_interrupted_attempt": {
+    "complete": false,
+    "finished_arms": [
+      "balanced",
+      "full"
+    ],
+    "seed_exit_record_present": false,
+    "summary_sha256": "25f41a786ed15bb8f6b687f9304daabf24873d037cf5e05aa605e55df702a4a7",
+    "counted": false
+  },
+  "cohort_decision": {
+    "valid_laptop_fp32_seeds": [
+      62
+    ],
+    "required_valid_seeds": 4,
+    "advance": false
+  },
+  "original_amp_seed63": "Rejected at seen arm task 1, step 60 (zero-based). Original AMP evidence kept separate.",
+  "cloud_results_included": false
+}
