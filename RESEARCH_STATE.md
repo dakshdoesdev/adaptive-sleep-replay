@@ -71,6 +71,6 @@ The last question is about learning curves, not biology.
 development reference. Do not fit another trigger to the failed timing
 screens. Run the registered Phase 13A mechanics smoke and proceed with its
 four-seed momentum comparison only after verified GPU availability. The [fixed-placement protocol](notes/phase12-fixed-replay-placement.md)
-does not justify escalation to the official test. No paper-level performance claim is locked.
+does not justify escalation to the official test. No paper-level performance claim is locked. The separate [methods follow-up](notes/asr-methods-after-phase12.md) audits cross-group errors and proposes a final-checkpoint calibration baseline before changing the replay loss.
 
 [Research log](notes/research-log.md) · [Literature matrix](notes/asr-literature-matrix.md) · [Reviewer challenges](notes/asr-reviewer-objections.md).

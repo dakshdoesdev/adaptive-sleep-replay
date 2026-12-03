@@ -173,3 +173,13 @@ before any Phase 13A training. Two existing Phase 12 tests and two Phase 13A
 synthetic tests passed, including all six pairwise checks across the four
 arms. The full CUDA experiment has not started. No threshold, seed,
 normalization layer, or replay weight was changed.
+
+## 2026-12-03 · Compared follow-up methods
+
+Across the eight post-initial task checkpoints from the two Phase 12 seeds,
+early replay raised new→old misclassification in all eight and lowered
+old→new misclassification in seven. These are repeated checkpoints, not
+independent seeds. Published a [ranked follow-up](asr-methods-after-phase12.md)
+and a CPU scorer for a one-offset classifier diagnostic. Five synthetic
+tests and the CLI smoke passed. Phase 12 count summaries lack logits;
+no CIFAR accuracy result for calibration is claimed.
