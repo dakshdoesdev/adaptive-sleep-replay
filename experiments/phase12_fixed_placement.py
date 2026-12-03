@@ -49,15 +49,15 @@ def initialize(args, device):
     return model.to(device=device, memory_format=torch.channels_last), initial
 
 
-def fit(args, method, xs, ys, schedules, held, device):
+def fit(args, method, xs, ys, schedules, held, device, *, momentum=.9):
     if any(len(b) < args.window or len(b) % args.window for b in schedules):
         raise ValueError("need full replay windows within each task")
     amp = device.type == "cuda" and not args.no_amp
     if device.type == "cuda":
         torch.cuda.reset_peak_memory_stats(device)
     model, initial = initialize(args, device)
-    opt = torch.optim.SGD(model.parameters(), lr=args.lr, momentum=.9, weight_decay=5e-4,
-                          nesterov=True, fused=device.type == "cuda")
+    opt = torch.optim.SGD(model.parameters(), lr=args.lr, momentum=momentum, weight_decay=5e-4,
+                          nesterov=momentum > 0, fused=device.type == "cuda")
     scaler = torch.amp.GradScaler(device.type, enabled=amp, init_scale=1024.)
     pre = Preprocess(device, args.seed * 431 + 11, not args.no_aug)
     memory = BalancedMemory(args.buffer_size, args.seed)
