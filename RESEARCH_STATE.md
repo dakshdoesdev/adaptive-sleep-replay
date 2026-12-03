@@ -14,7 +14,7 @@
 | Phase 10C | Two 32-pair Kaggle T4 development trajectories completed | Early replay improved utility along training on both seeds, but equal-dose endpoint utility reversed sign. Path metrics have a temporarily unequal dose. |
 | Phase 10D | Four development trajectories; 96 raw forks independently audited | Do not deploy component-drift gate. It underperformed the clock on average and had insufficient calibration for early actions. See results below. |
 | Phase 11 | Four new CUDA development seeds completed; the frozen feasibility gate failed | 96 pairs; ΔSpearman +.04217 vs +.05 required, with 3/4 of seeds positive. Do not deploy or retune. |
-| Phase 13A | Momentum × early/late development diagnostic registered; no result yet | See [frozen protocol](notes/phase13-momentum-protocol.md). Do not substitute smoke for evidence. |
+| Phase 13A | Momentum × early/late registered; synthetic four-arm tests passed; CUDA result pending | See [frozen protocol](notes/phase13-momentum-protocol.md). Do not substitute smoke for evidence. |
 | Phase 12 | Two six-epoch development seed pairs completed and audited | Early minus late: −1.40 and +1.72 points, mean +0.16. The overnight follow-up rule failed; no official-test run or adaptive gate. |
 
 ## Phase 10D audit
@@ -55,6 +55,12 @@ policy result. All locked counts and applicable hash checks passed.
 See the [result and interpretation](notes/research-log.md#2026-12-03--phase-12-fixed-placement-pilot)
 and [audit](artifacts/phase_12_fixed_placement/audit-summary.json).
 
+A [post-hoc error audit](notes/phase12-newest-task-errors.md) shows that most
+of the newest-task penalty occurred when the shared classifier preferred an
+older label. Restricting prediction to the newest pair shrank the early-minus-late
+gap from −19.80 to −4.20 points on seed 52 and from −7.60 to +0.60 on seed 53.
+This is a task-aware diagnostic, not a performance result.
+
 **Open:** Which aspects of real applied parameter movement, optimizer state,
 or normalization make equal-dose timing matter? Is the effect predictable
 beyond training age, and does it survive a stronger recipe? Does sleeping
@@ -63,9 +69,8 @@ The last question is about learning curves, not biology.
 
 **Next:** Keep continuous class-balanced replay as the strongest measured
 development reference. Do not fit another trigger to the failed timing
-screens. Before new GPU work, define and preregister an independent
-development comparison that states the old/new trade-off and distinguishes
-overall accuracy from forgetting. The [fixed-placement protocol](notes/phase12-fixed-replay-placement.md)
+screens. Run the registered Phase 13A mechanics smoke and proceed with its
+four-seed momentum comparison only after verified GPU availability. The [fixed-placement protocol](notes/phase12-fixed-replay-placement.md)
 does not justify escalation to the official test. No paper-level performance claim is locked.
 
 [Research log](notes/research-log.md) · [Literature matrix](notes/asr-literature-matrix.md) · [Reviewer challenges](notes/asr-reviewer-objections.md).

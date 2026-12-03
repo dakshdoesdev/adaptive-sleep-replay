@@ -159,3 +159,17 @@ escalate to official testing on these results.
 [Smoke](../artifacts/phase_12_fixed_placement/smoke.json) ·
 [Seed 52](../artifacts/phase_12_fixed_placement/seed-52.json) ·
 [Seed 53](../artifacts/phase_12_fixed_placement/seed-53.json).
+
+## 2026-12-03 · Phase 13A frozen; Phase 12 error audit
+
+The saved Phase 12 predictions show a larger penalty across tasks than
+within the newest pair. Restricting prediction to the newest pair changed
+early-minus-late from −19.80 to −4.20 points on seed 52 and from −7.60 to
++0.60 on seed 53. This is a diagnostic using task identity, not a deployable
+prediction rule. See the [error audit](phase12-newest-task-errors.md).
+
+I froze the [momentum × placement comparison](phase13-momentum-protocol.md)
+before any Phase 13A training. Two existing Phase 12 tests and two Phase 13A
+synthetic tests passed, including all six pairwise checks across the four
+arms. The full CUDA experiment has not started. No threshold, seed,
+normalization layer, or replay weight was changed.

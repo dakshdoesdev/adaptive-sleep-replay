@@ -45,7 +45,7 @@ def matching(a, b, window):
 
 
 def validate_counts(arm, smoke):
-    expected = (16, 16, 256, 2, 32, 20) if smoke else (2160, 2160, 276480, 432, 55296, 500)
+    expected = (16, 16, 256, 2, 32, 40) if smoke else (2160, 2160, 276480, 432, 55296, 500)
     actual = tuple(arm[k] for k in ("wake_steps", "optimizer_steps", "wake_examples",
                                    "replay_steps", "replay_examples")) + (
                                        arm["tasks"][-1]["memory_examples"],)
@@ -57,7 +57,7 @@ def decision(seed_reports):
     k = METRICS[0]
     refs = [r["effects"]["early_minus_late_pp"]["reference"][k] for r in seed_reports]
     interactions = [r["effects"]["interaction_pp"][k] for r in seed_reports]
-    ref_mean, int_mean = statistics.mean(refs), statistics.mean(interactions)
+    ref_mean, int_mean = round(statistics.mean(refs), 10), round(statistics.mean(interactions), 10)
     complete = tuple(r["config"]["seed"] for r in seed_reports) == SEEDS
     ref_pass = complete and ref_mean <= -2 and sum(x < 0 for x in refs) >= 3
     return {"reference_mean_pp": ref_mean, "interaction_mean_pp": int_mean,
@@ -104,7 +104,7 @@ def main(argv=None):
             schedules, _ = p12.make_schedules(args, ys.numpy(), train)
             report = {"protocol": "phase13a-momentum-v1", "config": vars(args), "complete": False,
                       "official_test_loaded": False, "smoke_only": opts.smoke,
-                      "source_sha256": source_hashes, "order": order,
+                      "source_sha256": source_hashes, "order": order, "torch": str(torch.__version__),
                       "hardware": torch.cuda.get_device_name(device) if device.type == "cuda" else "cpu",
                       "heldout_partition_sha256": hashlib.sha256(json.dumps(held).encode()).hexdigest(),
                       "optimizer": {"reference": {"momentum": .9, "nesterov": True},
