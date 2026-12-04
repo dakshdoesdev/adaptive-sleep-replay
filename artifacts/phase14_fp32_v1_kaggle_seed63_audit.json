@@ -1,0 +1,135 @@
+{
+  "study": "Phase 14-FP32-v1",
+  "audited_on": "2026-12-04",
+  "cohort": "Kaggle CUDA, Tesla T4 hardware",
+  "seed": 63,
+  "acquisition": "Version-pinned authenticated output download. Numeric version matched the output listing. Version 2 contained a completed smoke and a completed full seed.",
+  "prior_version": {
+    "version": 1,
+    "stage": "startup",
+    "failure": "stage-selector assertion",
+    "seed_result_present": false,
+    "counted": false
+  },
+  "precision": {
+    "amp": false,
+    "cuda_matmul_tf32": false,
+    "cudnn_tf32": false,
+    "evidence": "Saved configuration and strict wrapper. The wrapper checks finite gradients before SGD and parameters and momentum after SGD."
+  },
+  "runner_revision": "6815a2ebdf5340a4cc5db3dd7f17aac24c59ee1e",
+  "torch": "2.11.0+cu130",
+  "full_config": {
+    "seed": 63,
+    "tasks": 5,
+    "epochs": 6,
+    "steps_per_epoch": 0,
+    "batch_size": 128,
+    "replay_per_wake": 32,
+    "buffer_size": 500,
+    "window": 4,
+    "lr": 0.08,
+    "warmup": 32,
+    "no_amp": true
+  },
+  "official_test_loaded": false,
+  "evaluation": "CIFAR-10 training holdout, five two-class tasks, 250 images per class, ten-way predictions",
+  "arm_order": [
+    "full",
+    "seen",
+    "centered",
+    "balanced"
+  ],
+  "matched_counts_per_arm": {
+    "wake": 276480,
+    "replay": 55296,
+    "updates": 2160,
+    "train_forward_calls": 2160
+  },
+  "retained_images_per_task": [
+    100,
+    200,
+    300,
+    400,
+    500
+  ],
+  "metrics_percent_and_forgetting_pp": {
+    "balanced": {
+      "class_il": 47.08,
+      "old": 37.35,
+      "new": 86.0,
+      "forgetting": 46.8,
+      "final_correct_by_task": [
+        161,
+        110,
+        193,
+        283,
+        430
+      ]
+    },
+    "full": {
+      "class_il": 34.2,
+      "old": 34.0,
+      "new": 35.0,
+      "forgetting": 18.45,
+      "final_correct_by_task": [
+        275,
+        169,
+        114,
+        122,
+        175
+      ]
+    },
+    "seen": {
+      "class_il": 16.68,
+      "old": 15.7,
+      "new": 20.6,
+      "forgetting": 26.35,
+      "final_correct_by_task": [
+        162,
+        149,
+        3,
+        0,
+        103
+      ]
+    },
+    "centered": {
+      "class_il": 40.28,
+      "old": 33.3,
+      "new": 68.2,
+      "forgetting": 34.0,
+      "final_correct_by_task": [
+        190,
+        123,
+        157,
+        196,
+        341
+      ]
+    }
+  },
+  "centered_minus_seen_pp": 23.6,
+  "centered_minus_balanced_pp": {
+    "class_il": -6.8,
+    "old": -4.05,
+    "new": -17.8
+  },
+  "shared_initialization_sha256": "69424f64009f6e1b235553a6a27b6cfa54742e2b3ff86a70b99da6bd0873c533",
+  "shared_id_and_lr_streams_sha256": {
+    "wake": "ab049608815bc08ddd1c98e9d30e77f1b54df1e536b79353fad06dfccda9a480",
+    "replay": "0ab40310b97bb4be2117bf511962afaaf46bc4d794a75cfc9f752da7908526ee",
+    "lr": "b78dbb4ce413bb20781088609769abf6fb0df8599c1a513ee8ceb5d191c49f2e"
+  },
+  "heldout_sha256": "258b66dd19753d594617f4b022190a4c794627209cfdcecca1ddfc66e4a0a8dc",
+  "full_summary_sha256": "bebb918ab2df68e097d7fb43c29a99fc1e65a6f31d2e466e806932216a80a6ba",
+  "smoke_summary_sha256": "1edb020109e897e945d561dfbdadb9a7c8ec899aa65a1a46b4aec756cd111249",
+  "strict_wrapper_sha256": "b1158b54c7996b4009b1c88341f395be5e615d59d933be7a9a3e1f7ab3abdc72",
+  "eight_runner_dependencies_match_revision": true,
+  "available_outputs": "Per-arm triangular task accuracy tables, task-masked accuracy, prediction histograms and counters in the seed summary. No checkpoint, per-example logit or stored replay-target tensor file in the downloaded output.",
+  "decision": {
+    "valid_seeds_in_this_cloud_block": [
+      63
+    ],
+    "required_valid_seeds": 4,
+    "advance": false
+  }
+}

@@ -17,6 +17,7 @@
 | Phase 13A | Momentum × early/late registered; synthetic four-arm tests passed; CUDA result pending | See [frozen protocol](notes/phase13-momentum-protocol.md). Do not substitute smoke for evidence. |
 | Phase 14 (original AMP) | Seed 62 completed. Seed 63 was rejected after a skipped update in the seen arm. | Original screen stopped with one valid seed. The [four-seed gate](notes/phase14-centered-replay.md#frozen-decision) requires four. |
 | Phase 14-FP32-v1 (laptop) | All four arms completed on seed 62. Balanced led at 45.96% global Class-IL, followed by centered at 42.36%, full logits at 39.68% and seen uncentered at 20.00%. | One valid laptop FP32 development seed. No advancement. See the [results and comparisons](notes/research-log.md#phase-14-fp32-v1-laptop-seed-62) and [audit](artifacts/phase14_fp32_v1_seed62_audit.json). |
+| Phase 14-FP32-v1 (Kaggle T4) | Seed 63 completed in v2. Balanced replay led at 47.08% global Class-IL. Centering raised seen-logit replay from 16.68% to 40.28%. | One valid seed in this hardware block. The four-seed gate remains unmet. [Cloud results](notes/research-log.md#phase-14-fp32-v1-kaggle-seed-63) · [Audit](artifacts/phase14_fp32_v1_kaggle_seed63_audit.json). |
 | Phase 12 | Two six-epoch development seed pairs completed and audited | Early minus late: −1.40 and +1.72 points, mean +0.16. The overnight follow-up rule failed; no official-test run or adaptive gate. |
 
 ## Phase 10D audit

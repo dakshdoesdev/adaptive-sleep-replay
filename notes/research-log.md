@@ -199,4 +199,21 @@ Centering improved final accuracy by 22.36 percentage points relative to uncente
 
 The interrupted first FP32 attempt saved balanced and full only. Its summary is incomplete and it has no seed exit record. The table uses all four arms from the completed retry alone. All 19 entries in the frozen checksum manifest verified, including the source, training input files and strict FP32 wrapper. That wrapper disables TF32 and checks gradients before each step and parameters and momentum afterward. The retry controller differs from the frozen controller only in limiting its loop to smoke and seed 62. The audit records both controller hashes. The stream hashes cover IDs and learning rates. Augmented tensors and final weights were not archived in the seed summary.
 
-The original AMP cohort remains stopped. Seed 63 was rejected in the seen arm at zero-based task 1, step 60 after an AMP skip. The separate Kaggle FP32 seed 63 was last reported queued. Queue status supplies no result. All numbers above come from the laptop FP32 cohort alone. [Seed 62 audit](../artifacts/phase14_fp32_v1_seed62_audit.json) · [Four-arm definitions and gate](phase14-centered-replay.md#frozen-decision).
+The original AMP cohort remains stopped. Seed 63 was rejected in the seen arm at zero-based task 1, step 60 after an AMP skip. At the time of this laptop audit, the separate Kaggle FP32 seed 63 was reported queued. Its [completed cloud audit](#phase-14-fp32-v1-kaggle-seed-63) follows. All numbers above come from the laptop FP32 cohort alone. [Seed 62 audit](../artifacts/phase14_fp32_v1_seed62_audit.json) · [Four-arm definitions and gate](phase14-centered-replay.md#frozen-decision).
+
+## Phase 14-FP32-v1 Kaggle seed 63
+
+On 4 December 2026 we audited the original output files for both notebook versions. Version 1 stopped at a stage-selector assertion during startup and produced no seed summary. Version 2 completed the four-arm FP32 smoke and seed 63 on Tesla T4 hardware. The full seed summary contains the original per-arm records for each of five task boundaries. We recomputed global accuracy from the five final task accuracies, older-task accuracy from the first four, and forgetting from the earlier task maxima and final accuracies.
+
+| Replay target | Final global Class-IL | Older tasks | Newest task | Mean forgetting |
+| --- | ---: | ---: | ---: | ---: |
+| Balanced replay (label loss only) | 47.08% | 37.35% | 86.00% | 46.80 pp |
+| Full logits | 34.20% | 34.00% | 35.00% | 18.45 pp |
+| Seen logits, uncentered | 16.68% | 15.70% | 20.60% | 26.35 pp |
+| Seen logits, centered | 40.28% | 33.30% | 68.20% | 34.00 pp |
+
+Centering gained 23.60 percentage points over uncentered seen logits. Balanced replay led centered replay by 6.80 points overall, 4.05 on older tasks and 17.80 on the newest task. Only seed 63 contributes to this cloud block. The four-seed advancement criterion remains unmet. The laptop FP32 and original AMP records retain their separate cohort histories.
+
+All four arms shared the initialization, wake-ID, replay-ID and learning-rate hashes. Each recorded 276,480 wake examples, 55,296 replay examples and 2,160 optimizer updates and training forwards. All eight exported runner dependencies matched the pinned source revision. The strict wrapper disables TF32 and checks gradients, parameters and momentum. It restricts the CIFAR loader's integrity checks to training shards. The run used the training holdout and reported no official-test access.
+
+The export includes task-level accuracies and prediction histograms. It contains no checkpoints, archived target tensors or per-example logits for retrospective rescoring. The ID-stream hashes do not attest to augmented-pixel equality. [Sanitized seed 63 audit](../artifacts/phase14_fp32_v1_kaggle_seed63_audit.json) · [Registered gate](phase14-centered-replay.md#frozen-decision).
