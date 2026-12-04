@@ -217,3 +217,20 @@ Centering gained 23.60 percentage points over uncentered seen logits. Balanced r
 All four arms shared the initialization, wake-ID, replay-ID and learning-rate hashes. Each recorded 276,480 wake examples, 55,296 replay examples and 2,160 optimizer updates and training forwards. All eight exported runner dependencies matched the pinned source revision. The strict wrapper disables TF32 and checks gradients, parameters and momentum. It restricts the CIFAR loader's integrity checks to training shards. The run used the training holdout and reported no official-test access.
 
 The export includes task-level accuracies and prediction histograms. It contains no checkpoints, archived target tensors or per-example logits for retrospective rescoring. The ID-stream hashes do not attest to augmented-pixel equality. [Sanitized seed 63 audit](../artifacts/phase14_fp32_v1_kaggle_seed63_audit.json) · [Registered gate](phase14-centered-replay.md#frozen-decision).
+
+## Phase 14-FP32-v1 post hoc newest-task error diagnostic
+
+At the final evaluation, which labels did the model choose for the newest task? Each hardware block uses 500 held-out **training** images, 250 each from true classes 8 and 9. The evaluator checks the true task before counting the ten-way predictions, so the final histogram row is conditioned on these 500 images.
+
+| Hardware and seed | Replay arm | Ten-way correct | Newest-pair masked correct | Predicted old (0–7) | Wrong within newest pair | All ten-way errors |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Kaggle T4 · 63 | Label only | 430/500 (86.0%) | 443/500 (88.6%) | 25/500 (5.0%) | 45/500 (9.0%) | 70/500 (14.0%) |
+| Kaggle T4 · 63 | Centered | 341/500 (68.2%) | 414/500 (82.8%) | 104/500 (20.8%) | 55/500 (11.0%) | 159/500 (31.8%) |
+| Laptop RTX 3050 · 62 | Label only | 424/500 (84.8%) | 445/500 (89.0%) | 29/500 (5.8%) | 47/500 (9.4%) | 76/500 (15.2%) |
+| Laptop RTX 3050 · 62 | Centered | 331/500 (66.2%) | 426/500 (85.2%) | 121/500 (24.2%) | 48/500 (9.6%) | 169/500 (33.8%) |
+
+On Kaggle seed 63, centered replay had 89 more ten-way errors than label-only replay. The net increase comprised 79 more old-class predictions and 10 more wrong predictions within the newest pair. Separately, restricting predictions to the newest pair reduced the accuracy gap from 17.8 to 5.8 percentage points.
+
+On laptop seed 62, the 93 additional ten-way errors comprised 92 more old-class predictions and one more wrong prediction within the newest pair. The accuracy gap under the pair mask was 3.8 points, compared with 18.6 points for ten-way predictions.
+
+These are aggregate differences within each hardware block. The task mask supplies the true task at prediction time. Its accuracy is a separate readout and does not enter the error partition. The saved records cannot identify which individual images changed predictions between arms, establish what features were retained, or estimate what a fitted calibration procedure would recover. This post hoc comparison does not change the study gate. [Counts and source digests](../artifacts/phase14_fp32_newest_task_errors.json) · [Evaluation code](../experiments/phase10_balance.py).
