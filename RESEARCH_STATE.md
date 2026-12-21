@@ -2,7 +2,11 @@
 
 **Working paper:** When Is Replay Worth Its Cost? Evaluating Forgetting-Triggered Consolidation in Continual Learning  
 **Active branch:** `research/adaptive-sleep-replay`; `main` is not the experiment branch.  
-**Updated:** 3 December 2026 (IST). This file tracks evidence and decisions, not a claim of publication readiness.
+**Updated:** 21 December 2026 (IST). This file tracks evidence and decisions, not a claim of publication readiness.
+
+## Matched placement development pilot
+
+Seed 71 completed on the laptop. Grouped replay gained 1.70 points on old tasks but lost 15.80 on the newest, leaving aggregate Class-IL 1.80 points lower (47.28% versus 49.08%). No advancement under the [frozen rule](notes/matched-placement.md). One paired trajectory only. See the [research log](notes/research-log.md#matched-placement-pilot-21-december-2026-laptop-clock). Phase 14 remains stopped.
 
 ## Verified ground truth
 

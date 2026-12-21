@@ -234,3 +234,64 @@ On Kaggle seed 63, centered replay had 89 more ten-way errors than label-only re
 On laptop seed 62, the 93 additional ten-way errors comprised 92 more old-class predictions and one more wrong prediction within the newest pair. The accuracy gap under the pair mask was 3.8 points, compared with 18.6 points for ten-way predictions.
 
 These are aggregate differences within each hardware block. The task mask supplies the true task at prediction time. Its accuracy is a separate readout and does not enter the error partition. The saved records cannot identify which individual images changed predictions between arms, establish what features were retained, or estimate what a fitted calibration procedure would recover. This post hoc comparison does not change the study gate. [Counts and source digests](../artifacts/phase14_fp32_newest_task_errors.json) · [Evaluation code](../experiments/phase10_balance.py).
+
+## Matched placement pilot, 21 December 2026 (laptop clock)
+
+Separate development question, independent of the stopped Phase 14 gate.
+[Protocol](matched-placement.md) frozen at f33b4b0 from 957421f, audit bcf851f.
+The old Python environment was absent. Rebuilt Python 3.12 with torch 2.11.0,
+torchvision 0.26.0 and scipy in ~/Work/tries/.task-artifacts/matched-placement/env.
+From the matched-placement worktree with that environment active:
+
+```
+python -m unittest experiments.test_phase13_momentum experiments.test_phase14_distillation
+Ran 6 tests in 0.485s
+
+OK
+python -m unittest experiments.test_matched_placement
+Ran 1 test in 0.000s
+
+OK
+verified per arm 16 wake 8 replay
+```
+
+Full regression stdout/stderr in tests.log under the same artifact root.
+CUDA smoke via the actual CLI passed ordered event and stream checks,
+16 wake and 8 replay steps per arm, peak allocated 1,213,259,776 bytes.
+Smoke metrics excluded. No concurrent training. Commands with A set to that root:
+
+```
+python -m experiments.matched_placement --data-dir ../../../adaptive-sleep-replay/data --out "$A/smoke" --smoke
+python -m experiments.test_matched_placement "$A/smoke/summary.json"
+python -m experiments.matched_placement --data-dir ../../../adaptive-sleep-replay/data --out "$A/seed71"
+python -m experiments.test_matched_placement "$A/seed71/summary.json"
+```
+
+Seed 71, RTX 3050, 1857.75 s training plus evaluation, including final task
+on reduced GPU power. Peak allocation 1,213,786,112 bytes. Audit output:
+
+```
+verified per arm 2160 wake 1728 replay
+```
+
+All ordered stream digests matched. Each arm saw 276,480 wake and 55,296
+replay examples, 3,888 updates. Last equal-dose window of each task,
+unmasked Class-IL percent (aggregate / old / newest):
+
+| Task | Alternating | Grouped |
+|---|---|---|
+| 1 | 92.40 / — / 92.40 | 92.40 / — / 92.40 |
+| 2 | 50.60 / 77.40 / 23.80 | 50.80 / 80.20 / 21.40 |
+| 3 | 45.40 / 55.30 / 25.60 | 45.40 / 56.50 / 23.20 |
+| 4 | 48.85 / 49.20 / 47.80 | 46.40 / 49.67 / 36.60 |
+| 5 | 49.08 / 45.90 / 61.80 | 47.28 / 47.60 / 46.00 |
+
+Final grouped minus alternating −1.80 / +1.70 / −15.80 points. No advancement.
+One paired seed cannot establish superiority or persistence. No additional runs.
+Local SHA-256 records under the artifact root:
+
+```
+03a03d47352b47ec16b7f0ddfe6ceabf33b28b5d759dcf552bbe156b121858e6  smoke/summary.json
+8884c6a331eb7c365d6834a78b1cf4501ff8c7c8c87a397d52c62cbb9e208488  seed71/summary.json
+8eb14cc19ef869016aa04f70d6ddabf3a53dd68854fb472df8ce20b7cc9e2962  tests.log
+```
