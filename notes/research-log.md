@@ -316,3 +316,27 @@ whole-seed FP32 retry and decision. The per-seed complete flag describes four
 arms only. A selected run is marked partial_study and study complete is false.
 Three CPU tests passed in 0.308 s, including mocked CLI equivalence for all
 four positions. No development seed found in local archives before seed 54.
+
+### Seed 54 only, partial study
+
+At 2fb52ee ran python -m experiments.phase13_momentum with --device cuda
+--seed 54 and the training-only development partition. [Arm records](../artifacts/phase13a_seed54/seed.json)
+and [partial decision](../artifacts/phase13a_seed54/study.json). Protocol SHA-256
+f86f2d6e80a610cdfaa6947002e7bb2c0569515607c568afc89927ef79e2330b.
+RTX 3050 Laptop, torch 2.11.0+cu130, AMP, 18:42:50 IST start, 517.231 s wall.
+No skips, retries, probes or model checkpoints. Independent audit verified
+source hashes, initialization, available stream and LR hashes, replay slots,
+memory, final metrics and 126 matching flags. Transformed batch hashes
+were smoke-only. Each arm used 2160 updates, 276480 wake examples and
+55296 replay examples in 432 mixed steps. Peak allocation 750549504 bytes.
+
+| Arm | Overall % | Old % | Newest % | Training s |
+|---|---:|---:|---:|---:|
+| Reference early |39.40|30.55|74.80|128.071|
+| Reference late |39.88|32.25|70.40|127.922|
+| Plain early |42.12|34.75|71.60|126.827|
+| Plain late |41.72|35.05|68.40|126.831|
+
+Newest early minus late +4.4 and +3.2 pp, interaction −1.2 pp.
+The recipes differ in momentum and Nesterov. No isolated causal attribution.
+Seeds 55–57 remain unrun. Neither gate flag is true with this partial study.
