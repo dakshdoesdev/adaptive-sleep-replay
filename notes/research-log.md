@@ -295,3 +295,15 @@ Local SHA-256 records under the artifact root:
 8884c6a331eb7c365d6834a78b1cf4501ff8c7c8c87a397d52c62cbb9e208488  seed71/summary.json
 8eb14cc19ef869016aa04f70d6ddabf3a53dd68854fb472df8ce20b7cc9e2962  tests.log
 ```
+
+## Phase 13A CUDA mechanics only, 27 December 2026
+
+[Seed 913 report](../artifacts/phase13a_cuda_smoke_913.json) from e4147b2,
+RTX 3050 Laptop GPU, torch 2.11.0+cu130, AMP. Registered CLI with --device cuda
+--smoke, 18:40:08–18:40:14 IST (5.629 s wall). Two CPU tests passed in 0.359 s.
+Separate audit matched source hashes, initialization, per-task stream, augmentation
+and LR hashes, memory sizes 20/40, and second-task slots [0,4] versus [3,7].
+Each arm completed 16 optimizer updates, 256 wake and 32 replay examples
+(two mixed replay steps), zero skips or probes. No model checkpoints saved.
+The CLI loops through all four registered seeds without a single-seed option.
+Stopped after smoke. No development result or gate decision.
