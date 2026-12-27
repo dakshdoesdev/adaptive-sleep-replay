@@ -18,6 +18,37 @@ def synthetic(_):
 
 
 class MomentumDiagnosticTest(unittest.TestCase):
+    def test_staged_cli(self):
+        import json
+        from . import phase13_momentum as runner
+        with tempfile.TemporaryDirectory() as tmp, patch.object(
+                torch.cuda, 'is_available', return_value=True), patch.object(
+                torch.cuda, 'get_device_name', return_value='mock'), patch.object(
+                runner.p12, 'partitions', side_effect=synthetic), patch.object(
+                runner.p12, 'make_schedules', return_value=([], None)), patch.object(
+                runner.p12, 'fit', return_value={}), patch.object(
+                runner, 'validate_counts'), patch.object(
+                runner, 'matching', return_value={}), patch.object(
+                runner, 'effects', return_value={
+                    'early_minus_late_pp': {'reference': {METRICS[0]: -4}},
+                    'interaction_pp': {METRICS[0]: 4}}):
+            def run(name, *flags):
+                path = Path(tmp) / name
+                result = main(['--data-dir', 'unused', '--out', str(path), *flags])
+                return result, json.loads((path / 'summary.json').read_text())
+
+            full, summary = run('full')
+            self.assertEqual(summary['seeds'], [54, 55, 56, 57])
+            self.assertTrue(summary['decision']['prioritize_replication'])
+            for i, seed in enumerate(SEEDS):
+                [one], partial = run(str(seed), '--seed', str(seed))
+                self.assertTrue(one.pop('partial_study'))
+                self.assertEqual(one, full[i])
+                self.assertEqual(one['order'], runner.LABELS[i:] + runner.LABELS[:i])
+                self.assertTrue(partial['partial_study'])
+                self.assertFalse(partial['complete'])
+                self.assertFalse(partial['decision']['prioritize_replication'])
+
     def test_four_arm_smoke(self):
         with tempfile.TemporaryDirectory() as t, patch(
                 'experiments.phase12_fixed_placement.partitions', side_effect=synthetic), patch(

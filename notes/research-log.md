@@ -307,3 +307,12 @@ Each arm completed 16 optimizer updates, 256 wake and 32 replay examples
 (two mixed replay steps), zero skips or probes. No model checkpoints saved.
 The CLI loops through all four registered seeds without a single-seed option.
 Stopped after smoke. No development result or gate decision.
+
+## Phase 13A staged execution, 27 December 2026
+
+Run control only. The optional --seed selector skips other entries after
+canonical enumeration. Unchanged default, protocol, training, AMP rejection,
+whole-seed FP32 retry and decision. The per-seed complete flag describes four
+arms only. A selected run is marked partial_study and study complete is false.
+Three CPU tests passed in 0.308 s, including mocked CLI equivalence for all
+four positions. No development seed found in local archives before seed 54.

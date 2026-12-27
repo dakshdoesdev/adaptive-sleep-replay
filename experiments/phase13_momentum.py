@@ -71,7 +71,9 @@ def main(argv=None):
     p.add_argument("--data-dir", required=True)
     p.add_argument("--out", required=True, type=Path)
     p.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
-    p.add_argument("--smoke", action="store_true")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--smoke", action="store_true")
+    mode.add_argument("--seed", type=int, choices=SEEDS, help="Run one registered seed as a partial study")
     opts = p.parse_args(argv)
     device = torch.device(opts.device)
     if device.type == "cuda" and not torch.cuda.is_available():
@@ -88,6 +90,8 @@ def main(argv=None):
                      for f in sources}
     reports = []
     for index, seed in enumerate((913,) if opts.smoke else SEEDS):
+        if opts.seed is not None and seed != opts.seed:
+            continue
         root = opts.out / f"seed-{seed}"
         root.mkdir()
         config = dict(seed=seed, tasks=2 if opts.smoke else 5, epochs=1 if opts.smoke else 6,
@@ -110,6 +114,8 @@ def main(argv=None):
                       "optimizer": {"reference": {"momentum": .9, "nesterov": True},
                                     "plain": {"momentum": 0., "nesterov": False}},
                       "arms": {}}
+            if opts.seed is not None:
+                report["partial_study"] = True
             try:
                 for label in order:
                     recipe, placement = label.split("_")
@@ -138,6 +144,7 @@ def main(argv=None):
             break
     if not opts.smoke:
         p12.save({"complete": len(reports) == len(SEEDS),
+                  **({"partial_study": True} if opts.seed is not None else {}),
                   "seeds": [r["config"]["seed"] for r in reports],
                   "seed_effects": {r["config"]["seed"]: r["effects"] for r in reports},
                   "decision": decision(reports)}, opts.out)
