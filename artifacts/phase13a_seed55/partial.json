@@ -1,0 +1,14 @@
+{
+  "seeds": [
+    54,
+    55
+  ],
+  "partial_study": true,
+  "complete": false,
+  "decision": {
+    "reference_mean_pp": 1.8,
+    "interaction_mean_pp": 1.8,
+    "replicated_reference_penalty": false,
+    "prioritize_replication": false
+  }
+}

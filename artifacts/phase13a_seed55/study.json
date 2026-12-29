@@ -1,0 +1,40 @@
+{
+  "complete": false,
+  "partial_study": true,
+  "seeds": [
+    55
+  ],
+  "seed_effects": {
+    "55": {
+      "early_minus_late_pp": {
+        "reference": {
+          "final_last_task_accuracy": -0.8000000000000007,
+          "final_old_accuracy": -0.7000000000000006,
+          "final_class_il_accuracy": -0.7199999999999929,
+          "mean_forgetting": 4.549999999999999,
+          "newest_task_masked": -1.0000000000000009
+        },
+        "plain": {
+          "final_last_task_accuracy": 4.0000000000000036,
+          "final_old_accuracy": -1.250000000000001,
+          "final_class_il_accuracy": -0.19999999999999463,
+          "mean_forgetting": 4.149999999999999,
+          "newest_task_masked": 0.20000000000000018
+        }
+      },
+      "interaction_pp": {
+        "final_last_task_accuracy": 4.800000000000004,
+        "final_old_accuracy": -0.5500000000000005,
+        "final_class_il_accuracy": 0.5199999999999982,
+        "mean_forgetting": -0.40000000000000036,
+        "newest_task_masked": 1.200000000000001
+      }
+    }
+  },
+  "decision": {
+    "reference_mean_pp": -0.8,
+    "interaction_mean_pp": 4.8,
+    "replicated_reference_penalty": false,
+    "prioritize_replication": false
+  }
+}

@@ -340,3 +340,28 @@ were smoke-only. Each arm used 2160 updates, 276480 wake examples and
 Newest early minus late +4.4 and +3.2 pp, interaction −1.2 pp.
 The recipes differ in momentum and Nesterov. No isolated causal attribution.
 Seeds 55–57 remain unrun. Neither gate flag is true with this partial study.
+
+### Seed 55 only, 29 December 2026
+
+At f093dda ran python -m experiments.phase13_momentum with --device cuda
+--seed 55 on the development partition. [Raw arms](../artifacts/phase13a_seed55/seed.json)
+and [two-seed partial summary](../artifacts/phase13a_seed55/partial.json).
+RTX 3050 Laptop, torch 2.11.0+cu130, AMP, 18:09:57–18:48:36 IST,
+2318.562 s wall. No rejected attempts, skips, probes or model checkpoints.
+Peak allocation 751598080 bytes. Independent audit confirmed all 126 flags,
+source and protocol hashes, holdout, initialization, per-task wake order,
+augmentation RNG boundaries, replay content, LR hashes, placement and
+memory counts. Full runs omit transformed tensor hashes. Per arm 2160
+updates, 276480 wake and 55296 replay examples in 432 mixed replay steps.
+
+| Registered order | Overall % | Old % | Newest % | Training s |
+|---|---:|---:|---:|---:|
+| Reference late |40.76|32.30|74.60|579.228|
+| Plain early |42.40|34.00|76.00|568.157|
+| Plain late |42.60|35.25|72.00|568.117|
+| Reference early |40.04|31.60|73.80|578.465|
+
+Newest early minus late in points, reference −0.8, plain +4.0,
+plain minus reference +4.8. Means across 54 and 55 are +1.8, +3.6
+and +1.8 respectively. Incomplete study. No gate conclusion or causal
+attribution to momentum alone. Seeds 56 and 57 remain unrun.
