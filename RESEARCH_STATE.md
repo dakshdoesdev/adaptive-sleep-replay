@@ -2,23 +2,30 @@
 
 **Working paper:** When Is Replay Worth Its Cost? Evaluating Forgetting-Triggered Consolidation in Continual Learning  
 **Active branch:** `research/adaptive-sleep-replay`; `main` is not the experiment branch.  
-**Updated:** 30 December 2026 (IST). This file tracks evidence and decisions, not a claim of publication readiness.
+**Updated:** 31 December 2026 (IST). This file tracks evidence and decisions, not a claim of publication readiness.
 
 [Decision roadmap](notes/RESEARCH_ROADMAP.md) · [Checkpoint ledger and reproduction](notes/EXPERIMENT_CHECKPOINTS.md)
 
-## Current decision • ER500 replication incomplete (2/4)
+## Current decision • ER500 duration replication complete (4/4)
 
-[Preregistered seeds 74–77](notes/phase16-er-replication.md) ·
-[Audit ledger](notes/EXPERIMENT_CHECKPOINTS.md#first-allocation--two-of-four) ·
-[Partial decision](artifacts/phase16_replication/partial.json)
+[Protocol](notes/phase16-er-replication.md) ·
+[Four-seed audit](notes/EXPERIMENT_CHECKPOINTS.md#four-seed-decision) ·
+[Decision JSON](artifacts/phase16_replication/complete.json) ·
+[Resource comparison](notes/RESEARCH_ROADMAP.md#duration-cost-and-benefit)
 
-Seeds 74 and 75 gained 1.92 and 1.80 pp global with twelve passes.
-The newest pair accounted for more than the whole gain. Earlier pairs
-averaged −0.125 pp and the first two declined on both seeds. The longer
-schedule doubles updates and replay with a longer per-task cosine.
-**No advancement.** Preserve the gate and finish 76 then 77 after a
-fresh preflight in the next allocation. No matched-compute claim.
-The >90% continual aspiration remains open. The 90.28% reference is joint.
+**The registered development gate passed for the longer resource track.**
+On seeds 74–77, mean ten-way global accuracy rose from 44.18% to 46.98%
+(+2.80 pp). Earlier pairs gained 0.9875 pp and the newest gained 10.05 pp.
+The first two pairs lost 1.65 and 1.40 pp. Seed 77 alone accounts for 83
+additional earlier-pair correct predictions against a total gain of 79.
+The effect on older tasks varies substantially across seeds.
+
+Twelve passes doubled wake images, old images and optimizer updates, with
+a longer cosine horizon. Keep six passes as the reference budget and twelve
+as a higher-cost comparator. This study did not test a sleep mechanism.
+The >90% continual goal remains open. The 90.28% reference is offline joint.
+No additional training, test evaluation or intervention took place
+within this completed allocation.
 
 A [CPU-only comparison](notes/frozen-head-gradients.md) on archived
 training slots shows why protecting group mass can still hurt within-pair

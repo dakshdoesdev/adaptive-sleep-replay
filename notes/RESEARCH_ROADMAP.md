@@ -186,10 +186,8 @@ The [registered replication](phase16-er-replication.md) isolates the
 **resource decision** using four fresh paired seeds. The extra passes
 double wake images, old images and updates and stretch the per-task cosine.
 The first two pairs have explicit safeguards. The previous pilot remains
-outside this gate. Finish the canonical sequence before considering the
-duration track for a later matched-budget comparison. If any complete
-study criterion fails, stop duration escalation and study the separate
-fixed-capacity sampling control.
+outside this gate. The four registered seeds are now complete. See the
+[cost comparison](#duration-cost-and-benefit) below.
 
 The [frozen head calculation](frozen-head-gradients.md) compares group,
 within-pair and full CE gradients on identical archived training images.
@@ -201,3 +199,60 @@ also occurs. This limits what a group-only alternative to A-GEM can
 guarantee. Any later comparison must track both components and include
 the full CE control under equal head-gradient budgets. No projection
 was trained or selected.
+
+## Duration cost and benefit
+
+The [four-seed result](EXPERIMENT_CHECKPOINTS.md#four-seed-decision)
+passed every frozen safeguard. Costs and accuracy below are per trajectory,
+averaged equally over seeds 74–77. The runner's block timers include
+training and evaluation and exclude subsequent checkpoint writes and
+restores. Full paired internal time averaged 1,782.63 seconds.
+
+| ER500 measure | 6 passes | 12 passes | Difference |
+|---|---:|---:|---:|
+| Wake images |276,480|552,960|+276,480|
+| Replay images |55,296|110,592|+55,296|
+| Optimizer steps |2,160|4,320|+2,160|
+| Sum of block timers, seconds |592.37|1,183.75|+591.38|
+| Global Class-IL % |44.18|46.98|+2.80 pp|
+| Earlier % |34.8375|35.8250|+0.9875 pp|
+| Newest % |81.55|91.60|+10.05 pp|
+| Task-masked % |80.84|84.86|+4.02 pp|
+| Wrong-pair decisions / 2,500 |1,264|1,240.5|−23.5|
+
+The extra 331,776 image presentations bought 70 additional correct
+predictions per 2,500 on average. Of these, 50.25 came from the newest
+pair. The earliest two pairs fell from 29.70% and 23.10% to 28.05% and
+21.70%. Earlier accuracy improved by one image on each of 74 and 76,
+lost six on 75 and gained 83 on 77. Median earlier gain was +0.05 pp.
+Only 77 exceeded +2 pp globally. The full mean passed the rule, but a
+broad retention claim would be weak. The first two means cleared their
+floors by just 0.35 and 0.60 pp.
+
+Keep six passes as the standard budget. Twelve passes supply a measured
+higher-cost comparator with the same capacity. They do not establish that
+additional replay, additional wake training or the changed cosine horizon
+individually caused the improvement. Further duration escalation would
+spend more compute without isolating the earlier-pair problem.
+
+### Candidate for a later allocation
+
+Can the six-pass budget reach more distinct stored examples per window?
+All four short arms already used every eligible old slot somewhere in
+each task (100, 200, 300, 400). A whole-task distinct count therefore
+cannot diagnose concentration. In the current sampler, a label requested
+k times in a window has expected distinct count 50 × (1 − (49/50)^k)
+by summing inclusion probabilities over its 50 slots. At the first old
+task each of two labels has 64 requests per four-update window, giving
+about 36.28 distinct slots per label in expectation.
+
+A separate proposal would compare ordinary replacement draws against
+fresh per-label random permutations within each window, reshuffling after
+50 draws. Reuse the exact ordered label requests and reservoir admissions.
+Only identity choice changes. Match initialization, wake stream, crop RNG
+by position, objective, LR, 500 slots, 55,296 replay images, 2,160 updates
+and 276,480 wake images. Track transient sampler bytes and time in both
+arms. Audit distinct IDs and repeat counts per window, global and earlier
+accuracy, all pair losses and newest accuracy. Freeze new paired seeds,
+decision criteria and failure rules before any trial. No combined duration,
+loss, sleep or projection change. This proposal has not been run.

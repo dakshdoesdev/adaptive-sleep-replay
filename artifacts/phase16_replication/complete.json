@@ -1,0 +1,129 @@
+{
+  "complete": true,
+  "registered": [
+    74,
+    75,
+    76,
+    77
+  ],
+  "rows": [
+    {
+      "seed": 74,
+      "sha256": "e396c5180088006f516d3ea5b38f723984e0214850d922e7907ca2d3a2489b2b",
+      "cpu_sha256": "56058e56439b5885532e046430b8705dfe25a940618d889c5029b87c4412bd3a",
+      "global_pct": 1.92,
+      "old_pct": 0.05,
+      "newest_pct": 9.4,
+      "masked_pct": 3.28,
+      "cross_task_errors": 4,
+      "pairs": [
+        -0.4,
+        -4.0,
+        -0.6,
+        5.2,
+        9.4
+      ]
+    },
+    {
+      "seed": 75,
+      "sha256": "85a3294da96f27f875fa8a58e7f5b6188dfcb449441364d573242902a7a354ba",
+      "cpu_sha256": "600c5f0b752dedaf99ed30a4404da49334bf51e9b392300c5381699f23adf72d",
+      "global_pct": 1.8,
+      "old_pct": -0.3,
+      "newest_pct": 10.2,
+      "masked_pct": 3.32,
+      "cross_task_errors": 0,
+      "pairs": [
+        -6.8,
+        -0.8,
+        0.8,
+        5.6,
+        10.2
+      ]
+    },
+    {
+      "seed": 76,
+      "sha256": "38bb15f483b5ccefbe569fb7dcc0ce477dee35c209b4a6d669eb5512f4304eba",
+      "cpu_sha256": "5d096a612e88d361dd4012f2e53fe25e16d8290bbd5b8c95e46b54e364b8a9cd",
+      "global_pct": 1.84,
+      "old_pct": 0.05,
+      "newest_pct": 9.0,
+      "masked_pct": 3.8,
+      "cross_task_errors": -9,
+      "pairs": [
+        0.2,
+        -3.0,
+        0.2,
+        2.8,
+        9.0
+      ]
+    },
+    {
+      "seed": 77,
+      "sha256": "4fc830e4f5fe177645c6346b40b157d5c59d20f1f0a2c7a696b22b5c527b5d75",
+      "cpu_sha256": "e920a492c716479c32187f3eb93124656945d7b9da8e68e6b0f6063ddde94101",
+      "global_pct": 5.64,
+      "old_pct": 4.15,
+      "newest_pct": 11.6,
+      "masked_pct": 5.68,
+      "cross_task_errors": -89,
+      "pairs": [
+        0.4,
+        2.2,
+        8.0,
+        6.0,
+        11.6
+      ]
+    }
+  ],
+  "summary": {
+    "global_pct": {
+      "mean": 2.8,
+      "positive": 4,
+      "span": [
+        1.8,
+        5.64
+      ]
+    },
+    "old_pct": {
+      "mean": 0.9875,
+      "positive": 3,
+      "span": [
+        -0.3,
+        4.15
+      ]
+    },
+    "newest_pct": {
+      "mean": 10.05,
+      "positive": 4,
+      "span": [
+        9.0,
+        11.6
+      ]
+    },
+    "masked_pct": {
+      "mean": 4.02,
+      "positive": 4,
+      "span": [
+        3.28,
+        5.68
+      ]
+    },
+    "cross_task_errors": {
+      "mean": -23.5,
+      "positive": 1,
+      "span": [
+        -89,
+        4
+      ]
+    }
+  },
+  "pair_means": [
+    -1.65,
+    -1.4,
+    2.1,
+    4.9,
+    10.05
+  ],
+  "advance": true
+}

@@ -370,3 +370,86 @@ the newest pair contributed +98 and the earlier four contributed −5.
 The five mean changes are −3.6, −2.4, +0.1, +5.4 and +9.8 pp. Both
 earliest pairs lost accuracy in both seeds. This descriptive accounting
 leaves two independent seed units. **Incomplete, no advancement.**
+
+### Second allocation • 31 December 2026
+
+Started checks at 00:12:59 IST on the same RTX 3050 Laptop. Local and
+remote research HEAD were 60a415f. The selector, original training sources,
+protocol, holdout and previous two summaries matched. Recomputing the first
+allocation reproduced partial.json byte for byte. The same expanded CPU
+suite returned `Ran 37 tests in 14.321s`, `OK`. The original 974 smoke
+remains applicable. No new smoke, pilot or completed seed was run.
+
+AC online and 163 GiB free at preflight. At each launch the device was idle
+with 4 MiB used and no GPU processes. The serial launcher monitored AC,
+temperature, GPU memory and elapsed time roughly every five seconds.
+Seed 76 completed in under 30 minutes and passed local verification.
+At seed 77 preflight 3,514 seconds remained, exceeding the observed
+runtime plus verification margin. Training ended at 01:14:15 IST.
+The two internal timers sum to 3,566.413 s. No safety stop.
+
+| Seed and CUDA record | CPU reload | Start IST | Internal seconds | Launch °C | Max sampled °C |
+|---|---|---|---:|---:|---:|
+| [76](../artifacts/phase16_replication/76/summary.json) | [76](../artifacts/phase16_replication/76/cpu.json) |00:13:43|1785.053|37.28|49.97|
+| [77](../artifacts/phase16_replication/77/summary.json) | [77](../artifacts/phase16_replication/77/cpu.json) |00:44:25|1781.360|41.72|49.94|
+
+| Seed | Passes | Global % | Earlier % | Newest % | Masked % | Wrong pair / 2500 | Global % by true pair in order |
+|---|---:|---:|---:|---:|---:|---:|---|
+|76|6|45.12|35.80|82.4|80.96|1257|27.8, 22.8, 35.4, 57.2, 82.4|
+|76|12|46.96|35.85|91.4|84.76|1248|28.0, 19.8, 35.6, 60.0, 91.4|
+|77|6|43.12|33.50|81.6|80.48|1295|30.6, 17.6, 32.4, 53.4, 81.6|
+|77|12|48.76|37.65|93.2|86.16|1206|31.0, 19.8, 40.4, 59.4, 93.2|
+
+All four new arms matched the first allocation's per-arm doses, peak
+allocations and 500 terminal slots. Device memory peaked at 712 MiB sampled.
+No skipped updates or probes. Paired initialization, 10/10 ordered wake
+prefixes and 8/8 applicable replay prefixes matched. The CPU verifier
+checked all six local snapshots in `phase16-replication/{76,77}` (about
+257 MiB per directory). All final correct counts by pair and wrong-pair
+totals matched CUDA. At the long midpoint, 76 matched at 750/1,500.
+On 77 CPU had one fewer correct on pair three, 822 versus 823 overall.
+Both wrong-pair totals at midpoint agreed across devices. Preserve CUDA
+scores throughout. Checkpoint files remain local.
+
+### Four-seed decision
+
+[Complete aggregation and record hashes](../artifacts/phase16_replication/complete.json)
+supersede the two-seed snapshot for decision purposes. To reproduce offline
+with the verified sources and original training data, run
+
+```bash
+F=artifacts/phase16_replication
+CUDA_VISIBLE_DEVICES='' python -m experiments.summarize_phase16_replication \
+  --data-dir "$DATA" "$F/74" "$F/75" "$F/76" "$F/77" | cmp - "$F/complete.json"
+```
+
+Each row below is one independent paired seed. Changes are twelve minus
+six passes in percentage points except the signed wrong-pair counts.
+
+| Seed | Global | Earlier | Newest | Masked | Wrong pair | Pair 1 | Pair 2 | Pair 3 | Pair 4 | Pair 5 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|74|+1.92|+0.05|+9.4|+3.28|+4|−0.4|−4.0|−0.6|+5.2|+9.4|
+|75|+1.80|−0.30|+10.2|+3.32|0|−6.8|−0.8|+0.8|+5.6|+10.2|
+|76|+1.84|+0.05|+9.0|+3.80|−9|+0.2|−3.0|+0.2|+2.8|+9.0|
+|77|+5.64|+4.15|+11.6|+5.68|−89|+0.4|+2.2|+8.0|+6.0|+11.6|
+|Mean|+2.80|+0.9875|+10.05|+4.02|−23.5|−1.65|−1.40|+2.10|+4.90|+10.05|
+
+| Frozen condition | Observed | Decision |
+|---|---|---|
+| Global mean ≥2 pp, positive on ≥3 seeds | +2.80, 4/4 | Pass |
+| Earlier mean >0, positive on ≥3 seeds | +0.9875, 3/4 | Pass |
+| Newest mean ≥−1, minimum ≥−3 | +10.05, +9.0 | Pass |
+| First and second pair means each ≥−2 | −1.65, −1.40 | Pass |
+
+Independent arithmetic used integer correct counts reconstructed as
+round(500 × each pair accuracy) from the terminal rows. Summed long minus
+short counts by pair were (−33, −28, +42, +98, +201). Global +280 exceeds
+the +200 threshold across four equal denominators. Earlier changes
+(+1, −6, +1, +83) sum to +79. Newest changes (+47, +51, +45, +58)
+exceed both the −20 total and −15 per-seed floors. The first two sums
+clear −40 each. All eight inequalities agree with the CLI. Aggregating
+counts here only verifies arithmetic. The same holdout was reused, so
+there are four paired seeds, not 10,000 independent observations.
+
+**Advance only as a candidate duration budget.** Keep the pilot separate.
+See [cost and limitations](RESEARCH_ROADMAP.md#duration-cost-and-benefit).

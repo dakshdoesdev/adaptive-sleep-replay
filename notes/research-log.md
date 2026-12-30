@@ -506,3 +506,21 @@ CUDA_VISIBLE_DEVICES='' python -m unittest experiments.test_phase16_replication 
   experiments.test_memory_margin_math experiments.test_pair_competition \
   experiments.test_group_offset_calibration
 ```
+
+## Phase 16 • duration replication closed, 31 December 2026
+
+Used the same 60a415f checkout for both remaining seeds after verifying
+the registered sources, first two archives and partial aggregation.
+The expanded CPU regression command above returned `Ran 37 tests in 14.321s`
+and `OK`. Only 76 then 77 trained, er6 then er12 on each. No repeats,
+external compute or test access. Their combined internal time was
+59m26s. [Raw summaries and state checks](EXPERIMENT_CHECKPOINTS.md#second-allocation--31-december-2026)
+include the one-count CPU discrepancy at the seed 77 midpoint.
+
+The [four-seed gate](EXPERIMENT_CHECKPOINTS.md#four-seed-decision) passed
+on the registered CUDA endpoints and on independent count arithmetic.
+Mean global gain +2.80 pp at double the updates. Seed 77 accounted for
+more than the total earlier gain. Both earliest pairs declined on average.
+Retain twelve passes as a higher-cost comparator. The
+[cost review](RESEARCH_ROADMAP.md#duration-cost-and-benefit) explains
+why six passes remain the reference. No new training in this allocation.
