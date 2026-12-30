@@ -1,0 +1,38 @@
+{
+  "seed": 974,
+  "verified": true,
+  "cpu_fp32": {
+    "er6": {
+      "updates": 16,
+      "images": 48,
+      "correct_by_pair": [
+        12,
+        3
+      ],
+      "cross": 16,
+      "cuda_correct": 15,
+      "cpu_correct": 15
+    },
+    "er12": {
+      "updates": 32,
+      "images": 48,
+      "correct_by_pair": [
+        12,
+        0
+      ],
+      "cross": 24,
+      "cuda_correct": 12,
+      "cpu_correct": 12
+    },
+    "er12-mid": {
+      "updates": 16,
+      "images": 24,
+      "correct_by_pair": [
+        12
+      ],
+      "cross": 0,
+      "cuda_correct": 12,
+      "cpu_correct": 12
+    }
+  }
+}

@@ -6,7 +6,25 @@
 
 [Decision roadmap](notes/RESEARCH_ROADMAP.md) · [Checkpoint ledger and reproduction](notes/EXPERIMENT_CHECKPOINTS.md)
 
-## Current decision • Phase 16 seed 73 complete
+## Current decision • ER500 replication incomplete (2/4)
+
+[Preregistered seeds 74–77](notes/phase16-er-replication.md) ·
+[Audit ledger](notes/EXPERIMENT_CHECKPOINTS.md#first-allocation--two-of-four) ·
+[Partial decision](artifacts/phase16_replication/partial.json)
+
+Seeds 74 and 75 gained 1.92 and 1.80 pp global with twelve passes.
+The newest pair accounted for more than the whole gain. Earlier pairs
+averaged −0.125 pp and the first two declined on both seeds. The longer
+schedule doubles updates and replay with a longer per-task cosine.
+**No advancement.** Preserve the gate and finish 76 then 77 after a
+fresh preflight in the next allocation. No matched-compute claim.
+The >90% continual aspiration remains open. The 90.28% reference is joint.
+
+A [CPU-only comparison](notes/frozen-head-gradients.md) on archived
+training slots shows why protecting group mass can still hurt within-pair
+discrimination. No memory-margin training or holdout fitting occurred.
+
+## Phase 16 seed 73 complete
 
 [Six versus twelve passes](notes/phase16-duration.md) with fixed ER capacity.
 ER500 improved from 43.32% to 45.48% on the global development holdout

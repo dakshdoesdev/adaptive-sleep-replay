@@ -1,0 +1,1234 @@
+{
+  "smoke": false,
+  "short_config": {
+    "seed": 75,
+    "tasks": 5,
+    "epochs": 6,
+    "steps_per_epoch": 0,
+    "batch_size": 128,
+    "window": 4,
+    "warmup": 32,
+    "lr": 0.08
+  },
+  "torch": "2.11.0+cu130",
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "holdout": "258b66dd19753d594617f4b022190a4c794627209cfdcecca1ddfc66e4a0a8dc",
+  "protocol": "700e357bbbe861f57f5f68f2b0965410350468c35d82f2422ca0d88599d6c405",
+  "sources": {
+    "phase15_calibration": "758409c316e3648b19e8e973a67899f3ab6c81b951bc411f8c7cfc2386e31601",
+    "phase12_fixed_placement": "93075ba2cb8d3cfc8ec01633328d24acc44079a82f929a5bfc77b4e2135234a0",
+    "phase10_training": "a6c756ac5475215d82e2bf5c5eee950d7e9a50e8cb75ce97bb030d38ec53e388",
+    "phase10_balance": "ed19a08a4694931f45d370873b1a40b8d5b519869f26fa9b6f451bfbda9c5833",
+    "replay_quota": "d175d31f2f0cb44a8bcd59ab0f0533dd11780b6a117a10accd7ca42dd9e7fc52",
+    "replay_utility": "49fd189999457611a5394299c885f4d8627762ef4058b3b047f85b0026dc3013",
+    "forgetting_prediction": "78abeccd80dce4da59badaa8bdb9d6f480f49ba32ac7af99edcc9c95839a3a18",
+    "compare_two_stage_consolidation": "86814fcc3f510d2e40556b238c22c8e182b7bd625e5a77b97d3dc8c597b96de9",
+    "phase16_duration": "eeb760ee9132258474838d2b74afde9e54430131d82f72628bfe6c9231e3a248"
+  },
+  "arms": {
+    "er6": {
+      "initial": "f1b19aaee35133b3dc5c774035e442aab6a53a2d82c3b2bcd041e8c7eb5bcf33",
+      "tasks": [
+        {
+          "block": 0,
+          "by_task": [
+            0.93
+          ],
+          "masked": [
+            0.93
+          ],
+          "hist": [
+            [
+              239,
+              261,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "metrics": {
+            "global_pct": 93.0,
+            "old_pct": null,
+            "newest_pct": 93.0,
+            "masked_pct": 93.0,
+            "cross_task_errors": 0,
+            "cross_by_pair": [
+              0
+            ]
+          },
+          "updates": 432,
+          "wake": 55296,
+          "replay": 0,
+          "unique_old": 0,
+          "memory": 100,
+          "slots": "8eb769f2b1bf6d652b63fe00ffc9ed1c6e552ae5d75dd7c1560d8471556f75cd",
+          "ids": "7784db7c325da56ac469321609333f666fdfb3b60d200588aa4abb0ef1bc36b1",
+          "hashes": {
+            "wake": "89992991bebe3c54ce00766395c6c07ca8f0047ec44d682e9c6472b5c5fc3aaa",
+            "old": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "rates": "cfebfe67bd0737e5ea45afd3e16ad5fe4b2df08f0be6280bd5557cf16ea6e076"
+          },
+          "seconds": 100.61914928001352
+        },
+        {
+          "block": 1,
+          "by_task": [
+            0.546,
+            0.79
+          ],
+          "masked": [
+            0.852,
+            0.796
+          ],
+          "hist": [
+            [
+              104,
+              192,
+              138,
+              66,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              3,
+              250,
+              244,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "metrics": {
+            "global_pct": 66.8,
+            "old_pct": 54.6,
+            "newest_pct": 79.0,
+            "masked_pct": 82.4,
+            "cross_task_errors": 210,
+            "cross_by_pair": [
+              204,
+              6
+            ]
+          },
+          "updates": 864,
+          "wake": 110592,
+          "replay": 13824,
+          "unique_old": 100,
+          "memory": 200,
+          "slots": "b2145a218f1990e1f625363c0f7c4024a60fc600571de104759cb298dc2238a5",
+          "ids": "b7478413d14ff9d013ecb06d8f98eeea99265ce4085f27707436d06404ceb5b4",
+          "hashes": {
+            "wake": "1ea0e0b1752a1e23c62f250b25a55588f71f616a90fd83743da2c4675d408ce1",
+            "old": "c50b799fa09290de0f070949d331782dd6738c20bb462e7f0f4961f30ea260c5",
+            "rates": "cfebfe67bd0737e5ea45afd3e16ad5fe4b2df08f0be6280bd5557cf16ea6e076"
+          },
+          "seconds": 122.527459429999
+        },
+        {
+          "block": 2,
+          "by_task": [
+            0.608,
+            0.11,
+            0.734
+          ],
+          "masked": [
+            0.832,
+            0.724,
+            0.794
+          ],
+          "hist": [
+            [
+              138,
+              196,
+              14,
+              5,
+              85,
+              62,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              12,
+              3,
+              43,
+              40,
+              185,
+              217,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              6,
+              2,
+              10,
+              20,
+              219,
+              243,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "metrics": {
+            "global_pct": 48.4,
+            "old_pct": 35.9,
+            "newest_pct": 73.4,
+            "masked_pct": 78.333333,
+            "cross_task_errors": 621,
+            "cross_by_pair": [
+              166,
+              417,
+              38
+            ]
+          },
+          "updates": 1296,
+          "wake": 165888,
+          "replay": 27648,
+          "unique_old": 200,
+          "memory": 300,
+          "slots": "c3bf4d1352fc7c7d191e35dd02befd0fac018deb5022f898f4a4c917c3838266",
+          "ids": "8a1e6280b6d0eeedd87c2961714774c7e9a4c8b881b180331c9afff870b33531",
+          "hashes": {
+            "wake": "30a5d81d230a93d2027e7be4df991cc1e8ffceab834704ad0388b7ddd7a7064b",
+            "old": "3a478bfe0e03789777078a13c541d237d1b25f1ad90cac14d1ce6d7b99f19d03",
+            "rates": "cfebfe67bd0737e5ea45afd3e16ad5fe4b2df08f0be6280bd5557cf16ea6e076"
+          },
+          "seconds": 122.79864984999585
+        },
+        {
+          "block": 3,
+          "by_task": [
+            0.644,
+            0.174,
+            0.196,
+            0.834
+          ],
+          "masked": [
+            0.864,
+            0.706,
+            0.718,
+            0.924
+          ],
+          "hist": [
+            [
+              154,
+              195,
+              13,
+              10,
+              1,
+              10,
+              35,
+              82,
+              0,
+              0
+            ],
+            [
+              17,
+              2,
+              50,
+              56,
+              19,
+              44,
+              165,
+              147,
+              0,
+              0
+            ],
+            [
+              10,
+              1,
+              17,
+              33,
+              40,
+              66,
+              138,
+              195,
+              0,
+              0
+            ],
+            [
+              8,
+              5,
+              11,
+              11,
+              9,
+              18,
+              220,
+              218,
+              0,
+              0
+            ]
+          ],
+          "metrics": {
+            "global_pct": 46.2,
+            "old_pct": 33.8,
+            "newest_pct": 83.4,
+            "masked_pct": 80.3,
+            "cross_task_errors": 1001,
+            "cross_by_pair": [
+              151,
+              394,
+              394,
+              62
+            ]
+          },
+          "updates": 1728,
+          "wake": 221184,
+          "replay": 41472,
+          "unique_old": 300,
+          "memory": 400,
+          "slots": "7d407ff32e34ec5ebf9f0532573b693ac853de65b65ab73babffaa14bb9b768c",
+          "ids": "edadc8b3c11d78acc136f7432cd882318ac4fdc93b8c31e6d0ff316e3a2544c9",
+          "hashes": {
+            "wake": "1c0594a88b8658d0e3586210a937667e53c2824c386341fcb9d9e7f3174a7a12",
+            "old": "187cb4ed6e484fc8f37b751fb671c3148b4953aca3bb4e6481fddbc48feecf2b",
+            "rates": "cfebfe67bd0737e5ea45afd3e16ad5fe4b2df08f0be6280bd5557cf16ea6e076"
+          },
+          "seconds": 123.0973992460058
+        },
+        {
+          "block": 4,
+          "by_task": [
+            0.346,
+            0.298,
+            0.32,
+            0.578,
+            0.816
+          ],
+          "masked": [
+            0.872,
+            0.714,
+            0.748,
+            0.9,
+            0.876
+          ],
+          "hist": [
+            [
+              73,
+              102,
+              13,
+              7,
+              1,
+              6,
+              6,
+              4,
+              134,
+              154
+            ],
+            [
+              16,
+              1,
+              88,
+              98,
+              30,
+              54,
+              61,
+              38,
+              66,
+              48
+            ],
+            [
+              5,
+              2,
+              61,
+              76,
+              82,
+              103,
+              45,
+              46,
+              37,
+              43
+            ],
+            [
+              2,
+              2,
+              25,
+              29,
+              32,
+              29,
+              164,
+              137,
+              20,
+              60
+            ],
+            [
+              11,
+              11,
+              1,
+              1,
+              3,
+              1,
+              7,
+              6,
+              224,
+              235
+            ]
+          ],
+          "metrics": {
+            "global_pct": 47.16,
+            "old_pct": 38.55,
+            "newest_pct": 81.6,
+            "masked_pct": 82.2,
+            "cross_task_errors": 1194,
+            "cross_by_pair": [
+              325,
+              314,
+              315,
+              199,
+              41
+            ]
+          },
+          "updates": 2160,
+          "wake": 276480,
+          "replay": 55296,
+          "unique_old": 400,
+          "memory": 500,
+          "slots": "3a8cf0c1bb2a8d2a83740c8ea65951b694088d107d8881a4ca7297fac53896e8",
+          "ids": "e18f8a45445fb58c4fac75b7fad4e693c1fb36019fb03ad7244ab071c7e303db",
+          "hashes": {
+            "wake": "b2bcbb2c727161230bd87ae7b87cbbfbbe23a269878e4cc005d8bab179b76e6e",
+            "old": "50a5e0aa8b2880a0b9893b2681b93b6d0a7a9f76e05a5611649125f0412b6b05",
+            "rates": "cfebfe67bd0737e5ea45afd3e16ad5fe4b2df08f0be6280bd5557cf16ea6e076"
+          },
+          "seconds": 123.35557787500147
+        }
+      ],
+      "updates": 2160,
+      "wake": 276480,
+      "replay": 55296,
+      "skips": 0,
+      "probes": 0,
+      "checkpoint": {
+        "arm": "er6",
+        "next_block": 5,
+        "seed": 75,
+        "state": "a751156ac188b0dcea45528ee0954c7e9f03938fdda774e7d41120f6e571989c"
+      },
+      "checkpoint_sha256": "770a5daf7197dc41294e948e92ce4633ad887a953404ef9b6eb99adde41ec341",
+      "peak": 536582656
+    },
+    "er12": {
+      "initial": "f1b19aaee35133b3dc5c774035e442aab6a53a2d82c3b2bcd041e8c7eb5bcf33",
+      "tasks": [
+        {
+          "block": 0,
+          "by_task": [
+            0.928
+          ],
+          "masked": [
+            0.928
+          ],
+          "hist": [
+            [
+              252,
+              248,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "metrics": {
+            "global_pct": 92.8,
+            "old_pct": null,
+            "newest_pct": 92.8,
+            "masked_pct": 92.8,
+            "cross_task_errors": 0,
+            "cross_by_pair": [
+              0
+            ]
+          },
+          "updates": 432,
+          "wake": 55296,
+          "replay": 0,
+          "unique_old": 0,
+          "memory": 100,
+          "slots": "8eb769f2b1bf6d652b63fe00ffc9ed1c6e552ae5d75dd7c1560d8471556f75cd",
+          "ids": "7784db7c325da56ac469321609333f666fdfb3b60d200588aa4abb0ef1bc36b1",
+          "hashes": {
+            "wake": "89992991bebe3c54ce00766395c6c07ca8f0047ec44d682e9c6472b5c5fc3aaa",
+            "old": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "rates": "bdd17a6a96751800f2d6fe8de0f68bedb94f909a93576b8aca739389c9ec4f4e"
+          },
+          "seconds": 99.95575482399727
+        },
+        {
+          "block": 1,
+          "by_task": [
+            0.958
+          ],
+          "masked": [
+            0.958
+          ],
+          "hist": [
+            [
+              243,
+              257,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "metrics": {
+            "global_pct": 95.8,
+            "old_pct": null,
+            "newest_pct": 95.8,
+            "masked_pct": 95.8,
+            "cross_task_errors": 0,
+            "cross_by_pair": [
+              0
+            ]
+          },
+          "updates": 864,
+          "wake": 110592,
+          "replay": 0,
+          "unique_old": 0,
+          "memory": 100,
+          "slots": "8eb769f2b1bf6d652b63fe00ffc9ed1c6e552ae5d75dd7c1560d8471556f75cd",
+          "ids": "e928d444223a22531ebb72c0ad049fc9208f3fbd138571a1b4e4e89ce1321d76",
+          "hashes": {
+            "wake": "256a1d0d9a1b647b18301a943dddfa471830e27a0c32ab106491428108b9220f",
+            "old": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "rates": "2b8b0675befda26751ec4f7b91e66f7ecfb88f6855385b2d83cf70536b80b7d9"
+          },
+          "seconds": 99.85535349999554
+        },
+        {
+          "block": 2,
+          "by_task": [
+            0.578,
+            0.756
+          ],
+          "masked": [
+            0.832,
+            0.79
+          ],
+          "hist": [
+            [
+              167,
+              163,
+              145,
+              25,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              18,
+              3,
+              275,
+              204,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "metrics": {
+            "global_pct": 66.7,
+            "old_pct": 57.8,
+            "newest_pct": 75.6,
+            "masked_pct": 81.1,
+            "cross_task_errors": 191,
+            "cross_by_pair": [
+              170,
+              21
+            ]
+          },
+          "updates": 1296,
+          "wake": 165888,
+          "replay": 13824,
+          "unique_old": 100,
+          "memory": 200,
+          "slots": "b2145a218f1990e1f625363c0f7c4024a60fc600571de104759cb298dc2238a5",
+          "ids": "b7478413d14ff9d013ecb06d8f98eeea99265ce4085f27707436d06404ceb5b4",
+          "hashes": {
+            "wake": "1ea0e0b1752a1e23c62f250b25a55588f71f616a90fd83743da2c4675d408ce1",
+            "old": "c50b799fa09290de0f070949d331782dd6738c20bb462e7f0f4961f30ea260c5",
+            "rates": "bdd17a6a96751800f2d6fe8de0f68bedb94f909a93576b8aca739389c9ec4f4e"
+          },
+          "seconds": 122.51686732200324
+        },
+        {
+          "block": 3,
+          "by_task": [
+            0.51,
+            0.846
+          ],
+          "masked": [
+            0.88,
+            0.854
+          ],
+          "hist": [
+            [
+              102,
+              175,
+              148,
+              75,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              2,
+              242,
+              253,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "metrics": {
+            "global_pct": 67.8,
+            "old_pct": 51.0,
+            "newest_pct": 84.6,
+            "masked_pct": 86.7,
+            "cross_task_errors": 228,
+            "cross_by_pair": [
+              223,
+              5
+            ]
+          },
+          "updates": 1728,
+          "wake": 221184,
+          "replay": 27648,
+          "unique_old": 100,
+          "memory": 200,
+          "slots": "b2145a218f1990e1f625363c0f7c4024a60fc600571de104759cb298dc2238a5",
+          "ids": "0c3147a132680c287f7668f873c2758d77fcc8eaeb8ba3ad191cd1f335b22605",
+          "hashes": {
+            "wake": "f7c0e2917fe98a743447ea56d4ddef7fa8ebe51258203f49ec6d6ae546b8a265",
+            "old": "f6bed3a1c44ad774293b3c6291a8e94e7c9a36553ee3489b8d772f4107110ae9",
+            "rates": "2b8b0675befda26751ec4f7b91e66f7ecfb88f6855385b2d83cf70536b80b7d9"
+          },
+          "seconds": 122.51380979899841
+        },
+        {
+          "block": 4,
+          "by_task": [
+            0.604,
+            0.216,
+            0.784
+          ],
+          "masked": [
+            0.872,
+            0.74,
+            0.832
+          ],
+          "hist": [
+            [
+              123,
+              199,
+              24,
+              4,
+              111,
+              39,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              7,
+              4,
+              84,
+              54,
+              171,
+              180,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              4,
+              15,
+              13,
+              253,
+              215,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "metrics": {
+            "global_pct": 53.466667,
+            "old_pct": 41.0,
+            "newest_pct": 78.4,
+            "masked_pct": 81.466667,
+            "cross_task_errors": 572,
+            "cross_by_pair": [
+              178,
+              362,
+              32
+            ]
+          },
+          "updates": 2160,
+          "wake": 276480,
+          "replay": 41472,
+          "unique_old": 200,
+          "memory": 300,
+          "slots": "c3bf4d1352fc7c7d191e35dd02befd0fac018deb5022f898f4a4c917c3838266",
+          "ids": "8a1e6280b6d0eeedd87c2961714774c7e9a4c8b881b180331c9afff870b33531",
+          "hashes": {
+            "wake": "30a5d81d230a93d2027e7be4df991cc1e8ffceab834704ad0388b7ddd7a7064b",
+            "old": "3a478bfe0e03789777078a13c541d237d1b25f1ad90cac14d1ce6d7b99f19d03",
+            "rates": "bdd17a6a96751800f2d6fe8de0f68bedb94f909a93576b8aca739389c9ec4f4e"
+          },
+          "seconds": 122.79403067599924
+        },
+        {
+          "block": 5,
+          "by_task": [
+            0.596,
+            0.106,
+            0.886
+          ],
+          "masked": [
+            0.868,
+            0.748,
+            0.888
+          ],
+          "hist": [
+            [
+              129,
+              185,
+              2,
+              0,
+              122,
+              62,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              6,
+              2,
+              41,
+              18,
+              173,
+              260,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              244,
+              255,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "metrics": {
+            "global_pct": 52.933333,
+            "old_pct": 35.1,
+            "newest_pct": 88.6,
+            "masked_pct": 83.466667,
+            "cross_task_errors": 628,
+            "cross_by_pair": [
+              186,
+              441,
+              1
+            ]
+          },
+          "updates": 2592,
+          "wake": 331776,
+          "replay": 55296,
+          "unique_old": 200,
+          "memory": 300,
+          "slots": "c3bf4d1352fc7c7d191e35dd02befd0fac018deb5022f898f4a4c917c3838266",
+          "ids": "ed1c19a92974cf40106f433f8d063770eae297d6c057a6fe288815c344904341",
+          "hashes": {
+            "wake": "4e65a9f3a325ddd18c8f58eacd3b0e5909387f08a61751286ddd0943f2362f02",
+            "old": "becf962548b1a9731fe2e576b96d76e0e42f5e6fe5ddffe4f62c0b2c4c3bda04",
+            "rates": "2b8b0675befda26751ec4f7b91e66f7ecfb88f6855385b2d83cf70536b80b7d9"
+          },
+          "seconds": 122.783611559993
+        },
+        {
+          "block": 6,
+          "by_task": [
+            0.67,
+            0.224,
+            0.232,
+            0.866
+          ],
+          "masked": [
+            0.862,
+            0.742,
+            0.754,
+            0.932
+          ],
+          "hist": [
+            [
+              156,
+              204,
+              11,
+              6,
+              6,
+              13,
+              37,
+              67,
+              0,
+              0
+            ],
+            [
+              15,
+              2,
+              65,
+              68,
+              22,
+              40,
+              165,
+              123,
+              0,
+              0
+            ],
+            [
+              4,
+              1,
+              13,
+              23,
+              42,
+              88,
+              141,
+              188,
+              0,
+              0
+            ],
+            [
+              2,
+              2,
+              5,
+              12,
+              11,
+              6,
+              231,
+              231,
+              0,
+              0
+            ]
+          ],
+          "metrics": {
+            "global_pct": 49.8,
+            "old_pct": 37.533333,
+            "newest_pct": 86.6,
+            "masked_pct": 82.25,
+            "cross_task_errors": 915,
+            "cross_by_pair": [
+              140,
+              367,
+              370,
+              38
+            ]
+          },
+          "updates": 3024,
+          "wake": 387072,
+          "replay": 69120,
+          "unique_old": 300,
+          "memory": 400,
+          "slots": "7d407ff32e34ec5ebf9f0532573b693ac853de65b65ab73babffaa14bb9b768c",
+          "ids": "edadc8b3c11d78acc136f7432cd882318ac4fdc93b8c31e6d0ff316e3a2544c9",
+          "hashes": {
+            "wake": "1c0594a88b8658d0e3586210a937667e53c2824c386341fcb9d9e7f3174a7a12",
+            "old": "187cb4ed6e484fc8f37b751fb671c3148b4953aca3bb4e6481fddbc48feecf2b",
+            "rates": "bdd17a6a96751800f2d6fe8de0f68bedb94f909a93576b8aca739389c9ec4f4e"
+          },
+          "seconds": 123.08967712000594
+        },
+        {
+          "block": 7,
+          "by_task": [
+            0.62,
+            0.124,
+            0.152,
+            0.954
+          ],
+          "masked": [
+            0.862,
+            0.746,
+            0.782,
+            0.966
+          ],
+          "hist": [
+            [
+              139,
+              191,
+              5,
+              2,
+              1,
+              5,
+              66,
+              91,
+              0,
+              0
+            ],
+            [
+              11,
+              1,
+              43,
+              25,
+              5,
+              13,
+              226,
+              176,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              4,
+              7,
+              25,
+              56,
+              164,
+              242,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              1,
+              3,
+              0,
+              251,
+              243,
+              0,
+              0
+            ]
+          ],
+          "metrics": {
+            "global_pct": 46.25,
+            "old_pct": 29.866667,
+            "newest_pct": 95.4,
+            "masked_pct": 83.9,
+            "cross_task_errors": 1027,
+            "cross_by_pair": [
+              170,
+              432,
+              419,
+              6
+            ]
+          },
+          "updates": 3456,
+          "wake": 442368,
+          "replay": 82944,
+          "unique_old": 300,
+          "memory": 400,
+          "slots": "7d407ff32e34ec5ebf9f0532573b693ac853de65b65ab73babffaa14bb9b768c",
+          "ids": "ce5f8d5fd389603823f60a612c7405a64b7914878dec781adb545ff906e14c77",
+          "hashes": {
+            "wake": "d1ce7003f02da0d39cf466585c44c6baa3affe9cdb36608cf133feb9a866de8e",
+            "old": "3e7426affe34e4094a4aa08ade3d61d3966357281fc62313205c91156dad98bc",
+            "rates": "2b8b0675befda26751ec4f7b91e66f7ecfb88f6855385b2d83cf70536b80b7d9"
+          },
+          "seconds": 123.08365336399584
+        },
+        {
+          "block": 8,
+          "by_task": [
+            0.256,
+            0.34,
+            0.346,
+            0.614,
+            0.84
+          ],
+          "masked": [
+            0.856,
+            0.75,
+            0.768,
+            0.846,
+            0.886
+          ],
+          "hist": [
+            [
+              67,
+              65,
+              23,
+              1,
+              0,
+              4,
+              13,
+              3,
+              173,
+              151
+            ],
+            [
+              9,
+              1,
+              97,
+              106,
+              27,
+              50,
+              90,
+              14,
+              80,
+              26
+            ],
+            [
+              2,
+              0,
+              40,
+              65,
+              86,
+              112,
+              94,
+              36,
+              46,
+              19
+            ],
+            [
+              2,
+              0,
+              18,
+              24,
+              35,
+              20,
+              215,
+              117,
+              32,
+              37
+            ],
+            [
+              8,
+              2,
+              1,
+              4,
+              3,
+              2,
+              14,
+              0,
+              252,
+              214
+            ]
+          ],
+          "metrics": {
+            "global_pct": 47.92,
+            "old_pct": 38.9,
+            "newest_pct": 84.0,
+            "masked_pct": 82.12,
+            "cross_task_errors": 1169,
+            "cross_by_pair": [
+              368,
+              297,
+              302,
+              168,
+              34
+            ]
+          },
+          "updates": 3888,
+          "wake": 497664,
+          "replay": 96768,
+          "unique_old": 400,
+          "memory": 500,
+          "slots": "3a8cf0c1bb2a8d2a83740c8ea65951b694088d107d8881a4ca7297fac53896e8",
+          "ids": "e18f8a45445fb58c4fac75b7fad4e693c1fb36019fb03ad7244ab071c7e303db",
+          "hashes": {
+            "wake": "b2bcbb2c727161230bd87ae7b87cbbfbbe23a269878e4cc005d8bab179b76e6e",
+            "old": "50a5e0aa8b2880a0b9893b2681b93b6d0a7a9f76e05a5611649125f0412b6b05",
+            "rates": "bdd17a6a96751800f2d6fe8de0f68bedb94f909a93576b8aca739389c9ec4f4e"
+          },
+          "seconds": 123.53499316598754
+        },
+        {
+          "block": 9,
+          "by_task": [
+            0.278,
+            0.29,
+            0.328,
+            0.634,
+            0.918
+          ],
+          "masked": [
+            0.872,
+            0.746,
+            0.812,
+            0.908,
+            0.938
+          ],
+          "hist": [
+            [
+              60,
+              79,
+              9,
+              1,
+              1,
+              5,
+              5,
+              5,
+              146,
+              189
+            ],
+            [
+              10,
+              2,
+              92,
+              78,
+              25,
+              42,
+              38,
+              29,
+              108,
+              76
+            ],
+            [
+              2,
+              0,
+              33,
+              36,
+              90,
+              96,
+              31,
+              67,
+              77,
+              68
+            ],
+            [
+              0,
+              0,
+              14,
+              18,
+              28,
+              13,
+              171,
+              153,
+              36,
+              67
+            ],
+            [
+              4,
+              4,
+              0,
+              2,
+              1,
+              0,
+              1,
+              1,
+              239,
+              248
+            ]
+          ],
+          "metrics": {
+            "global_pct": 48.96,
+            "old_pct": 38.25,
+            "newest_pct": 91.8,
+            "masked_pct": 85.52,
+            "cross_task_errors": 1194,
+            "cross_by_pair": [
+              361,
+              330,
+              314,
+              176,
+              13
+            ]
+          },
+          "updates": 4320,
+          "wake": 552960,
+          "replay": 110592,
+          "unique_old": 400,
+          "memory": 500,
+          "slots": "3a8cf0c1bb2a8d2a83740c8ea65951b694088d107d8881a4ca7297fac53896e8",
+          "ids": "bd5dbfc10dfcf3b669a5c220c6b88f75311395d312692003e79cd5a1b2237ab1",
+          "hashes": {
+            "wake": "d9523565288a83551da4043cbaea8d16d1edfe85ca1125eb8d46f25f97e140f6",
+            "old": "90545508c6bcbd29f0cd894084d149f50f69e0ed8f6b06604231755818577b2f",
+            "rates": "2b8b0675befda26751ec4f7b91e66f7ecfb88f6855385b2d83cf70536b80b7d9"
+          },
+          "seconds": 123.36215115900268
+        }
+      ],
+      "updates": 4320,
+      "wake": 552960,
+      "replay": 110592,
+      "skips": 0,
+      "probes": 0,
+      "checkpoint": {
+        "arm": "er12",
+        "next_block": 10,
+        "seed": 75,
+        "state": "ac23fa7de7eacd27bf6511f695531998aba8029d5b7d17da7c97924cc2a56b38"
+      },
+      "checkpoint_sha256": "b1bba1d14744f6f770727c01c0854b846434a32c1915aea1d0baab7e76137321",
+      "peak": 539466240,
+      "mid_sha256": "3a97682f6ae43cb6e927935d548c7e13bffe105fe15a3fe83867787305a5037d"
+    }
+  },
+  "replication": {
+    "registration": "7e057704e4ae895a58cc3a45c7254bb3dbe3d8f44f11ff7553fd29e39ec6d77a",
+    "selector": "6625b6d83daeabeb391d21fc7db345866df99a138f4f3a54b37429b5a04581fd"
+  },
+  "partial_study": true,
+  "er_replay_prefix_equal": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "contrasts": {
+    "global_pct": 1.8,
+    "old_pct": -0.3,
+    "newest_pct": 10.2,
+    "masked_pct": 3.32,
+    "cross_task_errors": 0,
+    "pairs": [
+      -6.8,
+      -0.8,
+      0.8,
+      5.6,
+      10.2
+    ]
+  },
+  "seconds": 1781.5597092499956,
+  "complete": true
+}

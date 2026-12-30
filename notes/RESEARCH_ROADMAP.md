@@ -179,3 +179,25 @@ effects. Do not combine the extra-duration condition with a memory change
 or the proposed projection. If the signal does not replicate, prioritize
 the fixed-capacity sampling control. The >90% global continual goal remains
 open. No more seeds were launched in this block.
+
+## ER500 replication and a constraint diagnostic
+
+The [registered replication](phase16-er-replication.md) isolates the
+**resource decision** using four fresh paired seeds. The extra passes
+double wake images, old images and updates and stretch the per-task cosine.
+The first two pairs have explicit safeguards. The previous pilot remains
+outside this gate. Finish the canonical sequence before considering the
+duration track for a later matched-budget comparison. If any complete
+study criterion fails, stop duration escalation and study the separate
+fixed-capacity sampling control.
+
+The [frozen head calculation](frozen-head-gradients.md) compares group,
+within-pair and full CE gradients on identical archived training images.
+For all three seed 72 models the pooled group and full CE gradients each
+conflict with the newest-memory proxy. The within-pair gradient changes
+sign across models and pairs. A group constraint can permit within-pair
+and full-loss deterioration, even infinitesimally. The converse failure
+also occurs. This limits what a group-only alternative to A-GEM can
+guarantee. Any later comparison must track both components and include
+the full CE control under equal head-gradient budgets. No projection
+was trained or selected.

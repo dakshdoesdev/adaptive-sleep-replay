@@ -276,3 +276,97 @@ took 75.102 s. FP32 minus CUDA AMP correct counts were +1 joint6, −1
 joint12, −2 er6 and +1 er12. At the midpoints they were −1 joint and
 0 ER. Use the original CUDA endpoints. [Smoke CPU checks](../artifacts/phase16_smoke973_cpu.json)
 are separate. No model blobs or holdout predictions per image are in Git.
+
+## ER500 duration replication • 30 December 2026
+
+[Registration](phase16-er-replication.md) at 1c74987, SHA-256
+`7e057704e4ae895a58cc3a45c7254bb3dbe3d8f44f11ff7553fd29e39ec6d77a`.
+[Selector](../experiments/phase16_replication.py) at d335e2a, SHA-256
+`6625b6d83daeabeb391d21fc7db345866df99a138f4f3a54b37429b5a04581fd`.
+The selector calls the unchanged Phase 16 training code from pilot 73. Each run
+archives all source hashes, the training-only holdout digest and paired
+initialization. The selector verifies the hardware, PyTorch, holdout,
+protocol and training sources against 73. No official test access.
+
+CPU regression output before training was `Ran 27 tests in 14.480s` and
+`OK`. [CUDA smoke 974](../artifacts/phase16_replication/smoke/summary.json)
+took 16.898 s. Both arms passed with 16 and 32 updates, 2,048 and 4,096
+wake images, 256 and 512 replay images.
+[CPU smoke checks](../artifacts/phase16_replication/smoke/cpu.json)
+matched all three correct totals. Smoke contributes no evidence to the gate.
+
+### Reproduction and audit
+
+The historical training command used an empty destination per run.
+`DATA` contains the original CIFAR-10 training batches. Use only the
+offline verification commands for completed runs. `RUN` denotes a trusted
+local archive with the raw summary and three checkpoint files. Public
+records omit model and optimizer blobs. Inspect each directory's
+`summary.json` for the hashes of er6.pt, er12.pt and er12-mid.pt.
+
+```bash
+# Historical CLI, one fresh registered seed at a time. Smoke used --smoke in place of --seed.
+python -m experiments.phase16_replication --data-dir "$DATA" --seed "$SEED" --out "$RUN"
+
+# Local state verification and independent aggregation
+CUDA_VISIBLE_DEVICES='' python -m experiments.audit_phase16 "$RUN/summary.json" --data-dir "$DATA" --local "$RUN"
+F=artifacts/phase16_replication
+CUDA_VISIBLE_DEVICES='' python -m experiments.summarize_phase16_replication --data-dir "$DATA" "$F/74" "$F/75"
+```
+
+The offline audit rebuilds task membership, schedules, replay coverage,
+slot hashes and LR sequences. It compares the runner's ordered stream
+digests across paired prefixes. It does not regenerate the CUDA
+augmentations on CPU. The local pass checks checkpoint bytes, model
+fingerprints, momentum finiteness, slot membership and FP32 predictions.
+The runner also perturbs and restores each terminal model. Midpoints at
+2,160 updates cover only three pairs and cannot replace long endpoints.
+The registered CUDA endpoints stand even when CPU inference differs.
+
+### First allocation • two of four
+
+RTX 3050 Laptop 4 GiB, PyTorch 2.11.0+cu130, AMP on AC. The smoke and
+two paired runs were serial. Times are IST on 30 December 2026. The
+launcher sampled the GPU about every five seconds. Both pairs peaked at
+712 MiB sampled device usage. Peak PyTorch allocation was 536,582,656
+bytes for er6 and 539,466,240 for er12 on both seeds. No safety stop.
+Raw model, optimizer and buffer states remain local, about 257 MiB per
+run directory including the long midpoint. The archive key is
+`phase16-replication/{smoke,74,75}`.
+
+| Seed and CUDA record | CPU reload | Start | Internal seconds | Max sampled °C |
+|---|---|---|---:|---:|
+| [74](../artifacts/phase16_replication/74/summary.json) | [74](../artifacts/phase16_replication/74/cpu.json) |22:36:13|1782.553|50.28|
+| [75](../artifacts/phase16_replication/75/summary.json) | [75](../artifacts/phase16_replication/75/cpu.json) |23:07:52|1781.560|50.19|
+
+Each er6 arm used 276,480 wake and 55,296 old images over 2,160 updates,
+including 1,728 with replay. Each er12 arm used 552,960 wake and 110,592
+old over 4,320 updates, including 3,456 with replay. Each finished at
+500 slots. Zero probes or skipped updates. Per seed, both arms matched
+initial state, all five wake prefixes and all four applicable replay
+prefixes. The twelve-pass condition adds six passes per task and stretches
+the task LR horizon. Prefix identity does not imply equal learning rates.
+
+| Seed | Passes | Global % | Earlier % | Newest % | Masked % | Wrong pair / 2500 | Global % by true pair in order |
+|---|---:|---:|---:|---:|---:|---:|---|
+|74|6|41.32|31.50|80.6|79.72|1310|25.8, 22.2, 32.0, 46.0, 80.6|
+|74|12|43.24|31.55|90.0|83.00|1314|25.4, 18.2, 31.4, 51.2, 90.0|
+|75|6|47.16|38.55|81.6|82.20|1194|34.6, 29.8, 32.0, 57.8, 81.6|
+|75|12|48.96|38.25|91.8|85.52|1194|27.8, 29.0, 32.8, 63.4, 91.8|
+
+All six checkpoint validations succeeded. FP32 CPU and CUDA agreed on
+each terminal pair's correct count. Seed 74 er6 had 1,311 wrong-pair
+predictions on CPU versus 1,310 on CUDA. At the three-pair midpoint,
+CPU minus CUDA correct counts by pair were (0, 0, +1) on 74 and
+(+1, −1, 0) on 75. Totals were 719 versus 718 and 802 versus 802
+out of 1,500, respectively. These are count checks, not bitwise agreement.
+
+The [partial decision](../artifacts/phase16_replication/partial.json)
+binds both summaries and CPU records by SHA-256. Global gains of +1.92
+and +1.80 pp average +1.86. Earlier changes of +0.05 and −0.30 pp
+average −0.125. Newest gains of +9.4 and +10.2 pp average +9.8.
+Of the net +93 correct predictions summed across the two evaluations,
+the newest pair contributed +98 and the earlier four contributed −5.
+The five mean changes are −3.6, −2.4, +0.1, +5.4 and +9.8 pp. Both
+earliest pairs lost accuracy in both seeds. This descriptive accounting
+leaves two independent seed units. **Incomplete, no advancement.**

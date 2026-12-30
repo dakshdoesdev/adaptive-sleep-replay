@@ -472,3 +472,37 @@ A separate post-hoc [seed 72 diagnostic](pair-competition.md) on CPU alone
 checked the loss and error identities and bounded fixed pair shifts.
 No weights were updated or fitted. The [head constraint](memory-margin-proposal.md)
 remains a proposed future experiment. No novelty claim.
+
+## Phase 16 • ER500 replication 74 and 75, 30 December 2026
+
+Froze seeds 74–77 and the aggregate decision in 1c74987 before smoke or
+training. Staged one pair at a time from d335e2a with unchanged pilot
+training code. Smoke 974 and both paired seeds passed the CLI and
+local state audits. Serial internal time including smoke was 3,581.011 s.
+[Checkpoint ledger](EXPERIMENT_CHECKPOINTS.md#first-allocation--two-of-four)
+records budgets, hashes, resource readings and all CPU count discrepancies.
+
+Two of four registered seeds complete. Extra duration gave +1.86 pp mean
+global accuracy with +9.8 pp on newest and −0.125 pp on earlier pairs.
+Both earliest pairs declined twice. No advancement, no extension to this
+allocation. Run 76 then 77 after fresh preflight in a later allocation
+regardless of these results. No pilot repeats, test use, Kaggle session,
+paid compute or changes to the gate.
+
+The [separate CPU diagnostic](frozen-head-gradients.md) used 1,500
+training-memory image forwards and no updates. Group and full CE gave the
+same conflict sign on the archived models despite distinct constraints.
+Within-pair signs varied. No training intervention or selection followed.
+
+CPU regression output before smoke was `Ran 27 tests in 14.480s`, `OK`.
+The expanded post-run command returned `Ran 37 tests in 14.362s`, `OK`.
+
+```bash
+CUDA_VISIBLE_DEVICES='' python -m unittest experiments.test_phase16_replication \
+  experiments.test_phase16_duration experiments.test_phase15_calibration \
+  experiments.test_phase10_training experiments.test_phase10_balance \
+  experiments.test_phase12_fixed_placement experiments.test_phase13_momentum \
+  experiments.test_phase14_distillation experiments.test_matched_placement \
+  experiments.test_memory_margin_math experiments.test_pair_competition \
+  experiments.test_group_offset_calibration
+```
