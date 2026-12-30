@@ -6,7 +6,22 @@
 
 [Decision roadmap](notes/RESEARCH_ROADMAP.md) · [Checkpoint ledger and reproduction](notes/EXPERIMENT_CHECKPOINTS.md)
 
-## Current decision • Phase 15 seed 72 complete
+## Current decision • Phase 16 seed 73 complete
+
+[Six versus twelve passes](notes/phase16-duration.md) with fixed ER capacity.
+ER500 improved from 43.32% to 45.48% on the global development holdout
+at twice the updates. Earlier pairs averaged +0.60 pp but the first two
+declined. The newest pair gained 8.40 pp. The registered flag supports
+fresh paired replication only. **90.28% was offline joint training.**
+The >90% continual target remains open. [Endpoints](artifacts/phase16_seed73/summary.json)
+and [CPU verification](artifacts/phase16_seed73/cpu.json).
+
+Separate [frozen-model analysis](notes/pair-competition.md) bounds static
+pair-offset correction of seed 72 dedicated at 47.40% on CPU. The
+[constrained head proposal](notes/memory-margin-proposal.md) has only
+synthetic mathematical checks. No training intervention yet.
+
+## Phase 15 seed 72 complete
 
 [Audited calibration](notes/EXPERIMENT_CHECKPOINTS.md#seed-72--completed-30-december-2026)
 on the 2,500-image development holdout. Joint 85.92%, class-balanced ER
@@ -15,7 +30,7 @@ mixed ER reached 52.92% versus dedicated 18.00% with zero old-task accuracy.
 The dedicated arm predicted only the newest pair, confirmed by CPU reload.
 No >90% global Class-IL result. One development seed. No official-test decision.
 
-**Next** is a separately registered 6 versus 12 pass comparison at fixed
+**Follow-up completed in Phase 16.** Registered a 6 versus 12 pass comparison at fixed
 capacity, first checking the offline recipe and then transfer to ER500.
 Keep memory size separate. The dedicated flag failed. Do not promote or
 retune it. [Protocol](notes/phase15-calibration.md) · [Raw summary](artifacts/phase15_seed72/summary.json).

@@ -225,3 +225,54 @@ reconstructs ID schedules, learning-rate sequences, reservoir digests and
 draw coverage, checks paired transformed wake prefix hashes and endpoint
 counts, and optionally reloads the trusted terminal and midpoint states.
 It cannot recreate historical CUDA augmented tensor bytes from a digest.
+
+### Seed 73 • duration pilot complete, 30 December 2026
+
+[Original CUDA summary](../artifacts/phase16_seed73/summary.json), SHA-256
+`f71cb4d8fc6549a052d30c42f0d4a1b01edd475acf50348451c1ea3bb030e035`.
+RTX 3050 Laptop, torch 2.11.0+cu130, AMP. Serial 21:34:56–22:30:06 IST
+including launch and guard, 3,299.237 s internal. Peak sampled temperature
+51.34 °C and maximum allocated 537,106,944 bytes. No guard stops, retries,
+skips, probes or other GPU jobs launched. Six retained states, 513 MiB local.
+All 30 block readouts retained. Per-arm times sum block timers including
+evaluation, excluding checkpoint I/O.
+
+| Arm | Seconds | Updates | Wake | Replay | Global % | Masked % | Wrong task / 2500 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| joint6 |505.08|2160|276480|0|87.20|96.60|272|
+| joint12 |1008.59|4320|552960|0|90.28|98.16|219|
+| er6 |591.61|2160|276480|55296|43.32|79.68|1282|
+| er12 |1183.49|4320|552960|110592|45.48|83.16|1282|
+
+Final **global** accuracy by true label pair, without restricting predictions:
+
+| Arm | 0–1 | 2–3 | 4–5 | 6–7 | 8–9 |
+|---|---:|---:|---:|---:|---:|
+| joint6 |92.4|77.0|82.4|90.6|93.6|
+| joint12 |93.4|81.8|87.0|92.6|96.6|
+| er6 |28.4|22.8|31.6|51.6|82.2|
+| er12 |22.4|20.4|37.4|56.6|90.6|
+
+All ten paired wake block digests agreed, including IDs, labels and transformed
+inputs. All four available ER replay prefix digests also agreed. Extra passes
+had their own wake crop stream. The longer cosine path changes even over the
+common prefix. At 2,160 updates joint12 was 80.72%, 6.48 pp below joint6.
+It finished 3.08 pp ahead. The ER12 midpoint was 50.4667% on only 1,500
+images from three pairs, so no equal-update endpoint difference is computed.
+
+**Decision.** ER gained 2.16 pp globally, 0.60 pp on the first four pairs
+(33.60 to 34.20) and 8.40 pp on the last (82.20 to 90.60). This clears the
+≥2, >0, ≥−1 criteria for replication. The first two pairs actually declined
+6.0 and 2.4 pp. Of 54 net extra correct classifications, 42 were in the last
+pair. Both arms made 1,282 cross-pair errors, but on different pair totals.
+Within-pair wrong predictions among global decisions fell from 135 to 81.
+These are aggregate changes, not identified transitions on individual images.
+The 90.28% joint score used offline access. No continual arm crossed 90%.
+
+[Development CPU reload](../artifacts/phase16_seed73/cpu.json) verified
+all four final and both midpoint state digests, restored the models,
+checked optimizer tensors and reconstructed memory. CPU verification
+took 75.102 s. FP32 minus CUDA AMP correct counts were +1 joint6, −1
+joint12, −2 er6 and +1 er12. At the midpoints they were −1 joint and
+0 ER. Use the original CUDA endpoints. [Smoke CPU checks](../artifacts/phase16_smoke973_cpu.json)
+are separate. No model blobs or holdout predictions per image are in Git.

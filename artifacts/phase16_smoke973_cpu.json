@@ -1,0 +1,71 @@
+{
+  "seed": 973,
+  "verified": true,
+  "cpu_fp32": {
+    "joint6": {
+      "updates": 16,
+      "images": 48,
+      "correct_by_pair": [
+        12,
+        0
+      ],
+      "cross": 24,
+      "cuda_correct": 16,
+      "cpu_correct": 12
+    },
+    "joint12": {
+      "updates": 32,
+      "images": 48,
+      "correct_by_pair": [
+        5,
+        13
+      ],
+      "cross": 20,
+      "cuda_correct": 17,
+      "cpu_correct": 18
+    },
+    "joint12-mid": {
+      "updates": 16,
+      "images": 48,
+      "correct_by_pair": [
+        9,
+        0
+      ],
+      "cross": 24,
+      "cuda_correct": 15,
+      "cpu_correct": 9
+    },
+    "er6": {
+      "updates": 16,
+      "images": 48,
+      "correct_by_pair": [
+        12,
+        0
+      ],
+      "cross": 24,
+      "cuda_correct": 12,
+      "cpu_correct": 12
+    },
+    "er12": {
+      "updates": 32,
+      "images": 48,
+      "correct_by_pair": [
+        0,
+        14
+      ],
+      "cross": 24,
+      "cuda_correct": 14,
+      "cpu_correct": 14
+    },
+    "er12-mid": {
+      "updates": 16,
+      "images": 24,
+      "correct_by_pair": [
+        18
+      ],
+      "cross": 0,
+      "cuda_correct": 18,
+      "cpu_correct": 18
+    }
+  }
+}

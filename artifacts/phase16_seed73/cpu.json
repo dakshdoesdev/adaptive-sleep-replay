@@ -1,0 +1,88 @@
+{
+  "seed": 73,
+  "verified": true,
+  "cpu_fp32": {
+    "joint6": {
+      "updates": 2160,
+      "images": 2500,
+      "correct_by_pair": [
+        462,
+        385,
+        413,
+        453,
+        468
+      ],
+      "cross": 271,
+      "cuda_correct": 2180,
+      "cpu_correct": 2181
+    },
+    "joint12": {
+      "updates": 4320,
+      "images": 2500,
+      "correct_by_pair": [
+        466,
+        409,
+        435,
+        463,
+        483
+      ],
+      "cross": 220,
+      "cuda_correct": 2257,
+      "cpu_correct": 2256
+    },
+    "joint12-mid": {
+      "updates": 2160,
+      "images": 2500,
+      "correct_by_pair": [
+        471,
+        332,
+        402,
+        423,
+        389
+      ],
+      "cross": 423,
+      "cuda_correct": 2018,
+      "cpu_correct": 2017
+    },
+    "er6": {
+      "updates": 2160,
+      "images": 2500,
+      "correct_by_pair": [
+        142,
+        113,
+        158,
+        257,
+        411
+      ],
+      "cross": 1284,
+      "cuda_correct": 1083,
+      "cpu_correct": 1081
+    },
+    "er12": {
+      "updates": 4320,
+      "images": 2500,
+      "correct_by_pair": [
+        112,
+        103,
+        187,
+        283,
+        453
+      ],
+      "cross": 1281,
+      "cuda_correct": 1137,
+      "cpu_correct": 1138
+    },
+    "er12-mid": {
+      "updates": 2160,
+      "images": 1500,
+      "correct_by_pair": [
+        292,
+        79,
+        386
+      ],
+      "cross": 609,
+      "cuda_correct": 757,
+      "cpu_correct": 757
+    }
+  }
+}

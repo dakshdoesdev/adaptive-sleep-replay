@@ -164,3 +164,18 @@ budgets and failure rules. Five synthetic CPU checks cover the identities
 and constrained step. No adaptive parameter has been fitted to the holdout.
 This proposal has no empirical efficacy evidence. It remains separate
 from the [registered duration comparison](phase16-duration.md).
+
+## Decision after seed 73
+
+[Duration result and per-pair ledger](EXPERIMENT_CHECKPOINTS.md#seed-73--duration-pilot-complete-30-december-2026).
+Joint increased from 87.20% to 90.28%. ER500 increased from 43.32% to
+45.48% at twice the updates, including more replay. The predeclared ER
+replication flag passed. The first two pairs worsened, and the cross-task
+error total was unchanged. Avoid a claim of broad retention improvement.
+
+Next, register a fresh paired ER-only replication of the same two schedules
+before attributing value to duration. Keep all endpoints and adverse pair
+effects. Do not combine the extra-duration condition with a memory change
+or the proposed projection. If the signal does not replicate, prioritize
+the fixed-capacity sampling control. The >90% global continual goal remains
+open. No more seeds were launched in this block.

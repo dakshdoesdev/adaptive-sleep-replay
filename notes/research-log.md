@@ -456,3 +456,19 @@ also verified by independently reloading terminal weights on CPU. Report the
 full failure, including zero old-task accuracy. Only the memory flag passed.
 The joint readout selects a future duration diagnostic. No extra seeds,
 test tuning or representation claim. See [next decision](RESEARCH_ROADMAP.md#decision-after-seed-72).
+
+## Phase 16 • seed 73 and parallel frozen-model analysis, 30 December 2026
+
+Registered at eaff356 and trained from db9c6b6 using the training-only loader.
+25 CPU regression tests passed. CUDA smoke 973 passed. The four-arm pilot
+took 54m59s internal, below its 80-minute cutoff. The
+[complete duration ledger](EXPERIMENT_CHECKPOINTS.md#seed-73--duration-pilot-complete-30-december-2026)
+reports paired hashes, exact doses, checkpoint verification, first-two-pair
+declines and CPU discrepancies. Joint +3.08 pp, ER +2.16 pp. Replication
+flag only. No retuning, extra seed or official test. No authenticated Kaggle
+session in the connected browser. No Kaggle or paid resources consumed.
+
+A separate post-hoc [seed 72 diagnostic](pair-competition.md) on CPU alone
+checked the loss and error identities and bounded fixed pair shifts.
+No weights were updated or fitted. The [head constraint](memory-margin-proposal.md)
+remains a proposed future experiment. No novelty claim.
