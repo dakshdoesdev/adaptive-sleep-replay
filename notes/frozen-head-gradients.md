@@ -52,3 +52,45 @@ infeasible. Thus neither constraint contains the other. A finite step
 also incurs the [Taylor remainder](memory-margin-proposal.md). This
 algebra is a reason to measure both components under matched exposure,
 not evidence for adding another constraint.
+
+## Archived diagnostic results
+
+[Raw dots and cosines](../artifacts/phase15_seed72/head-gradients.json) ·
+[CPU implementation](../experiments/frozen_head_gradients.py).
+Scope fixed at 77605ae after the earlier logit analysis. Elapsed 19.600 s,
+CUDA hidden. Identical ordered slot digest for all three models. Maximum
+absolute autograd difference <7e−16 and additivity residual <5e−16.
+
+Cosines with the newest proxy, rounded to four decimals:
+
+| Model | Earlier labels | Within | Group | Full |
+|---|---|---:|---:|---:|
+| ER500 | pooled |−.0684|−.7477|−.7476|
+| |0,1|−.1343|−.5386|−.5386|
+| |2,3|−.0044|−.2648|−.2648|
+| |4,5|−.0156|−.3356|−.3346|
+| |6,7|−.1248|−.6779|−.6775|
+| Mixed | pooled |−.0543|−.5241|−.4839|
+| |0,1|−.0565|−.3411|−.3404|
+| |2,3|+.0077|−.0189|−.0185|
+| |4,5|−.0534|−.0378|−.0461|
+| |6,7|−.0282|−.1460|−.1473|
+| Dedicated | pooled |+.0159|−.9032|−.9036|
+| |0,1|+.0222|−.6380|−.6417|
+| |2,3|+.0076|−.6047|−.6059|
+| |4,5|+.0043|−.6487|−.6526|
+| |6,7|−.0063|−.7769|−.7763|
+
+The group and full tests agree on conflict in all 15 dependent rows.
+Within-pair signs differ. In dedicated, the pooled within dot is +0.000389
+but pair 6,7 has −0.000258. The pooled group dot is −0.4294 and dominates
+the full dot of −0.4290. Agreement in sign does not imply identical
+directions or correction sizes. The observations do not establish an
+advantage over A-GEM or warrant a training run. The models have already
+trained on these examples. No generalization claim follows.
+
+Reproduce on the original trusted seed 72 archive with:
+
+```bash
+CUDA_VISIBLE_DEVICES='' python -m experiments.frozen_head_gradients --archive "$PILOT" --data-dir "$DATA"
+```
