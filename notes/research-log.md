@@ -552,3 +552,20 @@ took 0.137 s versus 0.107 s. Global +1.76 pp, earlier +1.80 and newest
 −1.2 and −0.2 pp on the final three pairs. The pilot flagged
 [replication only](RESEARCH_ROADMAP.md#phase-17-replication-proposal).
 No further seed, sleep intervention, paid compute, Kaggle or test access.
+
+## Phase 17 • fresh replication 79–81, 31 December 2026
+
+Registered at 97a20e4 and trained via d5447da on the unchanged pilot
+sampler and training loop. CPU regression command was the preceding
+Phase 17 command with experiments.test_phase17_replication added.
+Output was `Ran 45 tests in 14.363s` and `OK`. Reverse-order smoke 979
+and all six development arms passed reconstruction and checkpoint audits.
+Serial development time 59m30s internal. See the [ledger](EXPERIMENT_CHECKPOINTS.md#phase-17-replication)
+for all endpoints, CPU discrepancies, costs, uncertainty and commands.
+
+The sampler changed coverage as intended but global differences were
+−0.24, −1.40, +0.64 pp. Earlier accuracy declined in every pair of runs.
+Neither required positive count remains attainable. Study incomplete.
+No change to criteria, no pilot pooling and no advancement. Finish 82
+only after a separate preflight, then record the complete decision.
+No other experiments, test access, Kaggle or paid resources.

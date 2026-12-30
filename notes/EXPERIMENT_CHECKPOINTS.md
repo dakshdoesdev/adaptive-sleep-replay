@@ -576,3 +576,129 @@ python -m experiments.phase17_coverage --seed 78 --data-dir "$DATA" --out "$RUN"
 CUDA_VISIBLE_DEVICES='' python -m experiments.audit_phase17 "$RUN/summary.json" --local "$RUN" --data-dir "$DATA"
 CUDA_VISIBLE_DEVICES='' python -m experiments.audit_phase17 artifacts/phase17_coverage/78/summary.json --data-dir "$DATA"
 ```
+
+## Phase 17 replication
+
+### First allocation • 31 December 2026 IST
+
+[Frozen protocol](phase17-replication.md) at 97a20e4, SHA-256
+`c51f2c9422c36edb29c1872023934b3fe40e6e9315d78586c5c5e4a016a8c801`.
+[Execution selector](../experiments/phase17_replication.py) at d5447da,
+SHA-256 `a1270b6d99c8f4dae641f92a2ee6145f80027cbff239f9007e7c47f67c2f5620`.
+Unchanged pilot runner, sampling and audit digests above. Each manifest
+uses the pilot's training-only split and source digests. Actual log order
+and manifest order agreed. Summaries store replacement first by name
+regardless of execution order. No rerun or pooling of seeds 78 or 978.
+
+AC online, RTX 3050 Laptop 4 GiB, torch 2.11.0+cu130 AMP. All launches
+started with no GPU processes, 0% utilization and 4 MiB used. At least
+162 GiB free. Allocation started 01:48:19, training ended 02:51:48.
+The internal timers of the three development pairs total 3,569.697 s.
+No overlap or safety stop. The three pairs and reverse-order smoke
+are archived locally at `phase17-replication/{smoke,79,80,81}`, about
+172 MiB per directory. Each contains both final .pt states and arm
+records. Each raw summary below contains the checkpoint SHA-256 values.
+
+| Record | CPU state check | First arm | Start | Internal s | Max sampled °C |
+|---|---|---|---|---:|---:|
+|[979 smoke](../artifacts/phase17_replication/smoke/summary.json)|[CPU](../artifacts/phase17_replication/smoke/cpu.json)|cycle|01:50:05|11.870|42.69|
+|[79](../artifacts/phase17_replication/79/summary.json)|[CPU](../artifacts/phase17_replication/79/cpu.json)|replacement|01:50:32|1188.349|49.81|
+|[80](../artifacts/phase17_replication/80/summary.json)|[CPU](../artifacts/phase17_replication/80/cpu.json)|cycle|02:11:09|1192.454|49.69|
+|[81](../artifacts/phase17_replication/81/summary.json)|[CPU](../artifacts/phase17_replication/81/cpu.json)|replacement|02:31:52|1188.895|50.16|
+
+Smoke 979 passed with 16 updates, 2,048 wake and 256 replay images per
+arm. Both CPU correct and wrong-pair counts agreed. Each of the six full
+arms used 2,160 updates, 276,480 wake images, 55,296 replay images in
+432 windows, 500 terminal slots and zero skips or probes. All three paired
+initializations and all 15 paired task checks for wake, LR and
+admission records passed. In all 12 replay tasks, label and crop-generator
+hashes matched, while ID and transformed replay hashes changed. The
+offline verifier reconstructed ordered replay draws, admissions and
+coverage. It checked saved fingerprints, slots, momentum and CPU FP32
+endpoints. CPU and CUDA count differences occurred only on 81 replacement.
+CPU had one fewer correct in pair two and one more wrong-pair prediction
+in each of pairs one and two. Retain all CUDA scores. These checks do
+not establish identical per-image predictions or regenerate CUDA crops.
+
+### Matched results
+
+Global, earlier, newest and masked columns are percentages. Wrong counts
+out-of-pair predictions on the 2,500-image development holdout.
+
+| Seed | Arm | Global | Earlier | Newest | Masked | Wrong | Task timers s | Draw calls s |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+|79|replacement|44.32|35.10|81.2|80.72|1249|592.307|0.10503|
+|79|cycle|44.08|34.55|82.2|80.20|1250|591.992|0.13665|
+|80|replacement|47.16|38.10|83.4|83.32|1209|591.964|0.10798|
+|80|cycle|45.76|35.80|85.6|81.52|1244|592.593|0.13709|
+|81|replacement|45.52|37.40|78.0|81.32|1231|592.908|0.10427|
+|81|cycle|46.16|37.10|82.4|83.88|1225|592.189|0.13680|
+
+Mean draw time increased by 31.08 ms per full trajectory, from 105.76
+to 136.84 ms. Task timers include evaluation and audit work before
+checkpoint writes. First arms peaked at 536,582,656 allocated CUDA bytes,
+second arms at 539,466,240 irrespective of sampler. Device peak sampled
+712 MiB. As in the pilot, the transient 50-index permutation is 113
+bytes and the Python RNG object is 2,552 bytes by shallow size. Neither
+adds persistent slots. These sizes do not measure whole-process RSS.
+
+Cycle minus replacement by true pair in order, percentage points for
+accuracies and counts for wrong-pair differences.
+
+| Seed | Global by pair | Masked by pair | Wrong by pair |
+|---|---|---|---|
+|79|+3.0, −2.0, −4.0, +0.8, +1.0|+3.0, −2.0, −3.4, +0.8, −1.0|−14, +13, +18, −3, −13|
+|80|−1.6, −1.0, −1.2, −5.4, +2.2|+0.2, −3.6, −3.2, −2.6, +0.2|+10, +4, +2, +27, −8|
+|81|−1.8, −2.2, +1.4, +1.4, +4.4|+0.2, +3.8, +4.6, +3.0, +1.2|+8, +20, −14, −4, −16|
+
+Mean per-window exposure, measured as in the pilot. U32 and U128 are
+distinct counts in the first 32 requests and the whole window. Gap is
+the largest within-class exposure range over all windows.
+
+| Seed / arm | U32 | U128 | Repeats | Variance | Gap |
+|---|---:|---:|---:|---:|---:|
+|79 replacement|29.806|95.961|32.039|0.65394|7|
+|80 replacement|29.764|95.618|32.382|0.65375|7|
+|81 replacement|29.935|95.745|32.255|0.65272|7|
+|Each cycle arm|32|121|7|0.22353|1|
+
+Cycle U128 by replay task was 100, 128, 128, 128 on each seed.
+Both arms eventually used every resident in all tasks. All three
+manipulations passed. See the task and per-class records for cumulative
+exposure across resets.
+
+### Interim decision and uncertainty
+
+[Partial aggregation](../artifacts/phase17_replication/partial.json)
+contains the six source-record digests, all paired changes and per-pair
+intervals. Independently checked the log order, checkpoint digests,
+count-derived differences, sample SDs and intervals for the five totals.
+
+| Change | 79 | 80 | 81 | Mean | Sample SD | Descriptive 95% t interval |
+|---|---:|---:|---:|---:|---:|---|
+|Global pp|−0.24|−1.40|+0.64|−0.33|1.02|[−2.88, +2.21]|
+|Earlier pp|−0.55|−2.30|−0.30|−1.05|1.09|[−3.76, +1.66]|
+|Newest pp|+1.00|+2.20|+4.40|+2.53|1.72|[−1.75, +6.82]|
+|Masked pp|−0.52|−1.80|+2.56|+0.08|2.24|[−5.49, +5.65]|
+|Wrong count|+1|+35|−6|+10|21.93|[−44.48, +64.48]|
+
+These intervals use three paired seeds with two degrees of freedom,
+conditional on the shared development split. They are sensitive to
+individual seeds and the normality assumption. The mean changes for
+the first two pairs were −0.13 and −1.73 pp. Only 1/3 global and
+0/3 earlier changes were positive. Neither sign requirement can reach
+3/4. **Incomplete, no advancement.** Preserve seed 82 for the next
+allocation to complete the prespecified record.
+
+Historical training CLI used one empty output directory per run. Use
+offline verification on completed runs. DATA denotes the CIFAR training
+batches and RUN a trusted local archive. Public aggregation uses the
+saved state audit records without loading the local checkpoint files.
+
+```bash
+python -m experiments.phase17_replication --data-dir "$DATA" run --smoke --out "$SMOKE"
+python -m experiments.phase17_replication --data-dir "$DATA" run --seed "$SEED" --out "$RUN"
+CUDA_VISIBLE_DEVICES='' python -m experiments.phase17_replication --data-dir "$DATA" verify "$RUN/summary.json" --local "$RUN"
+F=artifacts/phase17_replication
+CUDA_VISIBLE_DEVICES='' python -m experiments.phase17_replication --data-dir "$DATA" summarize "$F/79" "$F/80" "$F/81" | cmp - "$F/partial.json"
+```

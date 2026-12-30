@@ -280,3 +280,16 @@ mean newest ≥−1 pp with no seed below −3 pp, and neither first nor second
 pair below −2 pp on average. Require all four audited pairs and register
 the exact rule before any new outcomes. Do not pool with duration, tune
 on the holdout or introduce a sleep phase. No follow-up was launched.
+
+### Registered follow-up • three of four
+
+The [frozen protocol](phase17-replication.md) supersedes the proposal.
+Seeds 79–81 each produced the intended sampler change. Earlier accuracy
+fell on each seed and newest accuracy rose. In raw counts across the
+three paired evaluations, 63 fewer earlier predictions and 38 more newest
+predictions were correct, for a net loss of 25. The [partial ledger](EXPERIMENT_CHECKPOINTS.md#phase-17-replication)
+reports uncertainty and all adverse pairs. The direction on earlier
+classes differs from pilot 78. Keep the pilot outside all replication
+estimates. Complete only the registered final pair next, then apply the
+frozen rule and retain the original ER6 reference. No extra trials to
+recover the pilot result.

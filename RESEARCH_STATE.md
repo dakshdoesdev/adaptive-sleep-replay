@@ -6,7 +6,24 @@
 
 [Decision roadmap](notes/RESEARCH_ROADMAP.md) · [Checkpoint ledger and reproduction](notes/EXPERIMENT_CHECKPOINTS.md)
 
-## Current decision • Phase 17 pilot complete
+## Current decision • Phase 17 replication incomplete (3/4)
+
+[Frozen replication](notes/phase17-replication.md) ·
+[Three-seed audit](notes/EXPERIMENT_CHECKPOINTS.md#phase-17-replication) ·
+[Partial summary](artifacts/phase17_replication/partial.json)
+
+Cycles increased mean distinct replay images from 95.77 to 121 per
+128 requests. Mean global accuracy declined from 45.67% to 45.33%.
+Earlier-class accuracy fell on all three fresh seeds (mean −1.05 pp).
+Newest accuracy rose on all three (+2.53 pp). The single pilot is excluded.
+
+**No advancement.** One global gain and zero earlier gains leave the
+three-positive-seed requirements out of reach even with a positive 82.
+Finish seed 82, cycle first, in the next allocation after fresh preflight
+to complete the registered record. Preserve all outcomes and aggregate
+over all four. No extension or new method in this allocation.
+
+## Phase 17 pilot complete
 
 [Registration and math](notes/phase17-coverage.md) ·
 [Seed 78 results](artifacts/phase17_coverage/78/summary.json) ·
@@ -21,8 +38,8 @@ Masked accuracy rose just 0.08 pp and fell on three individual pairs.
 Same image and update counts. One seed cannot establish superiority or
 a sleep mechanism. The >90% global continual target remains open.
 
-Next consider the [replication proposal](notes/RESEARCH_ROADMAP.md#phase-17-replication-proposal).
-No follow-up seed has run. Keep this pilot separate from Phase 16.
+The [replication proposal](notes/RESEARCH_ROADMAP.md#phase-17-replication-proposal)
+led to the separate registered study above.
 
 ## Phase 16 ER500 duration replication complete (4/4)
 

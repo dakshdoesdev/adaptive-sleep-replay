@@ -1,0 +1,43 @@
+{
+  "seed": 979,
+  "verified": true,
+  "cpu_fp32": {
+    "replacement": {
+      "cpu_correct": [
+        12,
+        0
+      ],
+      "cpu_cross": [
+        0,
+        24
+      ],
+      "cuda_correct": [
+        12,
+        0
+      ],
+      "cuda_cross": [
+        0,
+        24
+      ]
+    },
+    "cycle": {
+      "cpu_correct": [
+        11,
+        4
+      ],
+      "cpu_cross": [
+        3,
+        19
+      ],
+      "cuda_correct": [
+        11,
+        4
+      ],
+      "cuda_cross": [
+        3,
+        19
+      ]
+    }
+  },
+  "summary_sha256": "b1b38f1c8ca2d2062160d74e31f4e0a4a198146d845525d89cf8010b8b3f88c1"
+}
