@@ -365,3 +365,29 @@ Newest early minus late in points, reference −0.8, plain +4.0,
 plain minus reference +4.8. Means across 54 and 55 are +1.8, +3.6
 and +1.8 respectively. Incomplete study. No gate conclusion or causal
 attribution to momentum alone. Seeds 56 and 57 remain unrun.
+
+### Seed 56 only, 30 December 2026
+
+At 1329fa0 ran python -m experiments.phase13_momentum with --device cuda
+--seed 56 on the development partition. [Arm records](../artifacts/phase13a_seed56/seed.json)
+and [three-seed partial summary](../artifacts/phase13a_seed56/partial.json).
+RTX 3050 Laptop, torch 2.11.0+cu130, AMP, 19:11:00–19:49:43 IST,
+2322.658 s wall. No rejected attempts, skips, probes or model checkpoints.
+Peak allocation 750549504 bytes. Independent audit confirmed all 126 flags,
+source and protocol hashes, holdout, initialization, per-task wake order,
+augmentation RNG boundaries, replay content, LR hashes, placement and
+memory counts. Full runs omit transformed tensor hashes. Per arm 2160
+updates, 276480 wake and 55296 replay examples in 432 mixed replay steps.
+
+| Registered order | Overall % | Old % | Newest % | Training s |
+|---|---:|---:|---:|---:|
+| Plain early |43.48|36.20|72.60|570.414|
+| Plain late |43.12|36.60|69.20|569.153|
+| Reference early |40.76|33.60|69.40|579.030|
+| Reference late |38.88|32.75|63.40|578.935|
+
+Newest early minus late in points, reference +6.0, plain +3.4,
+plain minus reference −2.6. Means across 54–56 are +3.20, +3.53
+and +0.33 respectively. Seed 57 remains unrun. The study is incomplete.
+Only one reference contrast is negative, so the registered requirement
+of three negative contrasts in four cannot be met. No change to the gate.
