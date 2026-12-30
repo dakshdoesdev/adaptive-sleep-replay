@@ -1,0 +1,61 @@
+{
+  "seed": 983,
+  "verified": true,
+  "cpu_fp32": {
+    "A": {
+      "cpu_correct": [
+        12,
+        0
+      ],
+      "cpu_cross": [
+        0,
+        23
+      ],
+      "cuda_correct": [
+        12,
+        0
+      ],
+      "cuda_cross": [
+        0,
+        23
+      ]
+    },
+    "B": {
+      "cpu_correct": [
+        12,
+        0
+      ],
+      "cpu_cross": [
+        1,
+        24
+      ],
+      "cuda_correct": [
+        12,
+        0
+      ],
+      "cuda_cross": [
+        1,
+        24
+      ]
+    },
+    "C": {
+      "cpu_correct": [
+        12,
+        0
+      ],
+      "cpu_cross": [
+        0,
+        24
+      ],
+      "cuda_correct": [
+        12,
+        0
+      ],
+      "cuda_cross": [
+        0,
+        24
+      ]
+    }
+  },
+  "summary_sha256": "c9dbffa6abd78aa7742ec365d750134def0d40b89c701c6b5a76741098bb34f3"
+}

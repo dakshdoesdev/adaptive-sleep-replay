@@ -6,7 +6,28 @@
 
 [Decision roadmap](notes/RESEARCH_ROADMAP.md) · [Checkpoint ledger and reproduction](notes/EXPERIMENT_CHECKPOINTS.md)
 
-## Current decision • Phase 17 closed (4/4)
+## Current decision • Phase 18 incomplete (1/4)
+
+[Registration](notes/phase18-registration.md) ·
+[Audit and reproduction](notes/EXPERIMENT_CHECKPOINTS.md#phase-18-head-comparison) ·
+[Seed 83](artifacts/phase18_head/83/summary.json) ·
+[Partial decision](artifacts/phase18_head/partial.json)
+
+Seed 83 matched the six-pass replacement budget across all three arms.
+Global development accuracy was 47.92% for sham ER6 (A), 45.20% for
+full CE projection (B) and 46.96% for group-mass projection (C).
+On the same frozen replay rows along A, the C candidate reduced mean
+group loss by 0.001900 nats versus A and 0.000517 versus B. That local
+advantage did not persist against A. C had 0.96 pp lower global accuracy
+and 0.006158 nats higher earlier group loss. Versus B, C gained 1.76 pp
+globally but lost 1.80 pp on the newest pair.
+
+**No advancement.** One independent triplet provides no cross-seed
+uncertainty estimate. The next registered order is 84 BCA, then 85 CAB
+and 86 CBA in later allocations, subject to fresh preflight. No threshold,
+duration or sampler change. No additional seed in this allocation.
+
+## Phase 17 closed (4/4)
 
 [Frozen replication](notes/phase17-replication.md) ·
 [Four-seed audit](notes/EXPERIMENT_CHECKPOINTS.md#phase-17-closure) ·
@@ -21,10 +42,8 @@ gained 2.80 pp. The second pair's mean loss of 2.50 pp also exceeded
 the allowed 2 pp. These are paired development results. Pilot 78 remains
 separate. The >90% global continual goal is open.
 
-The [next comparison](notes/phase18-head-comparison-draft.md) is design
-only. It tests whether a group-mass head constraint has any advantage
-over full CE projection and sham ER6 under matched compute. No additional
-training has run.
+The [initial projection design](notes/phase18-head-comparison-draft.md)
+was subsequently registered separately as Phase 18.
 
 ## Phase 17 pilot complete
 

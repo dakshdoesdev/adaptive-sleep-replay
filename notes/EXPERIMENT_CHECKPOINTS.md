@@ -804,3 +804,167 @@ files, without retraining
 F=artifacts/phase17_replication
 CUDA_VISIBLE_DEVICES='' python -m experiments.phase17_replication --data-dir "$DATA" summarize "$F/79" "$F/80" "$F/81" "$F/82" | cmp - "$F/complete.json"
 ```
+
+## Phase 18 head comparison
+
+### Registration and execution
+
+[Registration](phase18-registration.md) at e8e9a4b, against 01f1f4a.
+[Runner](../experiments/phase18_head.py), [projection code](../experiments/phase18_projection.py)
+and [tests](../experiments/test_phase18_head.py) at 5891e27.
+The embedded manifests record all upstream source digests, the design,
+training-only split, model environment and configuration. No overlap
+with prior training seeds was found in the checked archives.
+
+| Item | SHA-256 |
+|---|---|
+| Registration | `f51aa2e2e95af50e2ce54dc2fec71441a52b614099ca60cdc0092f225d80beb7` |
+| Runner | `c45d86a3b67a4b55403b5d64a53d5050e660223b210744cd144eb53321256c48` |
+| Projection | `dad30c0aeba0a9a9b834005229f53edd0c2d5fc413cb74cba0bdc23118df0aee` |
+| [Seed 83 summary](../artifacts/phase18_head/83/summary.json) | `6df87c244b67d2cc9d25d050b2af91ef09b421ba14cde4fff6ec3cf5d0758ce7` |
+| [CPU state audit](../artifacts/phase18_head/83/cpu.json) | `5c7fd6ca3e570808cbf4426aaf499e1ecc4ee8a46416708d08b1d3c6e268f566` |
+
+31 December 2026 IST. AC on, RTX 3050 Laptop 4 GiB, PyTorch
+2.11.0+cu130. CPU suite passed before CUDA. Synthetic checks used
+autograd and centered finite differences for G (group), H (full CE)
+and U (within pair), tested the Taylor bound over multiple step sizes
+and recovered the four-logit loss increase of 0.240229 nats at zero
+first-order dot. Tests distinguished the actual applied displacement
+from LR times raw gradient and checked zero/inactive references, FP32
+rounding, sham trajectory equivalence, momentum, BN counts, matched
+matrix product counts and the four-triplet gate.
+
+[Smoke 983](../artifacts/phase18_head/smoke/summary.json) began at
+03:26:52 and took 17.295 s internal. All three arms completed 16 updates,
+2,048 wake and 256 replay images, eight eligible updates, 48 added
+products and 7,879,680 theoretical MACs each. Both projections activated.
+Sham output and momentum checks had zero error. The [three CPU reloads](../artifacts/phase18_head/smoke/cpu.json)
+matched correct and wrong-pair counts. This was a mechanics check only.
+
+The slower mixed smoke block took 2.408 seconds over eight steps. Its
+0.301 s/step exceeded the previous ER6 estimate. Applying it to all
+6,480 training steps plus 30 seconds for startup gave about 1,980 s
+before launch. There were 4,805 s left until the training cutoff.
+The device was idle at 39.19 °C with 4 MiB used and 161 GiB free disk.
+Seed 83 ran A then B then C from 03:27:38 to launcher exit at 03:57:45.
+Internal elapsed time was 1,800.159 s. Sampled peak 49.88 °C, 712 MiB.
+No safety stop, additional seed, official test, Kaggle or paid compute.
+
+### Resource audit
+
+Each arm used 2,160 optimizer steps, one training forward/backward per
+step, 276,480 wake images, 55,296 old images, 500 terminal slots and
+zero skips or probes. Each of 1,728 eligible updates computed all six
+extra products, including inactive cases. That gives 10,368 added dense
+products or **1,702,010,880 theoretical MACs per arm**, excluding other
+operations. Each arm also evaluated 7,500 cumulative development image
+presentations in 60 batches across five readouts. The losses reused
+those same logits. Independent CPU verification is separate.
+
+| Arm | Whole arm s | Timed head work s | Evaluation s | Peak allocated CUDA bytes |
+|---|---:|---:|---:|---:|
+| A sham |600.463|5.938|4.386|536,767,488|
+| B full CE |599.649|5.865|4.259|539,651,072|
+| C group |599.317|5.842|4.261|539,651,072|
+
+The synchronized head regions cover pre-step snapshot, post-step
+candidates, loss arithmetic, diagnostics, state checks and installation.
+They occupied 0.97–0.99% of whole-arm time. The feature hook and initial
+synchronization waits are outside these timers. All arms did this work.
+There was no untimed-control training run from which to infer a net
+slowdown. Timing differences here do not establish a speed advantage.
+The logical raw-image buffer is 1,540,000 bytes including int64 labels.
+The implementation stores 500 int64 source IDs (4,000 payload bytes,
+excluding objects and the common data store). A padded FP32 feature
+matrix is 65,664 bytes and each FP32 head matrix 20,520 bytes. Peaks
+above include temporary calculations and optimizer allocations.
+
+### Local mechanism on A only
+
+Frozen replay-row candidate means over **all 1,728 eligible updates** on
+the same sham trajectory. Changes are relative to each pre-step head,
+in nats. U is within-pair CE. Angles exclude zero references, with all
+1,728 defined on A. Mean angle was 0.17731 radians. Mean norm of the
+ordinary proposed displacement was 0.043379.
+
+| Candidate | Mean post G | ΔG | ΔH | ΔU | Active | Mean correction norm |
+|---|---:|---:|---:|---:|---:|---:|
+| A |0.234935|−0.009058|−0.012224|−0.003166|0|0|
+| B |0.233552|−0.010440|−0.013752|−0.003312|493|0.002534|
+| C |0.233035|−0.010958|−0.014074|−0.003116|558|0.003371|
+
+C minus A was −0.001899648 nats. C minus B was −0.000517282.
+The signs favor C locally for this seed. An independent reduction of
+the task-level post-G sums reproduced both contrasts within 1e−12.
+No selection by activity. The separately trained B and C trajectories
+applied 642 and 718 active corrections respectively. Their own
+candidate diagnostics are archived but do not enter this local test.
+
+The exact projection is feasible before parameter rounding. With a
+strict zero cutoff, on A the rounded B full-loss dot was negative 244
+times and the rounded C group dot was negative 287 times. Among the
+1,484 observed full-feasible B candidates, H rose 271 times. Among the
+1,441 observed group-feasible C candidates, G rose 289 times. The
+separately trained B and C arms had 305 and 362 negative dots on their
+respective selected constraints. These are sign counts, with no tolerance,
+second correction or claim that the violations are large. First-order
+feasibility alone does not guarantee lower finite-step loss.
+
+### Terminal persistence on seed 83
+
+Unmasked ten-way percentages and old-example mean losses in nats.
+Earlier covers 2,000 examples, newest 500. Masked accuracy is diagnostic.
+
+| Trained arm | Global | Earlier | Newest | Masked | Earlier G | Earlier H | Earlier U |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| A |47.92|39.00|83.60|82.44|2.933030|3.760999|0.827969|
+| B |45.20|35.35|84.60|82.44|3.007765|3.890133|0.882368|
+| C |46.96|38.00|82.80|82.00|2.939188|3.787428|0.848240|
+
+| Arm | Correct by pair / 500 | Masked % by pair | Old→new | New→old | Old→other old | Wrong pair |
+|---|---|---|---:|---:|---:|---:|
+| A |171, 134, 200, 275, 418|86.6, 71.2, 76.2, 88.4, 89.8|569|37|566|1,172|
+| B |171, 117, 161, 258, 423|88.0, 71.4, 75.4, 87.6, 89.8|614|29|586|1,229|
+| C |179, 118, 184, 279, 414|86.0, 68.0, 75.6, 91.0, 89.4|585|39|575|1,199|
+
+| Contrast | Global pp | Earlier pp | Newest pp | Earlier G | Pair changes pp |
+|---|---:|---:|---:|---:|---|
+| C−A |−0.96|−1.00|−0.80|+0.006158|+1.6, −3.2, −3.2, +0.8, −0.8|
+| C−B |+1.76|+2.65|−1.80|−0.068576|+1.6, +0.2, +4.6, +4.2, −1.8|
+
+C finished behind A in global accuracy and had higher earlier G.
+Against B it improved global accuracy and earlier G but lost 1.80 pp
+on newest. The safeguards apply to four-seed means. [Partial decision](../artifacts/phase18_head/partial.json)
+is **incomplete, no advancement**. One matched triplet cannot estimate
+between-seed variation. The next prescribed order is 84 BCA.
+
+### Independent checks and reproduction
+
+All arms matched initialization and all five task records for ordered
+wake and replay hashes, labels, augmentations, rates, admissions and
+residents. Each BN counter matched updates. The sham head, candidate
+installation and head momentum-buffer checks recorded zero error.
+The offline verifier reproduced replay IDs, labels and admissions,
+validated saved bytes, model fingerprints, slot digests and finite
+momentum, and scored all final states on CPU. FP32 CPU differed from
+CUDA only for A pair four (one fewer correct, one more wrong-pair
+decision). Keep the original CUDA scores. A separate count check verified
+all three checkpoint hashes, order, MAC accounting, confusion directions,
+paired changes and old G contrasts. The audit uses streamed diagnostic
+sums. It cannot replay individual candidate matrices or regenerate CUDA
+augmentations from those sums. No bitwise CPU/CUDA equivalence claim.
+
+Local archive keys `phase18-head/{smoke,83}` retain manifests, individual
+JSON records, final A.pt, B.pt and C.pt with optimizer and reservoir
+state, about 257 MiB per directory. Raw summaries include checkpoint
+digests. Historical execution and offline audit commands below. Never
+repeat completed seeds. DATA is the CIFAR training directory, RUN a
+trusted local archive. The public summary command requires no model blobs.
+
+```bash
+python -m experiments.phase18_head --data-dir "$DATA" run --smoke --out "$SMOKE"
+python -m experiments.phase18_head --data-dir "$DATA" run --seed 83 --out "$RUN"
+CUDA_VISIBLE_DEVICES='' python -m experiments.phase18_head --data-dir "$DATA" verify "$RUN/summary.json" --local "$RUN"
+F=artifacts/phase18_head
+CUDA_VISIBLE_DEVICES='' python -m experiments.phase18_head --data-dir "$DATA" summarize "$F/83" | cmp - "$F/partial.json"
+```

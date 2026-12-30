@@ -590,3 +590,29 @@ test and terminal criteria. A scalar arithmetic check of its four-logit
 counterexample gave pre-projection dot −0.25, projected dot 0 and actual
 group-loss increase 0.2402290139 nats. This is a mathematical example,
 with no trained model. No projection experiment was run.
+
+## Phase 18 • registration, smoke and first triplet, 31 December 2026
+
+Protocol at e8e9a4b and implementation at 5891e27. Before CUDA,
+the CPU command below returned `Ran 51 tests in 14.263s`, `OK`.
+
+```bash
+CUDA_VISIBLE_DEVICES='' python -m unittest experiments.test_phase18_head \
+  experiments.test_phase17_replication experiments.test_phase17_coverage \
+  experiments.test_phase16_replication experiments.test_phase16_duration \
+  experiments.test_phase15_calibration experiments.test_phase10_training \
+  experiments.test_phase10_balance experiments.test_phase12_fixed_placement \
+  experiments.test_phase13_momentum experiments.test_phase14_distillation \
+  experiments.test_matched_placement experiments.test_memory_margin_math \
+  experiments.test_pair_competition experiments.test_group_offset_calibration
+```
+
+CUDA smoke 983 and seed 83 ABC passed mechanics and checkpoint checks.
+See [the ledger](EXPERIMENT_CHECKPOINTS.md#phase-18-head-comparison) for
+timing, state provenance, the one-count CPU difference, rounding and
+the limits of first-order feasibility. C had lower local group loss
+than both alternatives on A, yet finished 0.96 pp below A globally and
+0.006158 nats higher on earlier group loss. C beat B by 1.76 pp globally
+and lost 1.80 pp on newest. No inference or advancement from one triplet.
+Leave 84–86 for later allocations. No other training, official test
+access, paid or Kaggle run.

@@ -310,4 +310,25 @@ arm computes all three candidate readouts on identical detached rows
 within its own step. Use the sham trajectory for the paired local test.
 This separates a finite-step failure at fixed features from a failure
 to transfer to terminal global accuracy. Require both tests to advance.
-No projection training or pilot selection was performed.
+The design preceded any projection training. The subsequent registration
+and first result are recorded below.
+
+## Phase 18 • matched head projections in progress
+
+[Locked procedure](phase18-registration.md) · [First triplet](EXPERIMENT_CHECKPOINTS.md#phase-18-head-comparison)
+
+The seed 83 local calculation and the terminal readout answer different
+questions. On the ordinary trajectory, using the same features, optimizer
+proposal and old images, the group-mass candidate had the lowest mean
+post-step group loss. On its separately trained trajectory it finished
+below ordinary ER6 in global accuracy and above it in earlier group loss.
+Later feature drift, memory representativeness and finite-step curvature
+are all plausible limitations. This single comparison cannot identify
+which mattered. Even on frozen rows, 289 of 1,441 group-feasible rounded
+C candidates on A increased group loss relative to the pre-step head.
+
+Keep all steps in the endpoint, including inactive projections, and retain
+all adverse readouts. Collect remaining registered triplets without changing
+the protocol before any decision. This tests a head correction at fixed
+replay cost. It does not test dedicated consolidation or establish that
+the continual accuracy target has been reached.
