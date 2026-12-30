@@ -290,6 +290,24 @@ three paired evaluations, 63 fewer earlier predictions and 38 more newest
 predictions were correct, for a net loss of 25. The [partial ledger](EXPERIMENT_CHECKPOINTS.md#phase-17-replication)
 reports uncertainty and all adverse pairs. The direction on earlier
 classes differs from pilot 78. Keep the pilot outside all replication
-estimates. Complete only the registered final pair next, then apply the
-frozen rule and retain the original ER6 reference. No extra trials to
-recover the pilot result.
+estimates. The last pair was reserved for a separate allocation, now closed below.
+
+## Phase 17 closure and next question
+
+The [complete study](EXPERIMENT_CHECKPOINTS.md#phase-17-closure)
+failed on global mean and signs, earlier mean and signs, and pair two.
+Stop the shuffled-window variant. Retain ordinary replacement ER6.
+Across seeds 79–82 the change was −133 correct on earlier examples and
++56 on newest examples. All four earlier pair means fell. Task-masked
+accuracy changed by just +0.08 pp, while wrong-pair predictions rose
+by 24.25 per seed. This descriptive pattern motivates measuring
+competition directly. It cannot identify the cause of the losses.
+
+The [next protocol draft](phase18-head-comparison-draft.md) keeps the
+reference sampler, training duration and objective fixed. Compare a sham,
+a full-memory-CE projected head and a group-mass projected head. Every
+arm computes all three candidate readouts on identical detached rows
+within its own step. Use the sham trajectory for the paired local test.
+This separates a finite-step failure at fixed features from a failure
+to transfer to terminal global accuracy. Require both tests to advance.
+No projection training or pilot selection was performed.

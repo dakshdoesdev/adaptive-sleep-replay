@@ -569,3 +569,24 @@ Neither required positive count remains attainable. Study incomplete.
 No change to criteria, no pilot pooling and no advancement. Finish 82
 only after a separate preflight, then record the complete decision.
 No other experiments, test access, Kaggle or paid resources.
+
+## Phase 17 • complete, 31 December 2026
+
+Seed 82 ran cycle first then replacement at cde3d99, unchanged sources
+and gate. The previous allocation's regression command returned
+`Ran 45 tests in 14.178s` and `OK`. Prior partial aggregation reproduced
+exactly. Seed 82 took 19m49s internal. Both terminal FP32 reloads added
+one correct and removed one wrong-pair prediction relative to CUDA.
+See the [closure audit](EXPERIMENT_CHECKPOINTS.md#phase-17-closure).
+
+All four coverage manipulations worked. The frozen gate failed.
+Global −0.77 pp, earlier −1.6625 pp (0/4 positive), newest +2.80 pp.
+The second pair failed its safeguard. Stop shuffled-window replay.
+No new training, test access or external compute followed.
+
+[Next protocol draft](phase18-head-comparison-draft.md) specifies a
+matched sham, full CE and group-mass head comparison, local falsification
+test and terminal criteria. A scalar arithmetic check of its four-logit
+counterexample gave pre-projection dot −0.25, projected dot 0 and actual
+group-loss increase 0.2402290139 nats. This is a mathematical example,
+with no trained model. No projection experiment was run.

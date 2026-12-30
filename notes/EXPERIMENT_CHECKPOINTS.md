@@ -702,3 +702,105 @@ CUDA_VISIBLE_DEVICES='' python -m experiments.phase17_replication --data-dir "$D
 F=artifacts/phase17_replication
 CUDA_VISIBLE_DEVICES='' python -m experiments.phase17_replication --data-dir "$DATA" summarize "$F/79" "$F/80" "$F/81" | cmp - "$F/partial.json"
 ```
+
+## Phase 17 closure
+
+31 December 2026 IST. Seed 82 completed the [registered sequence](phase17-replication.md).
+The first three records and their [partial summary](../artifacts/phase17_replication/partial.json)
+remain unchanged. Use the [four-seed aggregation](../artifacts/phase17_replication/complete.json)
+for the decision, SHA-256
+`e34f55032327be6e27fb065ab8ee645e381f05b2d60c9903104cfa2155f2a3c3`.
+The pilot and both smokes are excluded.
+
+### Last allocation
+
+Local and remote research HEAD cde3d99, identical registration, selector,
+runner, verifier, source and split digests. The same 45 CPU tests passed
+before launch. Rebuilding the first three records reproduced partial.json
+byte for byte. The reverse-order smoke from the previous allocation still
+applied. Only 82 ran. AC online, 162 GiB free, idle RTX 3050 Laptop with
+4 MiB used, 38.84 °C. Cycle first at 02:57:02, replacement second, launcher
+exit 03:16:55. Internal time 1,188.538 s. Peak sampled temperature 49.88 °C
+and device use 712 MiB. Full four-pair internal time 4,758.235 s.
+
+[Seed 82 summary](../artifacts/phase17_replication/82/summary.json) ·
+[CPU checkpoint audit](../artifacts/phase17_replication/82/cpu.json).
+Local archive `phase17-replication/82` holds cycle.pt, replacement.pt,
+the manifest and individual arm JSON records, about 172 MiB. The summary
+binds both checkpoints by SHA-256. No blobs or machine paths published.
+
+| Arm | Global % | Earlier % | Newest % | Masked % | Wrong pair | Task timers s | Draw calls s | Peak allocated bytes |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Cycle |43.44|33.50|83.2|81.40|1,281|592.491|0.13522|536,582,656|
+| Replacement |45.52|37.00|79.6|81.32|1,214|591.991|0.10830|539,466,240|
+
+Global correct counts by pair were (171, 106, 141, 252, 416) versus
+(180, 130, 166, 264, 398). Masked changes in pp were (−0.2, −0.8,
++2.6, −1.8, +0.6). Wrong-pair changes were (+11, +28, +35, +10, −17).
+The FP32 CPU reload gave one more correct and one fewer wrong-pair
+prediction in pair three for cycle and pair one for replacement. All
+other pair counts matched. The registered CUDA readouts stand.
+
+Each new arm matched 276,480 wake and 55,296 old images, 2,160 updates,
+500 terminal slots and zero skips or probes. All paired initialization,
+wake, admission, LR, ordered labels, crop RNG and residency checks passed.
+Both ordered replay IDs and transformed replay hashes differed on each
+replay task. CPU reconstruction verified ordered draws and coverage,
+saved state fingerprints, finite momentum and checkpoint digests.
+The audit does not regenerate CUDA transforms on CPU.
+
+| Seed 82 | U32 | U128 | Repeats | Variance | Worst gap |
+|---|---:|---:|---:|---:|---:|
+| Cycle |32|121|7|0.22353|1|
+| Replacement |29.755|95.551|32.449|0.66214|9|
+
+U128 by task was 100, 128, 128, 128 versus 72.04, 95.38, 104.89,
+109.90. Both arms covered all residents by task end. Across four seeds
+mean U128 increased from 95.71875 to 121 and mean within-class exposure
+variance fell from 0.65563 to 0.22353. Draw time averaged 106.40 ms
+versus 136.44 ms per arm, about 30 ms extra. All four manipulations passed.
+
+### Final contrasts and frozen gate
+
+Cycle minus replacement. Accuracy changes are in pp. The last column
+uses the sample SD across four independent paired seeds, t with three
+degrees of freedom, conditional on this split. With four seeds these
+descriptive intervals are sensitive to the normality assumption. No
+image-level inference, window replication or interval-based decision.
+
+| Change | 79 | 80 | 81 | 82 | Mean | SD | 95% t interval |
+|---|---:|---:|---:|---:|---:|---:|---|
+|Global|−0.24|−1.40|+0.64|−2.08|−0.77|1.21|[−2.69, +1.15]|
+|Earlier|−0.55|−2.30|−0.30|−3.50|−1.6625|1.51|[−4.07, +0.75]|
+|Newest|+1.00|+2.20|+4.40|+3.60|+2.80|1.51|[+0.40, +5.20]|
+|Masked|−0.52|−1.80|+2.56|+0.08|+0.08|1.83|[−2.83, +2.99]|
+|Wrong pair count|+1|+35|−6|+67|+24.25|33.66|[−29.31, +77.81]|
+|Pair 1|+3.0|−1.6|−1.8|−1.8|−0.55|2.37|[−4.32, +3.22]|
+|Pair 2|−2.0|−1.0|−2.2|−4.8|−2.50|1.62|[−5.08, +0.08]|
+|Pair 3|−4.0|−1.2|+1.4|−5.0|−2.20|2.89|[−6.80, +2.40]|
+|Pair 4|+0.8|−5.4|+1.4|−2.4|−1.40|3.15|[−6.40, +3.60]|
+|Pair 5|+1.0|+2.2|+4.4|+3.6|+2.80|1.51|[+0.40, +5.20]|
+
+| Preregistered criterion | Observed | Result |
+|---|---|---|
+|Four valid pairs and intended manipulation|4/4|Pass|
+|Global mean ≥1 pp and ≥3 positive|−0.77, 1/4|Fail both|
+|Earlier mean >0 and ≥3 positive|−1.6625, 0/4|Fail both|
+|Newest mean ≥−1 and minimum ≥−3|+2.80, +1.00|Pass both|
+|First two pair means each ≥−2|−0.55, −2.50|Pass first, fail second|
+
+An independent count calculation checked all eight inequalities.
+Global count changes (−6, −35, +16, −52) sum to −77 against a +100
+threshold. Earlier changes (−11, −46, −6, −70) sum to −133. Newest
+changes (+5, +11, +22, +18) sum to +56. Pair one and two summed to
+−11 and −50 against floors of −40 each. All four log orders, eight
+checkpoint byte digests, paired changes and intervals were rechecked.
+**Complete, failed. Stop this variant and retain replacement ER6.**
+
+Offline reproduction with the same CPU environment and original training
+files, without retraining
+
+```bash
+F=artifacts/phase17_replication
+CUDA_VISIBLE_DEVICES='' python -m experiments.phase17_replication --data-dir "$DATA" summarize "$F/79" "$F/80" "$F/81" "$F/82" | cmp - "$F/complete.json"
+```

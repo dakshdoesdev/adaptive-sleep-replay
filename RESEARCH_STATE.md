@@ -6,22 +6,25 @@
 
 [Decision roadmap](notes/RESEARCH_ROADMAP.md) · [Checkpoint ledger and reproduction](notes/EXPERIMENT_CHECKPOINTS.md)
 
-## Current decision • Phase 17 replication incomplete (3/4)
+## Current decision • Phase 17 closed (4/4)
 
 [Frozen replication](notes/phase17-replication.md) ·
-[Three-seed audit](notes/EXPERIMENT_CHECKPOINTS.md#phase-17-replication) ·
-[Partial summary](artifacts/phase17_replication/partial.json)
+[Four-seed audit](notes/EXPERIMENT_CHECKPOINTS.md#phase-17-closure) ·
+[Complete aggregation](artifacts/phase17_replication/complete.json)
 
-Cycles increased mean distinct replay images from 95.77 to 121 per
-128 requests. Mean global accuracy declined from 45.67% to 45.33%.
-Earlier-class accuracy fell on all three fresh seeds (mean −1.05 pp).
-Newest accuracy rose on all three (+2.53 pp). The single pilot is excluded.
+**The shuffled-cycle variant failed the frozen development gate. Stop
+this variant and retain replacement ER6.** Cycles increased mean distinct
+images from 95.72 to 121 per 128 requests. On fresh seeds 79–82,
+global accuracy fell from 45.63% to 44.86% (−0.77 pp). Earlier classes
+lost 1.6625 pp on average and declined on every seed. The newest pair
+gained 2.80 pp. The second pair's mean loss of 2.50 pp also exceeded
+the allowed 2 pp. These are paired development results. Pilot 78 remains
+separate. The >90% global continual goal is open.
 
-**No advancement.** One global gain and zero earlier gains leave the
-three-positive-seed requirements out of reach even with a positive 82.
-Finish seed 82, cycle first, in the next allocation after fresh preflight
-to complete the registered record. Preserve all outcomes and aggregate
-over all four. No extension or new method in this allocation.
+The [next comparison](notes/phase18-head-comparison-draft.md) is design
+only. It tests whether a group-mass head constraint has any advantage
+over full CE projection and sham ER6 under matched compute. No additional
+training has run.
 
 ## Phase 17 pilot complete
 
