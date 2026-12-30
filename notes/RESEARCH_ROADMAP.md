@@ -1,0 +1,126 @@
+# Adaptive Sleep Replay • Research roadmap
+
+[Evidence ledger](EXPERIMENT_CHECKPOINTS.md) · [Live state](../RESEARCH_STATE.md) · [Chronological log](research-log.md)
+
+## Question and target
+
+Can a dedicated interval for replay or representation consolidation improve
+ten-way decisions on earlier tasks **without wiping out the newest pair**,
+at the same image, update, memory and monitoring budgets as an interleaved
+learner? First establish how much performance is available with this training
+recipe and how much changes with access to old examples. Do not build a
+controller around a penalty that failed to replicate.
+
+The aspiration is **strictly above 90% final global Class-IL**. On the fixed
+development holdout that requires at least 2,251 correct out of 2,500. This is
+a research target, not a stopping rule for hunting seeds. Keep the reference
+track fixed at five adjacent Split-CIFAR-10 pairs, 500 retained images,
+CIFAR ResNet-18 from scratch, six passes per task and no task ID at inference.
+Record changed training durations as separate resource tracks. A new benchmark,
+larger memory, pretrained model or a best intermediate score cannot close this
+target. Any later confirmation needs a separate freeze, seed list, complete
+run disclosure, seed-level uncertainty and authorization before test access.
+
+| Readout | Information allowed | Interpretation |
+|---|---|---|
+| Global Class-IL | Argmax over **all ten** logits, even at early checkpoints | Primary final mean of five equally sized task accuracies. Old is mean of first four. Newest is pair five. |
+| Task-masked | True pair given at inference | Within-pair discrimination diagnostic. Count global predictions outside the true pair separately. Masking can recover only a subset of these errors. |
+| Joint | All ten classes available during training, same wake multiplicities reshuffled | Empirical offline reference for training quality. Future access and a single LR curve prevent a causal estimate of forgetting. No replay. It need not upper-bound every continual result. |
+| Mean forgetting | Mean earlier peak minus terminal accuracy on earlier tasks | Interpret alongside absolute accuracy. Poor acquisition can make forgetting look small. |
+| Representation | Frozen feature assessment with a separately specified probe and data budget | No current accuracy contrast alone identifies feature preservation. Training a probe on all historical data changes access. |
+
+## What the evidence rules out
+
+- [Phase 10A](../artifacts/phase_10_dev42_two_epoch_m500/summary.json)
+  obtained 72.36% joint versus 18.92% custom masked replay in two epochs.
+  [Phase 10B](../artifacts/phase_10b_dev42_two_epoch_m500/summary.json)
+  reached 35.96% with unmasked group balancing and
+  [46.24% at six epochs](../artifacts/phase_10b_dev42_six_epoch_m500/summary.json)
+  on the same development seed. This motivates both schedule and
+  old/new weighting controls. It provides no reliable effect size across seeds.
+- [Phase 12](phase12-fixed-replay-placement.md) gave opposite aggregate
+  timing signs across two seeds. [Phase 13A](../artifacts/phase13a_seed57/complete.json)
+  then failed its reference penalty and optimizer interaction criteria.
+  No promotion. Batch composition, learning rate and normalization can
+  modify outcomes without implying a causal momentum explanation.
+- [Phase 14](phase14-centered-replay.md) stopped after an AMP skip.
+  Two separate hardware blocks of the FP32 amendment did not establish a
+  centered-replay advantage. [Seed 71](matched-placement.md) found a 1.70 pp
+  old gain alongside a 15.80 pp newest loss from grouping separate replay
+  updates. No advancement. Preserve these failures when planning new controls.
+
+## Comparison matrix
+
+| Primary work | What it tests | What must be matched here |
+|---|---|---|
+| [Chaudhry et al., On Tiny Episodic Memories, §3](https://arxiv.org/pdf/1902.10486) | ER learns directly from incoming and memory examples. | Report task access, draw policy, passes, ratio, weighting and memory. Our balanced ER changes the group weights and uses a stratified reservoir. |
+| [Caccia et al., ER-ACE, §4.3](https://arxiv.org/pdf/2104.05025) | Constrains competing labels for incoming samples while retaining a broader replay objective. | Online assumptions and mask semantics matter. The Phase 10 custom mask is a diagnostic. A reference reproduction must pin the original label support and stream. |
+| [Buzzega et al., DER++, §4 and Table 2](https://arxiv.org/html/2004.07211v2) | Historical logits plus supervised replay. At 500 slots, Sequential CIFAR-10 reports 72.70% Class-IL and 93.88% Task-IL. ER is 57.74% Class-IL, joint 92.20%. | The paper uses 50 epochs for Sequential CIFAR-10. Its evaluation, training and replay access differ from this six-epoch development block. Neither 93.88 nor 92.20 is a 500-slot ten-way continual result. |
+| [Pham et al., Continual Normalization, ICLR 2022](https://arxiv.org/pdf/2203.16102) | Running normalization statistics in a nonstationary stream can hurt earlier tasks. | Measure running-stat changes separately, retain original weights and count every recalibration forward. BN is a candidate explanation, not established here. |
+| [Harun et al., SIESTA, TMLR 2023](https://arxiv.org/pdf/2303.10725) | Low-cost wake updates and restricted consolidation with indexed latent rehearsal. | Its base training, model, access and stored features differ. Count encoder work and latent bytes. A raw-image replay-only step does not reproduce SIESTA. |
+
+## Decision sequence
+
+1. **Calibration.** [Frozen Phase 15](phase15-calibration.md) uses one seed
+   and three separate questions. Joint versus er500 estimates recipe
+   headroom. er2000 versus er500 tests capacity at equal replay dose.
+   Dedicated versus mixed matches 128-image update sizes, 2,592 updates,
+   331,776 total exposures, within-stream order, labels and 500 slots.
+   Its 512-image staging window is shared transient storage. It changes BN
+   context and grouping. It is distinct from seed 71's alternating pure
+   updates and from the 2,160-update continuous class-balanced pair.
+2. **If six-epoch joint is below 90%.** First test duration, holding memory
+   and objective fixed. Proposal only: predeclare fresh paired seeds and
+   compare 6 versus 12 passes separately for joint and er500. Reuse the
+   first six epoch permutations, peak LR and fixed 32-step warmup. Stretch
+   cosine decay to the new horizon. This is a training-budget intervention
+   including LR duration. Twelve passes cost 4,320 updates and 552,960
+   wake exposures, plus 110,592 old images for er500. Compare endpoint
+   and equal-update checkpoints, and log duration, energy where measured,
+   memory and per-task acquisition. Never present extra work as free.
+3. **If joint is strong.** A memory flag (≥2 pp aggregate and old gain)
+   motivates a fixed-500 diversity control: compare replacement versus
+   per-class shuffled cycles with identical label schedule and draw count.
+   Measure coverage and multiplicity. Changing capacity alone cannot
+   distinguish diversity from additional storage. Without a memory flag,
+   inspect cross-task errors and BN before changing the loss.
+4. **Representation intervention only after calibration.** A grouping flag
+   (≥1 pp overall with neither old nor newest down >1 pp) can nominate a
+   fresh replication. For a subsequent mechanism study freeze a common
+   wake checkpoint and compare equal-cost label-only and feature-target
+   consolidation using the same rehearsal IDs. Match stored features or
+   charge a teacher forward in both controls. Keep BN policy, optimizer
+   updates and evaluation time fixed. Require predeclared independent seeds,
+   old/new safeguards and a common already-budgeted wake suffix before
+   interpreting persistence. No controller or official test triggered by a pilot.
+
+## Future DER++ control • proposal only
+
+Pin [Mammoth derpp.py lines 30–52](https://github.com/aimagelab/mammoth/blob/0be9c9aa1e4334fa54b70ccef783d71117d48f39/models/derpp.py#L30-L52)
+and [buffer allocation](https://github.com/aimagelab/mammoth/blob/0be9c9aa1e4334fa54b70ccef783d71117d48f39/utils/buffer.py#L365-L370).
+Separate a canonical baseline reproduction from a matched scheduling study.
+
+- **Reference implementation.** For U updates, K with nonempty memory,
+  count U current forwards, K logit-MSE replay forwards and K separate
+  label-CE replay forwards. Each eligible update takes two independent
+  samples that may overlap, then one combined backward and one optimizer
+  step. Log actual examples in both draws, including short warm-up draws.
+  Total replay is the sum of both batch lengths over K, typically 2Kb.
+  Record alpha, beta, transforms, insertion time and reservoir policy.
+  The canonical memory can be used within task one. Do not assume K=1728.
+- **Matched schedule adaptation.** At our old-only access points K=1,728,
+  two full draws of 16 cost 55,296 replay exposures across 3,456 replay
+  forwards, plus 276,480 wake exposures in 2,160 wake forwards. Two draws
+  of 32 would double replay. A fair schedule control must match both forwards
+  and targets, LR and update counts. The eligible pool must contain at least
+  16 examples. A shared single replay batch for both losses is an **adaptation**,
+  even at equal image count. Record forward sizes, BN updates, optimizer
+  steps, wall time with synchronization, peak VRAM, storage and source hashes.
+- **Payload.** For 500 CIFAR images stored as FP32, int64 labels and ten
+  FP32 logits, nominal tensor bytes are 500 × (12,288 + 8 + 40) = 6,168,000.
+  With uint8 images that is 1,560,000 versus label-only 1,540,000 bytes.
+  Logits alone add 20,000 bytes. Measure actual allocations and separate
+  reservoir bookkeeping, transient tensors, optimizer and any teacher.
+  An index into a full training cache still incurs the logical image charge.
+  Report both equal-slot and equal-byte controls. Do not call unequal
+  payloads memory matched.

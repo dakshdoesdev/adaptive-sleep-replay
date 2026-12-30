@@ -433,3 +433,15 @@ Reference penalty required ≤−2 pp and ≥3 negative signs, observed +3.05
 and one negative. Interaction required ≥+2 and ≥3 positive signs after
 reference replication, observed −0.65 and one positive. Neither passed.
 No retuning. Changing Nesterov and momentum together cannot isolate a cause.
+
+## Phase 15 calibration • 30 December 2026
+
+[Predeclared diagnostic](phase15-calibration.md) frozen at 90affc5.
+Implementation 3c4eef0. Initial smoke stopped before training because
+make_schedules returns a list of arrays. Converted the schedule to an array
+for the multiset check, added CLI regression, reran the unchanged smoke
+design. CUDA seed 972 passed all arms and restored checkpoint states.
+CPU suite passed 21 tests in 14.156 s. Separate CPU verifier loaded
+all five smoke checkpoints. [Run ledger](EXPERIMENT_CHECKPOINTS.md).
+The existing browser showed Kaggle Login and Sign Up. No Kaggle job or
+quota consumed. All work in this block used a single laptop GPU serially.

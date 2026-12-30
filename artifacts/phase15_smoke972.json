@@ -1,0 +1,552 @@
+{
+  "smoke": true,
+  "config": {
+    "seed": 972,
+    "tasks": 2,
+    "epochs": 1,
+    "steps_per_epoch": 8,
+    "batch_size": 128,
+    "window": 4,
+    "warmup": 32,
+    "lr": 0.08
+  },
+  "torch": "2.11.0+cu130",
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "train_only": true,
+  "holdout": "258b66dd19753d594617f4b022190a4c794627209cfdcecca1ddfc66e4a0a8dc",
+  "multiset": "fda4e2e54a0fbce7a813123b642b7ea1190f336dde6a0c24c9abfdc6108b1a6d",
+  "protocol": "b4223bef4a2e21c62ae28c431fbdba743a175b2ef6d043872459255dd36e3c38",
+  "sources": {
+    "phase15_calibration": "758409c316e3648b19e8e973a67899f3ab6c81b951bc411f8c7cfc2386e31601",
+    "phase12_fixed_placement": "93075ba2cb8d3cfc8ec01633328d24acc44079a82f929a5bfc77b4e2135234a0",
+    "phase10_training": "a6c756ac5475215d82e2bf5c5eee950d7e9a50e8cb75ce97bb030d38ec53e388",
+    "phase10_balance": "ed19a08a4694931f45d370873b1a40b8d5b519869f26fa9b6f451bfbda9c5833",
+    "replay_quota": "d175d31f2f0cb44a8bcd59ab0f0533dd11780b6a117a10accd7ca42dd9e7fc52",
+    "replay_utility": "49fd189999457611a5394299c885f4d8627762ef4058b3b047f85b0026dc3013",
+    "forgetting_prediction": "78abeccd80dce4da59badaa8bdb9d6f480f49ba32ac7af99edcc9c95839a3a18",
+    "compare_two_stage_consolidation": "86814fcc3f510d2e40556b238c22c8e182b7bd625e5a77b97d3dc8c597b96de9"
+  },
+  "arms": {
+    "joint": {
+      "initial": "02f14218bac56d9bdea89464eb3567d522eb3ea1557ce23385956749d1a1cec1",
+      "capacity": 0,
+      "tasks": [
+        {
+          "task": 0,
+          "by_task": [
+            0.5,
+            0.20833333333333334
+          ],
+          "mean": 0.3541666666666667,
+          "masked": [
+            0.625,
+            0.5
+          ],
+          "hist": [
+            [
+              1,
+              19,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              16,
+              8,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "unique_replay": 0,
+          "memory": 0,
+          "slots": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "hashes": {
+            "wake": "fa616c7a22f2619ded2886a7ae7bdf3097590780693f4ef902c240ec7aa79e10",
+            "replay": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "rates": "0a5c2858a8e7c902f2bdd107fa3a88d18b0d1869ba4c1cb3305b3c6517c5ab8e"
+          },
+          "seconds": 2.489311519995681,
+          "updates": 8
+        },
+        {
+          "task": 1,
+          "by_task": [
+            0.5,
+            0.0
+          ],
+          "mean": 0.25,
+          "masked": [
+            0.5,
+            0.5
+          ],
+          "hist": [
+            [
+              24,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              24,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "unique_replay": 0,
+          "memory": 0,
+          "slots": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "hashes": {
+            "wake": "d9125dc67a5628b7f25264cf92354819a728c0a62dbf39de7c18b13d69ffab5b",
+            "replay": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "rates": "b0eee320a8fe0d7432ba5bc8adf6c202481fb880281bf2792c2ff86e31142e05"
+          },
+          "seconds": 1.8959323140006745,
+          "updates": 16
+        }
+      ],
+      "updates": 16,
+      "wake": 2048,
+      "replay": 0,
+      "skips": 0,
+      "probes": 0,
+      "checkpoint": {
+        "arm": "joint",
+        "next_task": 2,
+        "seed": 972,
+        "state": "1532b48bc824902765eb62de88ff225df56029f62ac2cc43568767ebe8909adb"
+      },
+      "checkpoint_sha256": "bafaf7fa2308cc5720947cf44b3f84d6d39f5609ccdece81ec5b45eb3826f613",
+      "peak": 461155328
+    },
+    "er500": {
+      "initial": "02f14218bac56d9bdea89464eb3567d522eb3ea1557ce23385956749d1a1cec1",
+      "capacity": 500,
+      "tasks": [
+        {
+          "task": 0,
+          "by_task": [
+            0.5833333333333334
+          ],
+          "mean": 0.5833333333333334,
+          "masked": [
+            0.5833333333333334
+          ],
+          "hist": [
+            [
+              2,
+              22,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "unique_replay": 0,
+          "memory": 100,
+          "slots": "ae7e43b03f7bc942aa5c4dc2b010b199c5128185b7841bafaccb04f8c1fa176b",
+          "hashes": {
+            "wake": "6f49ea134ff64dffaa841f791b54cad1557d929b1cbea9e3331bc67bc320436c",
+            "replay": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "rates": "0a5c2858a8e7c902f2bdd107fa3a88d18b0d1869ba4c1cb3305b3c6517c5ab8e"
+          },
+          "seconds": 1.882863910010201,
+          "updates": 8
+        },
+        {
+          "task": 1,
+          "by_task": [
+            0.5,
+            0.041666666666666664
+          ],
+          "mean": 0.2708333333333333,
+          "masked": [
+            0.5,
+            0.5416666666666666
+          ],
+          "hist": [
+            [
+              0,
+              24,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              22,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "unique_replay": 95,
+          "memory": 200,
+          "slots": "803c287ab3380dad8e6084d281f87bac81aa4363a84834a16378a8cb13da608d",
+          "hashes": {
+            "wake": "7c9e25758efd259202c52c8539183b0243fe0a465943374f09b07050e69be571",
+            "replay": "2168eaa485e0b604c4b062c5a0985f3774287eb98b43a2183a6d47da9e081975",
+            "rates": "0a5c2858a8e7c902f2bdd107fa3a88d18b0d1869ba4c1cb3305b3c6517c5ab8e"
+          },
+          "seconds": 2.3128232290036976,
+          "updates": 16
+        }
+      ],
+      "updates": 16,
+      "wake": 2048,
+      "replay": 256,
+      "skips": 0,
+      "probes": 0,
+      "checkpoint": {
+        "arm": "er500",
+        "next_task": 2,
+        "seed": 972,
+        "state": "b33e1882f818dac627b60d29992d5d7a276fb442586790b53fd3bbd8f314b3d6"
+      },
+      "checkpoint_sha256": "aa4ee48548570d11eecf4e7ee206886903f5d31f823ccabb90f6dff896ea5dab",
+      "peak": 554945536
+    },
+    "er2000": {
+      "initial": "02f14218bac56d9bdea89464eb3567d522eb3ea1557ce23385956749d1a1cec1",
+      "capacity": 2000,
+      "tasks": [
+        {
+          "task": 0,
+          "by_task": [
+            0.5833333333333334
+          ],
+          "mean": 0.5833333333333334,
+          "masked": [
+            0.5833333333333334
+          ],
+          "hist": [
+            [
+              2,
+              22,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "unique_replay": 0,
+          "memory": 400,
+          "slots": "e64e0deb458a3c7db02792426e42e17250634257bf086f9e865751747e6dd75d",
+          "hashes": {
+            "wake": "6f49ea134ff64dffaa841f791b54cad1557d929b1cbea9e3331bc67bc320436c",
+            "replay": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "rates": "0a5c2858a8e7c902f2bdd107fa3a88d18b0d1869ba4c1cb3305b3c6517c5ab8e"
+          },
+          "seconds": 1.8825627019978128,
+          "updates": 8
+        },
+        {
+          "task": 1,
+          "by_task": [
+            0.5,
+            0.08333333333333333
+          ],
+          "mean": 0.2916666666666667,
+          "masked": [
+            0.5,
+            0.625
+          ],
+          "hist": [
+            [
+              0,
+              24,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              22,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "unique_replay": 192,
+          "memory": 800,
+          "slots": "db9c8e16a19488b97ef81deedbeb50e37904a648d61c813310c804648c7ee2ae",
+          "hashes": {
+            "wake": "7c9e25758efd259202c52c8539183b0243fe0a465943374f09b07050e69be571",
+            "replay": "a28311445d40695a1016369e595345d076fe5587dc15b79327a8135cbbb5a24a",
+            "rates": "0a5c2858a8e7c902f2bdd107fa3a88d18b0d1869ba4c1cb3305b3c6517c5ab8e"
+          },
+          "seconds": 2.310537803990883,
+          "updates": 16
+        }
+      ],
+      "updates": 16,
+      "wake": 2048,
+      "replay": 256,
+      "skips": 0,
+      "probes": 0,
+      "checkpoint": {
+        "arm": "er2000",
+        "next_task": 2,
+        "seed": 972,
+        "state": "dd90dad9b98d3aea73d28cb0927186140bd6fc5a80d8ba71d782cecda3b84c1a"
+      },
+      "checkpoint_sha256": "59cffc9c4ce6e5939f22ed07240e9ed1eb364b285a9b9ba2dc2841058bb7a58c",
+      "peak": 554945536
+    },
+    "mixed": {
+      "initial": "02f14218bac56d9bdea89464eb3567d522eb3ea1557ce23385956749d1a1cec1",
+      "capacity": 500,
+      "tasks": [
+        {
+          "task": 0,
+          "by_task": [
+            0.5833333333333334
+          ],
+          "mean": 0.5833333333333334,
+          "masked": [
+            0.5833333333333334
+          ],
+          "hist": [
+            [
+              2,
+              22,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "unique_replay": 0,
+          "memory": 100,
+          "slots": "ae7e43b03f7bc942aa5c4dc2b010b199c5128185b7841bafaccb04f8c1fa176b",
+          "hashes": {
+            "wake": "6f49ea134ff64dffaa841f791b54cad1557d929b1cbea9e3331bc67bc320436c",
+            "replay": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "rates": "0a5c2858a8e7c902f2bdd107fa3a88d18b0d1869ba4c1cb3305b3c6517c5ab8e"
+          },
+          "seconds": 1.8847101269930135,
+          "updates": 8
+        },
+        {
+          "task": 1,
+          "by_task": [
+            0.0,
+            0.5
+          ],
+          "mean": 0.25,
+          "masked": [
+            0.5,
+            0.5
+          ],
+          "hist": [
+            [
+              0,
+              0,
+              2,
+              22,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              24,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "unique_replay": 95,
+          "memory": 200,
+          "slots": "803c287ab3380dad8e6084d281f87bac81aa4363a84834a16378a8cb13da608d",
+          "hashes": {
+            "wake": "7c9e25758efd259202c52c8539183b0243fe0a465943374f09b07050e69be571",
+            "replay": "2168eaa485e0b604c4b062c5a0985f3774287eb98b43a2183a6d47da9e081975",
+            "rates": "84637d1f06ca513be379aa90f6d400edff5a07181f2bb9e1d57cc13b0e19e94d"
+          },
+          "seconds": 2.359317901005852,
+          "updates": 18
+        }
+      ],
+      "updates": 18,
+      "wake": 2048,
+      "replay": 256,
+      "skips": 0,
+      "probes": 0,
+      "checkpoint": {
+        "arm": "mixed",
+        "next_task": 2,
+        "seed": 972,
+        "state": "02ad8132da5f487405619d939bd7522cc193df803a8331cee11cabf8bebae339"
+      },
+      "checkpoint_sha256": "3b6019d3ed594c090a881209c5ccaa71872bcf76887907a026f38adfd58847e0",
+      "peak": 478986240
+    },
+    "dedicated": {
+      "initial": "02f14218bac56d9bdea89464eb3567d522eb3ea1557ce23385956749d1a1cec1",
+      "capacity": 500,
+      "tasks": [
+        {
+          "task": 0,
+          "by_task": [
+            0.5833333333333334
+          ],
+          "mean": 0.5833333333333334,
+          "masked": [
+            0.5833333333333334
+          ],
+          "hist": [
+            [
+              2,
+              22,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "unique_replay": 0,
+          "memory": 100,
+          "slots": "ae7e43b03f7bc942aa5c4dc2b010b199c5128185b7841bafaccb04f8c1fa176b",
+          "hashes": {
+            "wake": "6f49ea134ff64dffaa841f791b54cad1557d929b1cbea9e3331bc67bc320436c",
+            "replay": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "rates": "0a5c2858a8e7c902f2bdd107fa3a88d18b0d1869ba4c1cb3305b3c6517c5ab8e"
+          },
+          "seconds": 1.8819013299944345,
+          "updates": 8
+        },
+        {
+          "task": 1,
+          "by_task": [
+            0.0,
+            0.5833333333333334
+          ],
+          "mean": 0.2916666666666667,
+          "masked": [
+            0.4583333333333333,
+            0.5833333333333334
+          ],
+          "hist": [
+            [
+              0,
+              0,
+              17,
+              7,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              20,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "unique_replay": 95,
+          "memory": 200,
+          "slots": "803c287ab3380dad8e6084d281f87bac81aa4363a84834a16378a8cb13da608d",
+          "hashes": {
+            "wake": "7c9e25758efd259202c52c8539183b0243fe0a465943374f09b07050e69be571",
+            "replay": "2168eaa485e0b604c4b062c5a0985f3774287eb98b43a2183a6d47da9e081975",
+            "rates": "84637d1f06ca513be379aa90f6d400edff5a07181f2bb9e1d57cc13b0e19e94d"
+          },
+          "seconds": 2.362037690996658,
+          "updates": 18
+        }
+      ],
+      "updates": 18,
+      "wake": 2048,
+      "replay": 256,
+      "skips": 0,
+      "probes": 0,
+      "checkpoint": {
+        "arm": "dedicated",
+        "next_task": 2,
+        "seed": 972,
+        "state": "6639b9c46fb64177c35583849abc0dfd24ac271e7496ca8ca716e42aa005db2a"
+      },
+      "checkpoint_sha256": "75c5c47d4ad287011decfb98fb8ef26e6e122fa069c0d2c2a74b02c960048700",
+      "peak": 466792448
+    }
+  },
+  "seconds": 28.197468981001293,
+  "complete": true
+}

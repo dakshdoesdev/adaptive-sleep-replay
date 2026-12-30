@@ -4,6 +4,16 @@
 **Active branch:** `research/adaptive-sleep-replay`; `main` is not the experiment branch.  
 **Updated:** 30 December 2026 (IST). This file tracks evidence and decisions, not a claim of publication readiness.
 
+[Decision roadmap](notes/RESEARCH_ROADMAP.md) · [Checkpoint ledger and reproduction](notes/EXPERIMENT_CHECKPOINTS.md)
+
+## Current calibration
+
+Phase 13A is closed. The four-seed result did not reproduce the newest-task
+penalty. [Phase 15](notes/phase15-calibration.md) tests six-epoch joint access,
+continuous class-balanced ER at two capacities and a separate budget-matched
+mixed versus dedicated comparison. One development seed. No official-test
+decision or >90% claim.
+
 ## Matched placement development pilot
 
 Seed 71 completed on the laptop. Grouped replay gained 1.70 points on old tasks but lost 15.80 on the newest, leaving aggregate Class-IL 1.80 points lower (47.28% versus 49.08%). No advancement under the [frozen rule](notes/matched-placement.md). One paired trajectory only. See the [research log](notes/research-log.md#matched-placement-pilot-21-december-2026-laptop-clock). Phase 14 remains stopped.
@@ -74,10 +84,9 @@ beyond training age, and does it survive a stronger recipe? Does sleeping
 earlier buy practically useful earlier retention at a terminal cost?
 The last question is about learning curves, not biology.
 
-**Next:** Keep continuous class-balanced replay as the strongest measured
-development reference. Do not fit another trigger to the failed timing
-screens. Run the registered Phase 13A mechanics smoke and proceed with its
-four-seed momentum comparison only after verified GPU availability. The [fixed-placement protocol](notes/phase12-fixed-replay-placement.md)
-does not justify escalation to the official test. No paper-level performance claim is locked. The separate [methods follow-up](notes/asr-methods-after-phase12.md) audits cross-group errors and proposes a final-checkpoint calibration baseline before changing the replay loss.
+**Next action.** Follow the [predeclared decision sequence](notes/RESEARCH_ROADMAP.md#decision-sequence).
+Preserve negative screens. Do not fit another trigger on their outcomes.
+The [methods follow-up](notes/asr-methods-after-phase12.md) describes historical
+cross-group errors. No official-test access or paper submission is implied.
 
 [Research log](notes/research-log.md) · [Literature matrix](notes/asr-literature-matrix.md) · [Reviewer challenges](notes/asr-reviewer-objections.md).
