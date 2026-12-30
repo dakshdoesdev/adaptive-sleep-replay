@@ -445,3 +445,14 @@ CPU suite passed 21 tests in 14.156 s. Separate CPU verifier loaded
 all five smoke checkpoints. [Run ledger](EXPERIMENT_CHECKPOINTS.md).
 The existing browser showed Kaggle Login and Sign Up. No Kaggle job or
 quota consumed. All work in this block used a single laptop GPU serially.
+
+### Seed 72 • diagnostic complete
+
+[Five-arm results and independent checks](EXPERIMENT_CHECKPOINTS.md#seed-72--completed-30-december-2026)
+from 3c4eef0. Joint reached 85.92%, continuous class-balanced ER500 45.32%
+and ER2000 61.96%. In the separate equal-compute comparison, mixed reached
+52.92% and dedicated 18.00%. All dedicated predictions were in the last pair,
+also verified by independently reloading terminal weights on CPU. Report the
+full failure, including zero old-task accuracy. Only the memory flag passed.
+The joint readout selects a future duration diagnostic. No extra seeds,
+test tuning or representation claim. See [next decision](RESEARCH_ROADMAP.md#decision-after-seed-72).

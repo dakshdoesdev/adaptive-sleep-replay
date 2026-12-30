@@ -6,13 +6,19 @@
 
 [Decision roadmap](notes/RESEARCH_ROADMAP.md) · [Checkpoint ledger and reproduction](notes/EXPERIMENT_CHECKPOINTS.md)
 
-## Current calibration
+## Current decision • Phase 15 seed 72 complete
 
-Phase 13A is closed. The four-seed result did not reproduce the newest-task
-penalty. [Phase 15](notes/phase15-calibration.md) tests six-epoch joint access,
-continuous class-balanced ER at two capacities and a separate budget-matched
-mixed versus dedicated comparison. One development seed. No official-test
-decision or >90% claim.
+[Audited calibration](notes/EXPERIMENT_CHECKPOINTS.md#seed-72--completed-30-december-2026)
+on the 2,500-image development holdout. Joint 85.92%, class-balanced ER
+45.32% at 500 slots and 61.96% at 2,000. In the separate matched comparison
+mixed ER reached 52.92% versus dedicated 18.00% with zero old-task accuracy.
+The dedicated arm predicted only the newest pair, confirmed by CPU reload.
+No >90% global Class-IL result. One development seed. No official-test decision.
+
+**Next** is a separately registered 6 versus 12 pass comparison at fixed
+capacity, first checking the offline recipe and then transfer to ER500.
+Keep memory size separate. The dedicated flag failed. Do not promote or
+retune it. [Protocol](notes/phase15-calibration.md) · [Raw summary](artifacts/phase15_seed72/summary.json).
 
 ## Matched placement development pilot
 

@@ -124,3 +124,22 @@ Separate a canonical baseline reproduction from a matched scheduling study.
   An index into a full training cache still incurs the logical image charge.
   Report both equal-slot and equal-byte controls. Do not call unequal
   payloads memory matched.
+
+## Decision after seed 72
+
+[Checkpoint ledger and CPU cross-check](EXPERIMENT_CHECKPOINTS.md#seed-72--completed-30-december-2026).
+The 85.92% offline result activates the duration branch. The capacity flag
+also fired (+16.64 pp), but changing both factors together would confound
+them. Hold memory at 500. The dedicated recipe failed, with every prediction
+in the newest pair. Do not retune its timing or treat oracle masks as a fix.
+
+**Next proposed comparison, not launched.** Before spending compute, register
+a fresh seed set and budget for the 6/12-pass contrast above. Keep the
+fixed development split and reset schedule for ER. Record global Class-IL,
+per-pair acquisition, old/new accuracy, predicted-label counts and masked
+diagnostics at both terminal budgets. Use the joint result to check whether
+more training helps the base learner, and the paired ER difference to check
+transfer to the continual setting. Report both costs. If joint improves but
+old-task performance does not, investigate fixed-capacity coverage and
+cross-task competition separately before investing in learned triggers.
+The one-seed pilot is complete. The duration comparison has not started.

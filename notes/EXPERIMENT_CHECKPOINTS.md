@@ -122,3 +122,65 @@ target, plus the wake forward and one optimizer update. Keep both draw lengths,
 backwards, tensor bytes, runtime and peak memory in any future manifest.
 A shared-draw implementation is a separate adaptation. Predeclare its
 schedule and compare equal payloads and passes before spending GPU time.
+
+## Seed 72 • completed, 30 December 2026
+
+[CUDA manifest, streams, trajectories and endpoints](../artifacts/phase15_seed72/summary.json)
+SHA-256 `e7a579e0027140b14d63ae4f5b6c6e1448d8538f51f7ead9cbfd7e2a22ddcf8a`.
+Run 20:38:42–21:27:13 IST including process launch and guard polling.
+Runner time 2,902.681 s (48m 23s). Maximum sampled 50.16 °C, maximum
+allocated 556,911,616 bytes. No retries, AMP skips, probes or stop events.
+Five local terminal states, about 428 MiB combined. Per-arm seconds below
+sum the task timers. The joint columns split by label groups for comparison
+only. Joint had no old/new chronology.
+
+| Arm | Global % | First four % | Last pair % | Masked % | Wrong task / 2500 | Seconds |
+|---|---:|---:|---:|---:|---:|---:|
+| Joint |85.92|84.25|92.60|96.48|302|505.60|
+| ER 500 |45.32|35.55|84.40|79.32|1221|591.80|
+| ER 2000 |61.96|58.00|77.80|88.04|822|592.12|
+| Mixed 500 |52.92|42.60|94.20|85.00|1088|602.80|
+| Dedicated 500 |18.00|0.00|90.00|72.48|2000|602.63|
+
+All 25 evaluation records are retained. For joint the five blocks each
+evaluate all ten classes. For continual arms each evaluation includes all
+tasks encountered so far, still predicting across ten labels. No selection
+of peak accuracy. One paired seed only.
+
+- **Joint shortfall.** 85.92% is 4.08 pp below 90. The joint–ER500 gap
+  is 40.60 pp. Different access, LR resets and replay make this a diagnostic,
+  not an estimate of forgetting. Test training duration first.
+- **Memory flag passed.** ER2000 minus ER500 is +16.64 pp overall,
+  +22.45 on old tasks, −6.60 on the newest. In the final task both replayed
+  13,824 old images, covering 1,600 versus 400 unique source IDs.
+  Fourfold memory costs 6,160,000 versus 1,540,000 logical bytes for
+  uint8 pixels and int64 labels. Capacity and realized identities changed.
+  A fixed-capacity diversity experiment remains necessary.
+- **Dedicated flag failed.** Dedicated minus mixed is −34.92 pp overall,
+  −42.60 on old tasks and −4.20 on the newest. Both processed the same
+  transformed streams in 2,592 updates. Every dedicated prediction fell in
+  the newest pair. Task-masked accuracy of 72.48% shows residual within-pair
+  discrimination. It does not identify a recoverable global score. BN
+  statistics, features, current-label bias and parameter dynamics remain
+  entangled. Preserve this failure. No follow-up promotion of this recipe.
+
+### Verification after training
+
+The CPU audit returned PASS for seeds 972 and 72 including all five local
+states each. [Post-hoc CPU FP32 reload](../artifacts/phase15_seed72/cpu-verification.json)
+gave correct counts 2149, 1133, 1549, 1323 and 450 in table order.
+Joint differs from CUDA AMP by one correct image (2148 on CUDA). All
+continual totals agree. Equal totals do not prove per-image equality.
+CPU dedicated predictions comprise 1,059 class 8 and 1,441 class 9.
+Keep CUDA as the registered readout. CPU checks are evaluation only.
+
+```bash
+python -m experiments.audit_phase15 artifacts/phase15_seed72/summary.json --data-dir "$DATA"
+# If the trusted local states are present
+python -m experiments.verify_phase15_states --data-dir "$DATA" --archive "$OUT/pilot"
+```
+
+The summary embeds per-task hashes of IDs and delivered augmented tensors
+in each stream, LR sequences, slot digests, terminal model fingerprints
+and checkpoint SHA-256. They allow paired equality checks. No raw training
+images or weights are stored in the repository.
