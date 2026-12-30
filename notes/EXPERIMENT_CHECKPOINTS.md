@@ -453,3 +453,126 @@ there are four paired seeds, not 10,000 independent observations.
 
 **Advance only as a candidate duration budget.** Keep the pilot separate.
 See [cost and limitations](RESEARCH_ROADMAP.md#duration-cost-and-benefit).
+
+## Phase 17 window coverage
+
+31 December 2026 IST. [Registration and derivation](phase17-coverage.md)
+at 224db41, [runner](../experiments/phase17_coverage.py) and
+[offline verifier](../experiments/audit_phase17.py) at 4cd4e9b.
+The input sources and training-only split are pinned against Phase 16
+seed 77. SHA-256 values are also embedded in the records.
+
+| Record | SHA-256 |
+|---|---|
+| Registration | `bc96170bc4583d579e10876899b94f770499bb6ac21c17deaf0b6ca632a30212` |
+| Runner | `1bf10ba6837175ef3aff1fa7bf3d1824c4eb5b9837a5854d0d372cd89df1251f` |
+| Verifier | `cde4f7c0fa885f85680549a4c8f734d08bd8c2e525df85e212b7902920bced66` |
+| [Pilot summary](../artifacts/phase17_coverage/78/summary.json) | `3bcbaf20ef60dbba692bb5bc7474b0fde824bdf74116a6c1efbe231cb91a6002` |
+| [Pilot CPU audit](../artifacts/phase17_coverage/78/cpu.json) | `6769551c48756184499b32856533a37d8a6e8cd8e1dae1bd2310362e4bf561e3` |
+
+### Execution and accounting
+
+AC online and 163 GiB free. Idle RTX 3050 Laptop 4 GiB at 39.09 °C
+before seed 78, PyTorch 2.11.0+cu130, AMP. CPU regression suite passed
+before CUDA. [Smoke 978](../artifacts/phase17_coverage/smoke/summary.json)
+ran first at 01:23:10, 11.801 s internal. Each arm had 16 steps,
+2,048 wake and 256 replay images. [CPU smoke reload](../artifacts/phase17_coverage/smoke/cpu.json)
+matched correct and wrong-pair counts. No smoke decision.
+
+Seed 78 ran from 01:23:43 to launcher exit 01:43:40, 1,188.577 s
+internal. A monitoring connection dropped briefly. The same process
+continued under the local guard. No restart, skipped updates, nonfinite
+state or probes. Peak sampled temperature 50.06 °C and device use
+712 MiB. Both arms finished all five tasks with 500 slots, 276,480
+wake images and 55,296 replay images, 2,160 optimizer updates including
+1,728 with replay. No official test access. Local archive keys
+`phase17-coverage/{smoke,78}` retain manifests, arm reports and final
+replacement.pt and cycle.pt snapshots, about 172 MiB per run directory.
+
+| Arm | Sum of task timers (s) | Draw calls total (s) | Peak allocated CUDA bytes |
+|---|---:|---:|---:|
+| Replacement |592.496|0.10676|536,582,656|
+| Cycle |592.236|0.13734|539,466,240|
+
+Task timers include evaluation and audit bookkeeping before checkpoint
+writes. Cycle draws cost about 31 ms more across 432 calls. This single
+serial pair cannot establish a speed difference. Both use temporary
+128-entry output lists, labels and a 2,552-byte Python Random object.
+Cycles create RNGs sequentially per class plus one 50-index bytearray
+(113 bytes with overhead). These are shallow object sizes, not process
+RSS. No persistent permutation, added images, model scoring or backward
+passes. Both arms also collect temporary audit traces for one task.
+
+### Coverage and exposure
+
+Means per four-update window, 108 windows per replay task. U32 and U128
+count distinct IDs after the first 32 and full 128 old requests. Variance
+is the class mean of the population variance across 50 slots including
+zeros, then averaged over windows and equally over tasks. Gap is the
+maximum within-class count range in any window. Each cell lists
+replacement / cycle.
+
+| Task | U32 | U128 | Repeats | Variance | Gap |
+|---|---:|---:|---:|---:|---:|
+|2|27.75 / 32|73.07 / 100|54.93 / 28|1.20456 / 0.20160|7 / 1|
+|3|29.68 / 32|94.23 / 128|33.77 / 0|0.63984 / 0.23040|6 / 1|
+|4|30.63 / 32|104.81 / 128|23.19 / 0|0.41904 / 0.24453|5 / 1|
+|5|31.00 / 32|110.85 / 128|17.15 / 0|0.31135 / 0.21760|5 / 1|
+|All|29.76 / 32|95.74 / 121|32.26 / 7|0.64370 / 0.22353|7 / 1|
+
+Both arms reached 100, 200, 300 and 400 distinct residents by the end
+of the respective tasks. Replacement used 13,935 repeat requests within
+windows versus 3,024 for cycles. At task two 64 requests per class exceed
+50 residents, so 28 repeats per window are unavoidable. Counts across
+window resets need not be balanced. For example the two class gaps over
+the whole second task were 45 and 45 versus 24 and 21. Per-class values
+for every task are under each task's coverage.classes in the summary.
+
+### Endpoint and decision
+
+| Measure | Replacement | Cycle | Change |
+|---|---:|---:|---:|
+| Global Class-IL |44.48%|46.24%|+1.76 pp|
+| Earlier |35.25%|37.05%|+1.80 pp|
+| Newest |81.40%|83.00%|+1.60 pp|
+| Masked |81.68%|81.76%|+0.08 pp|
+| Wrong pair |1,259|1,220|−39|
+
+| Pair | Global % replacement / cycle | Correct count change | Masked change (pp) | Wrong-pair change |
+|---|---|---:|---:|---:|
+|0,1|28.4 / 31.0|+13|+1.2|−14|
+|2,3|23.2 / 25.8|+13|+2.6|−12|
+|4,5|35.4 / 36.6|+6|−2.0|+2|
+|6,7|54.0 / 54.8|+4|−1.2|−2|
+|8,9|81.4 / 83.0|+8|−0.2|−13|
+
+The manipulation passed. Global +44 correct cleared +25, earlier +36
+cleared zero, newest +8 cleared −5 and the first two +13 each cleared
+−10 each. **Flag fresh replication only.** One paired development seed.
+
+### Verification and reproduction
+
+Matched initialization, all five task hashes for ordered augmented wake,
+LR and admission history, and all four active replay-task hashes for
+labels and augmentation generator states. Replay ID and transformed
+replay hashes differed on all four. CPU reconstruction reproduced the
+ordered draw hashes, class metrics and slot hashes. A separate direct
+slot-index calculation checked all 2,160 class-window observations per
+arm and the count thresholds. Both final CPU reloads matched CUDA correct
+and cross-pair counts by pair. This does not verify bitwise predictions
+or regenerate CUDA crops. The runner restores the final checkpoint after
+perturbing the model. CPU checks verify the saved digest, fingerprint,
+finite momentum and slot digest. Corrupting the labels, admissions,
+crop RNG, replay-ID or LR digest separately in memory was rejected in
+five negative checks.
+
+Historical CLI below. Use only the verification lines on existing runs.
+DATA contains original CIFAR training batches. RUN is a trusted local
+archive. Public verification needs no checkpoint blobs.
+
+```bash
+python -m experiments.phase17_coverage --smoke --data-dir "$DATA" --out "$SMOKE"
+python -m experiments.phase17_coverage --seed 78 --data-dir "$DATA" --out "$RUN"
+CUDA_VISIBLE_DEVICES='' python -m experiments.audit_phase17 "$RUN/summary.json" --local "$RUN" --data-dir "$DATA"
+CUDA_VISIBLE_DEVICES='' python -m experiments.audit_phase17 artifacts/phase17_coverage/78/summary.json --data-dir "$DATA"
+```

@@ -6,7 +6,25 @@
 
 [Decision roadmap](notes/RESEARCH_ROADMAP.md) · [Checkpoint ledger and reproduction](notes/EXPERIMENT_CHECKPOINTS.md)
 
-## Current decision • ER500 duration replication complete (4/4)
+## Current decision • Phase 17 pilot complete
+
+[Registration and math](notes/phase17-coverage.md) ·
+[Seed 78 results](artifacts/phase17_coverage/78/summary.json) ·
+[State audit](artifacts/phase17_coverage/78/cpu.json) ·
+[Reproduction](notes/EXPERIMENT_CHECKPOINTS.md#phase-17-window-coverage)
+
+**The single development pair flagged fresh replication.** With six
+passes and 500 slots, shuffled within-class draws increased mean distinct
+images per 128 requests from 95.74 to 121.00. Global Class-IL rose from
+44.48% to 46.24% (+1.76 pp). All five global pair accuracies improved.
+Masked accuracy rose just 0.08 pp and fell on three individual pairs.
+Same image and update counts. One seed cannot establish superiority or
+a sleep mechanism. The >90% global continual target remains open.
+
+Next consider the [replication proposal](notes/RESEARCH_ROADMAP.md#phase-17-replication-proposal).
+No follow-up seed has run. Keep this pilot separate from Phase 16.
+
+## Phase 16 ER500 duration replication complete (4/4)
 
 [Protocol](notes/phase16-er-replication.md) ·
 [Four-seed audit](notes/EXPERIMENT_CHECKPOINTS.md#four-seed-decision) ·

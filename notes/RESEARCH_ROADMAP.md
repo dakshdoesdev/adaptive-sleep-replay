@@ -235,7 +235,7 @@ additional replay, additional wake training or the changed cosine horizon
 individually caused the improvement. Further duration escalation would
 spend more compute without isolating the earlier-pair problem.
 
-### Candidate for a later allocation
+### Phase 17 sampling question
 
 Can the six-pass budget reach more distinct stored examples per window?
 All four short arms already used every eligible old slot somewhere in
@@ -255,4 +255,28 @@ and 276,480 wake images. Track transient sampler bytes and time in both
 arms. Audit distinct IDs and repeat counts per window, global and earlier
 accuracy, all pair losses and newest accuracy. Freeze new paired seeds,
 decision criteria and failure rules before any trial. No combined duration,
-loss, sleep or projection change. This proposal has not been run.
+loss, sleep or projection change. The [pilot registration](phase17-coverage.md) fixed this comparison before training.
+
+## Phase 17 replication proposal
+
+The [pilot audit](EXPERIMENT_CHECKPOINTS.md#phase-17-window-coverage)
+shows a real change in exposure. Shuffled cycles removed 10,911 repeats
+within windows while preserving the replay count and label order.
+Of 2,500 decisions, 44 more were globally correct. Masked correct
+counts rose by two. The count correct within the true pair but defeated
+globally fell from 930 to 888. This is an exact difference of counts.
+It does not identify which examples changed or prove that exposure
+variance caused the gain. Sampling also changes within-batch correlations.
+
+Proposal only. Freeze four fresh paired seeds (candidate 79–82) before
+any replication, exclude 78, and alternate which arm runs first by
+canonical seed index. Keep the ER6 inputs, 500-slot admissions, two
+sampling rules, label slices, augmentations by position, exposure and
+checkpoint checks fixed. Verify the same coverage manipulation on each
+seed. Retain all endpoints and costs, including adverse masked changes.
+A possible resource-neutral follow-up criterion is mean global gain
+≥1 pp, mean earlier gain >0 and both positive in ≥3/4 pairs of runs,
+mean newest ≥−1 pp with no seed below −3 pp, and neither first nor second
+pair below −2 pp on average. Require all four audited pairs and register
+the exact rule before any new outcomes. Do not pool with duration, tune
+on the holdout or introduce a sleep phase. No follow-up was launched.

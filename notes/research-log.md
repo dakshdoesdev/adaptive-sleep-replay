@@ -524,3 +524,31 @@ more than the total earlier gain. Both earliest pairs declined on average.
 Retain twelve passes as a higher-cost comparator. The
 [cost review](RESEARCH_ROADMAP.md#duration-cost-and-benefit) explains
 why six passes remain the reference. No new training in this allocation.
+
+## Phase 17 • seed 78, 31 December 2026
+
+The existing class-balanced draw uses replacement within label. Registered
+[window coverage and exposure bounds](phase17-coverage.md) at 224db41
+and ran from 4cd4e9b. CPU tests before CUDA returned
+`Ran 42 tests in 14.433s`, `OK`. The command was
+
+```bash
+CUDA_VISIBLE_DEVICES='' python -m unittest experiments.test_phase17_coverage \
+  experiments.test_phase16_replication experiments.test_phase16_duration \
+  experiments.test_phase15_calibration experiments.test_phase10_training \
+  experiments.test_phase10_balance experiments.test_phase12_fixed_placement \
+  experiments.test_phase13_momentum experiments.test_phase14_distillation \
+  experiments.test_matched_placement experiments.test_memory_margin_math \
+  experiments.test_pair_competition experiments.test_group_offset_calibration
+```
+
+CUDA smoke 978 passed with both CPU state checks. Only the seed 78
+development pair followed. It took 19m49s internal. See the
+[checkpoint ledger](EXPERIMENT_CHECKPOINTS.md#phase-17-window-coverage)
+for verification, adverse effects and cost. With 55,296 old images per
+arm, cycles cut within-window repeats from 13,935 to 3,024. Draw calls
+took 0.137 s versus 0.107 s. Global +1.76 pp, earlier +1.80 and newest
++1.60. All five global pairs improved but masked changes were −2.0,
+−1.2 and −0.2 pp on the final three pairs. The pilot flagged
+[replication only](RESEARCH_ROADMAP.md#phase-17-replication-proposal).
+No further seed, sleep intervention, paid compute, Kaggle or test access.
