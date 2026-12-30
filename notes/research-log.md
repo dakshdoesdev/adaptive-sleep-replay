@@ -391,3 +391,45 @@ plain minus reference −2.6. Means across 54–56 are +3.20, +3.53
 and +0.33 respectively. Seed 57 remains unrun. The study is incomplete.
 Only one reference contrast is negative, so the registered requirement
 of three negative contrasts in four cannot be met. No change to the gate.
+
+### Phase 13A complete, 30 December 2026
+
+Seed 57 ran from a3dead0 via experiments.phase13_momentum --device cuda
+--seed 57, unchanged protocol. RTX 3050 Laptop, torch 2.11.0+cu130, AMP.
+19:55:53–20:34:33 IST, 2319.684 seconds wall. Highest sampled GPU
+temperature 49.66 °C, peak allocation 750549504 bytes. No AMP rejection,
+retry or model checkpoint. The temperature logger initially rejected decimal
+readings, corrected while the same process continued. One monitoring
+disconnect, no interruption of training. The frozen torchvision loader checks
+file integrity including test_batch MD5, but deserializes and scores only
+training-partition data. No test predictions, tuning or test labels used.
+
+| Seed 57 order | Overall % | Old % | Newest % | Masked newest % | Forgetting pp | Train s |
+|---|---:|---:|---:|---:|---:|---:|
+| Plain late |41.76|33.10|76.40|88.0|42.60|569.711|
+| Reference early |41.24|32.85|74.80|85.6|43.10|578.980|
+| Reference late |42.56|35.15|72.20|84.8|43.10|578.962|
+| Plain early |41.88|33.50|75.40|87.2|45.65|569.148|
+
+[Seed record](../artifacts/phase13a_seed57/seed.json) and
+[combined decision and source record digests](../artifacts/phase13a_seed57/complete.json).
+Each study.json is the partial CLI output for that invocation. The combined
+report uses all four records in canonical order. Recomputed final metrics,
+effects and matching flags from task records. All 504 checks passed across
+16 arms. Each arm had 2160 updates, 276480 wake examples and 55296 old
+examples in 432 mixed updates, no probes or skips. Matched initialization,
+ordered wake, raw replay, augmentation RNG boundaries, LR and memory size
+within seed. Only smoke hashed actual transformed batches.
+
+| Seed | Reference early/late newest % | Plain early/late % | d(.9) | d(0) | Interaction pp |
+|---|---|---|---:|---:|---:|
+|54|74.8 / 70.4|71.6 / 68.4|+4.4|+3.2|−1.2|
+|55|73.8 / 74.6|76.0 / 72.0|−0.8|+4.0|+4.8|
+|56|69.4 / 63.4|72.6 / 69.2|+6.0|+3.4|−2.6|
+|57|74.8 / 72.2|75.4 / 76.4|+2.6|−1.0|−3.6|
+|Mean|||+3.05|+2.40|−0.65|
+
+Reference penalty required ≤−2 pp and ≥3 negative signs, observed +3.05
+and one negative. Interaction required ≥+2 and ≥3 positive signs after
+reference replication, observed −0.65 and one positive. Neither passed.
+No retuning. Changing Nesterov and momentum together cannot isolate a cause.
