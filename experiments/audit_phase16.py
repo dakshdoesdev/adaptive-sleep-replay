@@ -21,7 +21,14 @@ def verify(report, data_dir, local=None):
             'protocol digest')
     require(report['sources'] == {f: digest((src/(f+'.py')).read_bytes())
                                   for f in (*SOURCES, 'phase16_duration')}, 'source digests')
-    args = config(report['smoke'])
+    staged = 'replication' in report
+    if staged:
+        from . import phase16_replication as rep
+        rep.check_origin(report)
+        args = rep.settings(report['short_config']['seed'])
+        require(report['partial_study'] and report['smoke'] == (args.seed == 974), 'staged scope')
+    else:
+        args = config(report['smoke'])
     require(report['short_config'] == vars(args), 'settings')
     ds = TrainingOnly(data_dir, train=True, download=False)
     labels = np.asarray(ds.targets)
@@ -29,8 +36,12 @@ def verify(report, data_dir, local=None):
     require(report['holdout'] == digest(json.dumps(held).encode()), 'holdout')
     plans = schedules(args, labels, train)
     arms = report['arms']
-    require(report['er_replay_prefix_equal'] == audit(arms, plans, args), 'replay flags')
-    if not report['smoke']:
+    check = rep.check_pair if staged else audit
+    require(report['er_replay_prefix_equal'] == check(arms, plans, args), 'replay flags')
+    if staged:
+        require('decision' not in report and (report['smoke'] or report['contrasts'] ==
+                rep.contrasts(arms)), 'staged decision')
+    elif not report['smoke']:
         require(report['decision'] == decision({k: a['tasks'][-1]['metrics'] for k,a in arms.items()}),
                 'decision')
     if local:
