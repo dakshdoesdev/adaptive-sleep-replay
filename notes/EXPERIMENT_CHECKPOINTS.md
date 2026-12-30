@@ -184,3 +184,44 @@ The summary embeds per-task hashes of IDs and delivered augmented tensors
 in each stream, LR sequences, slot digests, terminal model fingerprints
 and checkpoint SHA-256. They allow paired equality checks. No raw training
 images or weights are stored in the repository.
+
+## Seed 72 CPU-only mathematical audit • closed
+
+Design e04a6a5, [results and derivation](pair-competition.md). Trusted local
+terminal weights matched all five SHA-256 values. One low-priority CPU
+thread, CUDA hidden, 200 inference batches, 12,500 images processed, 113.537 s.
+No model updates. All five prior global correct counts reproduced. The
+[proposed intervention](memory-margin-proposal.md) is untrained.
+Five synthetic tests passed in 0.144 s.
+
+## Phase 16 duration • protocol and controls
+
+[Protocol](phase16-duration.md) frozen at eaff356, runner db9c6b6.
+SHA-256 for the protocol is
+`700e357bbbe861f57f5f68f2b0965410350468c35d82f2422ca0d88599d6c405`,
+and for the training module
+`eeb760ee9132258474838d2b74afde9e54430131d82f72628bfe6c9231e3a248`.
+Same training-only holdout digest as Phase 15. No other seeds or new hardware.
+The 25-test CPU suite passed in 14.428 s. [CUDA smoke 973](../artifacts/phase16_smoke973.json)
+took 31.853 s with peak allocation 541,825,536 bytes, 16 updates per
+short arm and 32 per long arm, zero skips. Every smoke boundary was
+restored. CPU verification of the six retained states passed source, state
+and stream checks. On 48 smoke examples, CPU FP32 versus CUDA AMP correct
+counts were joint6 12/16 and joint12 18/17. The joint12 midpoint gave 9/15.
+ER counts agreed. Smoke is a mechanics check only. CPU predictions need
+not be bit-identical to CUDA. Archive the original AMP endpoints.
+
+The historical training entry point is
+`python -m experiments.phase16_duration --data-dir "$DATA" --out "$OUT"`
+with --smoke only for mechanics. Use fresh output directories and an external
+AC, temperature and time guard. The long arms keep a second file at the
+equal-update boundary by hard link before later atomic replacements.
+State includes model, optimizer, scaler, RNG and reservoir state. For a
+mid-task continuation, reconstruct the unique wake IDs already seen from
+the prefix of the fixed schedule. No automatic continuation. Audit with
+`python -m experiments.audit_phase16 "$OUT/summary.json" --data-dir "$DATA" --local "$OUT"`.
+Omit --local to check public records without weights. The CPU verifier
+reconstructs ID schedules, learning-rate sequences, reservoir digests and
+draw coverage, checks paired transformed wake prefix hashes and endpoint
+counts, and optionally reloads the trusted terminal and midpoint states.
+It cannot recreate historical CUDA augmented tensor bytes from a digest.

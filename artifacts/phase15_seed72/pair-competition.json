@@ -1,0 +1,78 @@
+{
+  "seed": 72,
+  "precision": "CPU FP32, FP64 reductions",
+  "torch": "2.11.0+cu130",
+  "summary_sha256": "e7a579e0027140b14d63ae4f5b6c6e1448d8538f51f7ead9cbfd7e2a22ddcf8a",
+  "arms": {
+    "joint": {
+      "n": 2500,
+      "correct": 2149,
+      "masked": 2412,
+      "cross": 301,
+      "masked_rescues": 263,
+      "both_wrong_cross": 38,
+      "conflicts": 132,
+      "static_upper_pct": 91.2,
+      "global_ce": 0.40715235119457605,
+      "within_ce": 0.08722660691446356,
+      "group_ce": 0.31992574428011256,
+      "residual": 1.851481885558129e-15
+    },
+    "er500": {
+      "n": 2500,
+      "correct": 1133,
+      "masked": 1983,
+      "cross": 1221,
+      "masked_rescues": 850,
+      "both_wrong_cross": 371,
+      "conflicts": 395,
+      "static_upper_pct": 63.52,
+      "global_ce": 3.131958203439603,
+      "within_ce": 0.8475804614568495,
+      "group_ce": 2.284377741982753,
+      "residual": 3.552713678800501e-15
+    },
+    "er2000": {
+      "n": 2500,
+      "correct": 1549,
+      "masked": 2202,
+      "cross": 822,
+      "masked_rescues": 653,
+      "both_wrong_cross": 169,
+      "conflicts": 329,
+      "static_upper_pct": 74.92,
+      "global_ce": 1.1270591023515335,
+      "within_ce": 0.28397554667304703,
+      "group_ce": 0.8430835556784867,
+      "residual": 1.7763568394002505e-15
+    },
+    "mixed": {
+      "n": 2500,
+      "correct": 1323,
+      "masked": 2125,
+      "cross": 1087,
+      "masked_rescues": 802,
+      "both_wrong_cross": 285,
+      "conflicts": 330,
+      "static_upper_pct": 71.8,
+      "global_ce": 1.634051917458817,
+      "within_ce": 0.34627094648138496,
+      "group_ce": 1.2877809709774322,
+      "residual": 1.7763568394002505e-15
+    },
+    "dedicated": {
+      "n": 2500,
+      "correct": 450,
+      "masked": 1812,
+      "cross": 2000,
+      "masked_rescues": 1362,
+      "both_wrong_cross": 638,
+      "conflicts": 627,
+      "static_upper_pct": 47.4,
+      "global_ce": 3.1670836816703574,
+      "within_ce": 0.5465599494691092,
+      "group_ce": 2.6205237322012485,
+      "residual": 1.7763568394002505e-15
+    }
+  }
+}

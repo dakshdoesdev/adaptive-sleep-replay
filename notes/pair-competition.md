@@ -70,3 +70,43 @@ detect longer contradictory cycles. Recompute conflicts from frozen logits,
 never treat the witness as a training signal. Record both CE terms, global
 and masked counts, cross-pair counts, recoverable-under-mask counts,
 disjoint conflict counts and the resulting upper bound per arm.
+
+## Observed certificate • archived CPU logits only
+
+[Aggregate record](../artifacts/phase15_seed72/pair-competition.json) from
+[code](../experiments/pair_competition.py). Scope specified at e04a6a5
+after the original endpoint results. All previous CPU global counts matched.
+Wall time 113.537 s at low priority with CUDA hidden. No parameter fitting.
+
+| Arm | Global correct | Masked correct | All cross errors | Mask rescues | Disjoint conflicts | Static offset upper % |
+|---|---:|---:|---:|---:|---:|---:|
+| Joint |2149|2412|301|263|132|91.20|
+| ER500 |1133|1983|1221|850|395|63.52|
+| ER2000 |1549|2202|822|653|329|74.92|
+| Mixed |1323|2125|1087|802|330|71.80|
+| Dedicated |450|1812|2000|1362|627|47.40|
+
+| Mean loss in nats | Within pair | Group mass | Global |
+|---|---:|---:|---:|
+| Joint |0.0872|0.3199|0.4072|
+| ER500 |0.8476|2.2844|3.1320|
+| ER2000 |0.2840|0.8431|1.1271|
+| Mixed |0.3463|1.2878|1.6341|
+| Dedicated |0.5466|2.6205|3.1671|
+
+Maximum per-example identity residual below 4e−15. Example: of 2,000
+cross-pair errors for dedicated, 638 also fail within the true pair.
+The remaining 1,362 explain the entire 54.48 pp masked advantage. Among
+1,812 masked-correct examples, disjoint contradictions force at least 627
+errors with static pair shifts. Thus at most 1,185/2,500 can be correct.
+These are **upper bounds**, not calibrated scores. The static bound does
+not cover arbitrary per-class biases, different group slopes, feature
+updates or nonlinear routing. CPU mixed has one fewer cross error than
+CUDA despite equal correct counts. Keep the two readouts separate.
+
+Reproduce with the original trusted local Phase 15 states:
+
+```bash
+CUDA_VISIBLE_DEVICES='' python -m experiments.pair_competition --archive "$PILOT" --data-dir "$DATA"
+python -m unittest experiments.test_pair_competition
+```

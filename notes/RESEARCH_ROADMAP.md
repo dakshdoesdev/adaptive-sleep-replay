@@ -143,3 +143,24 @@ transfer to the continual setting. Report both costs. If joint improves but
 old-task performance does not, investigate fixed-capacity coverage and
 cross-task competition separately before investing in learned triggers.
 The one-seed pilot is complete. The duration comparison has not started.
+
+## Mathematics and follow-up controls
+
+The [frozen-logit analysis](pair-competition.md) separates conditional
+within-pair CE from negative log probability mass of the true pair.
+Its deterministic error identity and disjoint contradiction certificate
+bound what bias correction could repair. In the seed 72 dedicated model
+the CPU static-offset ceiling is 47.40%, tighter than the 72.48% masked
+ceiling. For mixed these are 71.80% and 85.00%, and for ER2000 they are
+74.92% and 88.08% on CPU (88.04% masked under registered CUDA). These
+are bounds on the particular frozen predictions, not general architecture
+limits. Do not infer that adjusting group biases attains either ceiling.
+
+The [memory constraint proposal](memory-margin-proposal.md) contrasts the
+group-mass gradient with ordinary memory CE under the same head projection.
+It includes Kim et al., BiC, ER-ACE, SS-IL, GEM, A-GEM and gradient-balancing
+prior art, a local remainder bound, sham computation, tensor and gradient
+budgets and failure rules. Five synthetic CPU checks cover the identities
+and constrained step. No adaptive parameter has been fitted to the holdout.
+This proposal has no empirical efficacy evidence. It remains separate
+from the [registered duration comparison](phase16-duration.md).
