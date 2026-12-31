@@ -6,26 +6,19 @@
 
 [Decision roadmap](notes/RESEARCH_ROADMAP.md) · [Checkpoint ledger and reproduction](notes/EXPERIMENT_CHECKPOINTS.md)
 
-## Current decision • Phase 19 pending (1/4)
+## Current decision • Phase 19 pending (2/4)
 
 [Registration](notes/phase19-registration.md) ·
-[Seed 87 checkpoint audit](notes/EXPERIMENT_CHECKPOINTS.md#phase-19-seed-87) ·
-[Raw development results](artifacts/phase19_logits/87/summary.json) ·
-[Pending decision](artifacts/phase19_logits/partial_87.json)
+[Checkpoint ledger](notes/EXPERIMENT_CHECKPOINTS.md#phase-19-seed-88) ·
+[Paired decision](artifacts/phase19_logits/partial_87_88.json)
 
-**Keep ordinary ER6 as reference.** Seed 87 tested a shared-batch
-DER++ adaptation at matched cost. Global Class-IL changed from 41.92%
-to 42.24% (+0.32 pp). The gain of 84 correct earlier examples came
-with a loss of 76 on the newest pair. Earlier accuracy rose 4.20 pp,
-newest fell 15.20 pp and masked fell 3.56 pp.
-
-All four registered stability and transfer contrasts had favorable
-signs on this pair. Fewer earlier images were sent to the newest
-pair, but confusion among earlier pairs rose. The historical targets
-were often wrong at first presentation. A single seed cannot decide
-the four-seed gate. No change to the recipe or thresholds. The next
-registered order is 88 DA, followed by 89 AD and 90 DA in later
-allocations. No further training in the first allocation.
+**Two paired development seeds. Keep ordinary ER6.** Historical-logit
+replay gained 0.32 pp on 87 and lost 20.24 pp on 88. Its mean difference
+was −9.96 pp globally and −42.30 pp on the newest task. All four
+diagnostic advantages had favorable signs on both seeds, while masked
+accuracy declined on both. These observations do not determine the
+four-seed gate. Continue only the planned order 89 AD then 90 DA after
+separate preflights.
 
 ## Phase 18 closed (4/4)
 

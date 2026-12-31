@@ -384,3 +384,11 @@ metrics. Retain absolute acquisition and final margins alongside changes.
 Do not alter the target rule. Complete the remaining registered order
 in future allocations before applying any four-seed decision. Keep
 ordinary ER6 as reference. No conclusion about sleep follows.
+
+### After seed 88
+
+All four directional diagnostics favored D on both seeds, including
+fewer earlier→newest errors. On 88, D sent 430 of 500 newest images to
+earlier pairs. The masked decrease and frequent wrong historical targets
+deserve attention alongside margin drift. Keep the protocol fixed and
+defer any decision to the complete sample.

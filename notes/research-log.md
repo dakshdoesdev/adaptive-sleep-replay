@@ -675,3 +675,14 @@ change was +0.32 pp, earlier +4.20, newest −15.20 and masked −3.56.
 Keep all adverse effects. The [partial decision](../artifacts/phase19_logits/partial_87.json)
 is pending. Do not promote from one seed. No additional seed, official
 test access, paid compute or remote GPU job.
+
+## Phase 19 • seed 88, 31 December 2026 IST
+
+Verified the unchanged registration and source. The 59 CPU tests
+passed in 14.346 s. Ran 88 DA in 1,193.980 s internal. D scored 25.00%
+versus A 45.24%. Newest accuracy fell 69.40 pp. The gate is pending at
+two pairs. CPU count differences are disclosed, CUDA results retained.
+Preserve the full registered order and publish this pair before 89.
+
+[CUDA, CPU, costs and paired uncertainty](EXPERIMENT_CHECKPOINTS.md#phase-19-seed-88) ·
+[Decision](../artifacts/phase19_logits/partial_87_88.json)

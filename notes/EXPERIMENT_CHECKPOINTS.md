@@ -1522,3 +1522,88 @@ CUDA_VISIBLE_DEVICES='' python -m experiments.phase19_logits --data-dir "$DATA" 
 ```
 
 Remaining orders are 88 DA, 89 AD and 90 DA in later allocations.
+
+## Phase 19 seed 88
+
+[CUDA summary](../artifacts/phase19_logits/88/summary.json) · [CPU audit](../artifacts/phase19_logits/88/cpu.json) ·
+[Paired results through 88](../artifacts/phase19_logits/partial_87_88.json)
+
+31 December 2026 IST, 07:34:10 start, order DA, 1193.980 s
+internal. Sampled peak 49.78 °C and 712 MiB over 230 readings.
+Local archive `phase19-logits/88` retains both final model and target
+files, manifest, per-arm records, summary and CPU audit. CUDA governs.
+CPU FP32 differences in counts (CPU minus CUDA, one-based pair numbers)
+were D pair 1 correct -1, D pair 3 correct +1, D pair 2 cross +1, D pair 3 cross -1, A pair 3 correct -1, A pair 3 cross +1. All unlisted counts matched.
+
+| Terminal outcome | ER6 A | Historical D | D−A |
+|---|---:|---:|---:|
+|Global %|45.24|25.00|-20.24|
+|Earlier %|36.40|28.45|-7.95|
+|Newest %|80.60|11.20|-69.40|
+|Masked %|80.92|65.16|-15.76|
+|Earlier→newest|599|63|-536|
+|Newest→earlier|48|430|+382|
+|Earlier→other earlier|584|1164|+580|
+|Wrong pair|1231|1657|+426|
+|Centered squared distance|1301.9203|242.3601|-1059.5602|
+|Raw MSE|130.1989|24.2378|-105.9611|
+|Incorrect targets, fraction|0.5525|0.7625|+0.2100|
+
+| Pair order 1–5 | Global % | Masked % | Wrong-pair counts |
+|---|---|---|---|
+|A|30.4, 26.2, 39.2, 49.8, 80.6|85.2, 67.8, 75.8, 86.8, 89.0|345, 331, 262, 245, 48|
+|D|65.0, 35.6, 12.6, 0.6, 11.2|74.6, 61.4, 63.2, 58.8, 67.8|71, 242, 419, 495, 430|
+
+| Margin | A acquisition → final | D acquisition → final | Change difference D−A |
+|---|---|---|---:|
+|resident newest|21.2798 → 7.2471|11.4985 → 5.8650|+8.3993|
+|resident within|3.2718 → 14.4516|1.7312 → 1.1088|-11.8022|
+|dev newest|19.9012 → -0.2996|10.3462 → 3.9069|+13.7614|
+|dev within|3.1327 → 5.9453|1.6688 → 0.5612|-3.9203|
+
+| Arm | Arm s | Loop s | Target handling s | Resident s | Dev s | CUDA peak bytes | Train MSE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+|A|594.784|588.397|1.376|0.489|4.258|539,473,408|194.2993|
+|D|595.508|588.925|1.231|0.491|4.309|536,589,824|55.5910|
+
+### Paired estimates through 88
+
+A positive value favors D for the four registered diagnostic advantages.
+Distance and error reductions use A−D. Margin changes and accuracy use
+D−A. Intervals are descriptive 95% t intervals across 2 paired seeds,
+with 1 degree of freedom. The same split is shared throughout.
+
+| Outcome | Values in seed order | Mean | Positive | 95% interval |
+|---|---|---:|---:|---|
+|Centered distance reduction|+492.187, +1059.560|+775.8734|2/2|[-2828.709, +4380.456]|
+|Resident newest margin change|+8.581, +8.399|+8.4900|2/2|[+7.337, +9.643]|
+|Dev newest margin change|+10.948, +13.761|+12.3545|2/2|[-5.522, +30.231]|
+|Earlier→newest reduction|+414.000, +536.000|+475|2/2|[-300.078, +1250.078]|
+|Global pp|+0.320, -20.240|-9.9600|1/2|[-140.580, +120.660]|
+|Earlier pp|+4.200, -7.950|-1.8750|1/2|[-79.065, +75.315]|
+|Newest pp|-15.200, -69.400|-42.3000|0/2|[-386.638, +302.038]|
+|Masked pp|-3.560, -15.760|-9.6600|0/2|[-87.168, +67.848]|
+
+The continuation started at 07:33:34. All frozen files matched
+7772bf9. The same suite returned `Ran 59 tests in 14.346s` and `OK`.
+Seed 87's partial reproduced byte for byte. At 59b5f8e we verified AC,
+an idle RTX 3050 Laptop at 39.12 °C and 4 MiB, 160 GiB free, no prior 88
+or competing job and 5,064 s to cutoff against 1,732 s required.
+Launcher exit 07:54:13. CPU verification took 31.524 s.
+
+Both arms matched the [seed 87 budget and accounting](#phase-19-seed-87)
+including 2,160 updates, 276,480 wake, 55,296 old, 1,728 MSE batches,
+7,500 dev and 800 resident evaluations per arm. Each used 500 slots
+and 1,560,000 logical bytes. No skips or guard violations. Matched initial
+state, hashes, rate sequence, augmentations and admissions. Independent
+reconstruction from the wake plan confirmed every reservoir transition
+hash, first occurrence, ordered replay and target stream, BN counts,
+snapshot bytes and endpoint differences. Model and target reloads passed.
+The frozen summary and paired intervals reproduced. With two seeds the
+t intervals can exceed the possible range of accuracy differences.
+
+All four diagnostic advantages were positive again. D ended with a
+lower resident newest margin than A despite less erosion. D's incorrect
+targets reached 305/400. Pair four fell to 0.60% globally. The combined
+earlier→other earlier and newest→earlier errors rose by 962 while
+earlier→newest fell by 536. No promotion or four-seed decision.
