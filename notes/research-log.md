@@ -633,3 +633,24 @@ seeds. It beat A globally only on 85 and B only on 83. The registered
 three-win counts cannot be reached. No promotion, no method change.
 Leave 86 CBA for the next allocation. No official test or additional
 training, Kaggle access or paid compute.
+
+## Phase 18 closure • 31 December 2026 IST
+
+Recovered the original seeds 84 and 85 without training. Recomputed
+the three-seed partial and verified remote e1afe0e before the last run.
+The CPU suite returned `Ran 51 tests in 14.463s` and `OK`. Seed 86
+ran CBA from 06:23:28 to 06:53:39 on the idle-at-launch RTX 3050 Laptop.
+Internal duration 1,801.641 s, sampled peak 49.62 °C and 712 MiB.
+No skips or guard violations. See the [ledger](EXPERIMENT_CHECKPOINTS.md#phase-18-closure)
+for complete execution, hashes, counters and CPU differences. Seed 86
+CUDA global results were C 43.44%, B 42.08%, A 42.80%. The CPU reload of
+A had one fewer correct and one more wrong-pair error on pair three.
+
+The [decision](../artifacts/phase18_head/complete.json) reproduced
+exactly. The [independent contrasts](../artifacts/phase18_head/intervals_83_86.json)
+agreed on every gate condition. C improved frozen-feature group loss
+on all four seeds against both alternatives, but its global changes
+were only +0.02 pp vs A and +0.45 pp vs B with two wins each. Earlier
+group loss increased on average in both comparisons. Stop this variant.
+Retain ordinary ER6. Documented one [follow-up](replay-logit-persistence-proposal.md)
+without running it. No other training or official test access.

@@ -313,9 +313,11 @@ to transfer to terminal global accuracy. Require both tests to advance.
 The design preceded any projection training. The subsequent registration
 and first result are recorded below.
 
-## Phase 18 • matched head projections in progress
+## Phase 18 • matched head projections
 
 [Locked procedure](phase18-registration.md) · [First triplet](EXPERIMENT_CHECKPOINTS.md#phase-18-head-comparison)
+
+### First allocation
 
 The seed 83 local calculation and the terminal readout answer different
 questions. On the ordinary trajectory, using the same features, optimizer
@@ -344,3 +346,21 @@ C beat A in global accuracy despite higher earlier group loss. Neither
 group loss nor the local candidate ranking alone identifies a useful
 training intervention. The required positive counts are unreachable.
 Preserve 86 CBA to complete the planned record after fresh preflight.
+
+### Phase 18 closed after seed 86
+
+[Complete audit](EXPERIMENT_CHECKPOINTS.md#phase-18-closure). The fourth
+triplet favored C globally over both controls. The complete result still
+failed both persistence comparisons. C gained 0.02 pp over A and 0.45
+over B with 2/4 positive seeds each. Final earlier group loss increased
+against both alternatives despite a consistently favorable local sign.
+Keep ordinary ER6. Do not modify the projection or extend the sequence.
+
+**Next question.** C and A averaged the same number of wrong-pair errors,
+yet C sent more earlier examples to the newest pair on every seed.
+Local within-pair loss also increased. Can a historical target applied
+through the whole network preserve earlier margins through later tasks?
+The [matched replay proposal](replay-logit-persistence-proposal.md)
+distinguishes stability on replayed images from transfer to unseen
+examples under equal forward, update and storage budgets. It is a design
+for a stronger ordinary baseline. No new seed is authorized by this note.

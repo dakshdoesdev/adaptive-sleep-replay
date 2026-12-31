@@ -6,24 +6,30 @@
 
 [Decision roadmap](notes/RESEARCH_ROADMAP.md) · [Checkpoint ledger and reproduction](notes/EXPERIMENT_CHECKPOINTS.md)
 
-## Current decision • Phase 18 incomplete (3/4)
+## Current decision • Phase 18 closed (4/4)
 
 [Registration](notes/phase18-registration.md) ·
-[Checkpoint audit](notes/EXPERIMENT_CHECKPOINTS.md#phase-18-second-allocation) ·
-[Three triplets](artifacts/phase18_head/partial_83_85.json) ·
-[Seed-level intervals](artifacts/phase18_head/intervals_83_85.json)
+[Checkpoint audit](notes/EXPERIMENT_CHECKPOINTS.md#phase-18-closure) ·
+[Complete decision](artifacts/phase18_head/complete.json) ·
+[Paired intervals](artifacts/phase18_head/intervals_83_86.json)
 
-On seeds 83–85, C (group-mass projection) reduced mean local group loss
-on the sham trajectory on every seed versus both A (ordinary ER6 with
-sham calculations) and B (full CE projection). That result did not carry
-consistently to terminal global Class-IL. Mean C−A was −0.187 pp and
-C−B +0.147 pp. C lost masked accuracy versus both controls on all three
-seeds. Earlier group loss rose versus both on seed 85.
+**Stop the group-mass head projection. Keep ordinary replacement ER6
+(sham A) as reference.** Across the four registered development seeds
+83–86, mean ten-way Class-IL accuracy was 44.88% for A, 44.45% for
+full-CE projection B and 44.90% for group-mass projection C. C gained
+0.02 pp over A (descriptive 95% paired interval −1.64 to +1.68) and
+0.45 pp over B (−1.72 to +2.62). Both missed +1 pp and both had
+two positive seeds against a required three.
 
-**No advancement.** C won globally once against each comparator. Neither
-required three-win count can now be reached. Preserve the final registered
-triplet 86 CBA for the next allocation and complete the decision then.
-Do not extend the sequence, pool with prior experiments or change the gate.
+C reduced local group loss on A's frozen features against both alternatives
+on every seed. Earlier group loss at the end increased by 0.03098 and
+0.02273 nats respectively. Both earlier and newest accuracy floors passed.
+The intervention failed the registered persistence test. The four triplets
+do not establish a cause or a benefit from dedicated consolidation.
+
+The [next proposal](notes/replay-logit-persistence-proposal.md) tests a
+matched DER++ adaptation. No registration or training yet. The >90% global
+continual goal remains open. The 90.28% joint reference has offline access.
 
 ## Phase 17 closed (4/4)
 
