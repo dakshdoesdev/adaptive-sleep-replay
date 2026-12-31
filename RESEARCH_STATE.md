@@ -6,7 +6,28 @@
 
 [Decision roadmap](notes/RESEARCH_ROADMAP.md) · [Checkpoint ledger and reproduction](notes/EXPERIMENT_CHECKPOINTS.md)
 
-## Current decision • Phase 18 closed (4/4)
+## Current decision • Phase 19 pending (1/4)
+
+[Registration](notes/phase19-registration.md) ·
+[Seed 87 checkpoint audit](notes/EXPERIMENT_CHECKPOINTS.md#phase-19-seed-87) ·
+[Raw development results](artifacts/phase19_logits/87/summary.json) ·
+[Pending decision](artifacts/phase19_logits/partial_87.json)
+
+**Keep ordinary ER6 as reference.** Seed 87 tested a shared-batch
+DER++ adaptation at matched cost. Global Class-IL changed from 41.92%
+to 42.24% (+0.32 pp). The gain of 84 correct earlier examples came
+with a loss of 76 on the newest pair. Earlier accuracy rose 4.20 pp,
+newest fell 15.20 pp and masked fell 3.56 pp.
+
+All four registered stability and transfer contrasts had favorable
+signs on this pair. Fewer earlier images were sent to the newest
+pair, but confusion among earlier pairs rose. The historical targets
+were often wrong at first presentation. A single seed cannot decide
+the four-seed gate. No change to the recipe or thresholds. The next
+registered order is 88 DA, followed by 89 AD and 90 DA in later
+allocations. No further training in the first allocation.
+
+## Phase 18 closed (4/4)
 
 [Registration](notes/phase18-registration.md) ·
 [Checkpoint audit](notes/EXPERIMENT_CHECKPOINTS.md#phase-18-closure) ·
@@ -27,9 +48,8 @@ on every seed. Earlier group loss at the end increased by 0.03098 and
 The intervention failed the registered persistence test. The four triplets
 do not establish a cause or a benefit from dedicated consolidation.
 
-The [next proposal](notes/replay-logit-persistence-proposal.md) tests a
-matched DER++ adaptation. No registration or training yet. The >90% global
-continual goal remains open. The 90.28% joint reference has offline access.
+The [follow-up proposal](notes/replay-logit-persistence-proposal.md)
+led to Phase 19. The >90% global continual goal remains open. The 90.28% joint reference has offline access.
 
 ## Phase 17 closed (4/4)
 

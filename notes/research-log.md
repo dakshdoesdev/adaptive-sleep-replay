@@ -654,3 +654,24 @@ were only +0.02 pp vs A and +0.45 pp vs B with two wins each. Earlier
 group loss increased on average in both comparisons. Stop this variant.
 Retain ordinary ER6. Documented one [follow-up](replay-logit-persistence-proposal.md)
 without running it. No other training or official test access.
+
+## Phase 19 • registration, smoke and seed 87, 31 December 2026 IST
+
+Registered 87 AD, 88 DA, 89 AD and 90 DA at 7772bf9. Verified the
+research branch at 716d896 including [CUDA smoke 987](EXPERIMENT_CHECKPOINTS.md#phase-19-mechanics)
+before the first full pair. CPU regression returned `Ran 59 tests in
+14.466s` and `OK`. The matched shared-batch DER++ adaptation retains
+the class-balanced ER6 objective and adds a 0.2 old-logit penalty
+inside the old loss. The control computes the same graph at zero weight.
+
+[Seed 87](EXPERIMENT_CHECKPOINTS.md#phase-19-seed-87) ran AD only,
+07:08:43–07:28:46 IST. Internal time 1,194.225 s. Peak sampled 49.78 °C
+and 712 MiB. Zero skips. Model and target reloads passed. Independent
+reservoir, target, count and endpoint calculations agreed. The CPU and
+CUDA terminal correct and wrong-pair counts matched for both arms.
+
+All four stability and transfer signs were favorable. The global
+change was +0.32 pp, earlier +4.20, newest −15.20 and masked −3.56.
+Keep all adverse effects. The [partial decision](../artifacts/phase19_logits/partial_87.json)
+is pending. Do not promote from one seed. No additional seed, official
+test access, paid compute or remote GPU job.

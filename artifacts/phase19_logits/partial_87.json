@@ -1,0 +1,42 @@
+{
+  "registered": [
+    87,
+    88,
+    89,
+    90
+  ],
+  "complete": false,
+  "rows": [
+    {
+      "seed": 87,
+      "sha256": "0fc52839124624ab42096fbdcfc0a8ad34dbbfb4770e3ef4edab97f0c0d3721c",
+      "cpu_sha256": "6d7631cc5ac6d62462fd9312380f52e51759712f1bc9ad1c346697059f861282",
+      "delta": {
+        "distance_reduction": 492.1866128317655,
+        "resident_margin": 8.580730419158936,
+        "dev_margin": 10.947638348758218,
+        "error_reduction": 414,
+        "resident_within": -12.133013913631439,
+        "dev_within": -4.277314051151276,
+        "raw_mse": -49.22055085336824,
+        "target_wrong": 0.11499999999999999,
+        "new_to_old": 77,
+        "old_to_other_old": 254,
+        "cross_task_errors": -83,
+        "global_pct": 0.32,
+        "old_pct": 4.2,
+        "newest_pct": -15.2,
+        "masked_pct": -3.56,
+        "pairs": [
+          14.4,
+          4.4,
+          3.4,
+          -5.4,
+          -15.2
+        ]
+      }
+    }
+  ],
+  "status": "pending",
+  "advance": false
+}

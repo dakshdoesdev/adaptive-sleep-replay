@@ -1355,3 +1355,170 @@ s per update, slower than measured ER6, gives 1,732 s rounded up for
 that budget, AC, a fresh idle GPU and a new output directory before
 launch. Historical smoke command used `python -m experiments.phase19_logits
 --data-dir "$DATA" run --smoke --out "$SMOKE"`. Do not repeat.
+
+## Phase 19 seed 87
+
+**One of four paired development seeds. Decision pending.** First full
+run at the verified remote commit 716d896, including the source and
+[registration](phase19-registration.md) at 7772bf9. [Smoke and
+provenance](#phase-19-mechanics) above. A is class-balanced replacement
+ER6 with zero-weight historical loss. D is the shared-batch DER++
+adaptation with λ=0.2. Both compute the full graph. This study compares
+ordinary replay objectives. No dedicated consolidation is involved.
+
+| Record | SHA-256 |
+|---|---|
+|[Original CUDA summary](../artifacts/phase19_logits/87/summary.json)|`0fc52839124624ab42096fbdcfc0a8ad34dbbfb4770e3ef4edab97f0c0d3721c`|
+|[CPU reload](../artifacts/phase19_logits/87/cpu.json)|`6d7631cc5ac6d62462fd9312380f52e51759712f1bc9ad1c346697059f861282`|
+|[Partial decision](../artifacts/phase19_logits/partial_87.json)|`b87c03d795c632080e71cf725eae0b7a1909c7ca4e4a8642933db838ecf44bf3`|
+
+### Execution and audit
+
+31 December 2026 IST. Preflight confirmed a clean detached checkout
+matching the remote, matching smoke source digests, no prior 87 output,
+no competing job, AC online, 160 GiB free and an idle RTX 3050 Laptop
+at 37.28 °C and 4 MiB. At launch 4,715 s remained to cutoff versus
+1,732 s required. AD ran 07:08:43–07:28:46. Internal time 1,194.225 s.
+Peak across 230 device samples was 49.78 °C and 712 MiB. No safety stop,
+other training, official test access, Kaggle or paid compute.
+
+Each arm used 2,160 training forwards, backwards and optimizer updates.
+Every BN counter matched. There were 276,480 wake and 55,296 replay
+presentations, 1,728 MSE evaluations over 552,960 scalar residuals,
+zero AMP skips, 60 development forwards over 7,500 images and eight
+resident forwards over 800 images. Training, replay and held IDs were
+checked for the prescribed membership. Initialization, ordered wake
+and replay IDs, labels, transformed tensors, replay crop RNG, rates,
+reservoir transitions, resident positions and first occurrence
+positions matched. Task one target bytes matched before the objectives
+diverged. Later targets are arm-specific.
+
+The runner restored both final states and target files. The offline CPU
+check took 31.574 s and matched **all** CUDA correct and wrong-pair counts.
+A separate audit used the pinned wake plan and reimplemented class-wise
+reservoir sampling and window draws. It verified every first position,
+admission hash, delivered target stream, ID and label stream, final
+slot and checkpoint digest, exact FP16-to-FP32 target representation,
+BN counters, all 400 stable earlier IDs and zero overlap with the
+development partition. It reconstructed target error counts from saved
+vectors, terminal confusion from histograms, and all paired differences
+from task-level data. Scalar readouts cannot regenerate individual
+past logits or independently replay earlier GPU forwards. No such
+reconstruction is claimed.
+
+### Terminal accuracy and confusion
+
+| Readout | A | D | D−A |
+|---|---:|---:|---:|
+| Global Class-IL % |41.92|42.24|+0.32 pp|
+| Earlier % |32.35|36.55|+4.20 pp|
+| Newest % |80.20|65.00|−15.20 pp|
+| Masked % |81.72|78.16|−3.56 pp|
+| Earlier→newest |723|309|−414|
+| Newest→earlier |43|120|+77|
+| Earlier→different earlier |560|814|+254|
+| All wrong-pair errors |1,326|1,243|−83|
+| Wrong class inside the correct predicted pair |126|201|+75|
+
+D got 84 more earlier images right and 76 fewer newest images right.
+The net difference was eight of 2,500. The 414 fewer earlier→newest
+errors alone substantially overstate the global change. The within-pair
+error row above conditions on predicting the correct pair and differs
+from the oracle-masked readout, which covers all images.
+
+| True pair | A global % | D global % | Change pp | A masked % | D masked % |
+|---|---:|---:|---:|---:|---:|
+|0–1|28.0|42.4|+14.4|85.8|82.6|
+|2–3|21.4|25.8|+4.4|72.8|65.4|
+|4–5|29.0|32.4|+3.4|75.8|73.0|
+|6–7|51.0|45.6|−5.4|86.4|85.8|
+|8–9|80.2|65.0|−15.2|87.8|84.0|
+
+### Stability and transfer
+
+All changes below use the same earlier IDs at their own task endpoint
+and at the end of task five. Resident means cover 400 examples.
+Development means cover 2,000 disjoint examples. The newest margin is
+true logit minus the larger of logits 8 and 9. The within margin uses
+the paired rival.
+
+| Population and margin | A acquisition → final | D acquisition → final | A change | D change | D−A change |
+|---|---|---|---:|---:|---:|
+|Resident newest|16.7174 → 7.1941|9.1021 → 8.1596|−9.5233|−0.9425|+8.5807|
+|Dev newest|17.1390 → −1.0306|9.1337 → 1.9117|−18.1696|−7.2220|+10.9476|
+|Resident within|2.6690 → 16.2200|2.2530 → 3.6709|+13.5510|+1.4180|−12.1330|
+|Dev within|2.6364 → 6.0663|2.1841 → 1.3367|+3.4299|−0.8474|−4.2773|
+
+D had smaller newest margins at acquisition. Its terminal advantages
+were only 0.9654 on residents and 2.9423 on development. Differences
+in scale and initial quality matter when interpreting the larger
+change contrasts. Neither drift nor a change in accuracy identifies
+a causal mechanism here.
+
+| Earlier resident target diagnostic | A | D |
+|---|---:|---:|
+| Terminal centered squared distance per image |561.3558|69.1692|
+| Terminal raw MSE per entry |56.1379|6.9174|
+| Incorrect at first presentation |233/400 (58.25%)|279/400 (69.75%)|
+
+The four registered advantages were +492.1866 centered distance
+reduction, +8.5807 resident margin change, +10.9476 development margin
+change and 414 fewer earlier→newest errors. All four signs were
+favorable on this pair. D also followed substantially more initially
+incorrect targets. Its smaller distance to its own targets cannot be
+read as closer agreement with ground truth. The global gain is below
++1 pp and the newest and masked losses exceed 1 pp on this seed. The
+gates apply to four-seed means and win counts. No interval, gate
+decision, retuning or promotion from a single pair.
+
+### Matched cost and archive
+
+| Measurement | A | D |
+|---|---:|---:|
+| Arm seconds |595.417|595.065|
+| Training loop seconds |588.655|588.438|
+| Target handling inside loop, s |1.243|1.374|
+| Resident readout seconds |0.490|0.490|
+| Development readout seconds |4.322|4.259|
+| Peak allocated CUDA bytes |536,589,824|539,473,408|
+| Mean old training MSE |63.8173|8.0553|
+
+Target handling includes copies, target lookup, transfer checks and
+admission. Loss and gradient work stays in the training loop. Measured
+times include synchronization and instrumentation. There is no
+unmodified no-target timing arm. Both arms pay 1,560,000 logical
+bytes at 500 slots, including 20,000 FP32 target bytes and 4,000
+label bytes. Pending 512-row targets take 20,480 bytes. Each eligible
+window assembles a 5,120-byte FP32 target batch, transfers it to CUDA
+and checks a copy back, 2,211,840 payload bytes per direction over 432
+windows. A transient 128-row wake slice is copied into the pending
+buffer at every step. Additional terminal charges per arm are 4,000
+bytes of source indices and 4,000 nominal int64 position bytes.
+The two Python maps measured 73,904 bytes shallow, the current task's
+seen set 524,504 shallow. These exclude objects they reference. Training
+data and label cache 154,000,000 bytes, optimizer momentum 44,695,848
+bytes. These measurements do not sum to process peak memory.
+
+Local key `phase19-logits/87` holds about 172 MiB. Each final model,
+optimizer, RNG and memory file is 89,644,515 bytes. Each target sidecar
+is 136,907 bytes serialized. Only terminal task-boundary states survive.
+Manifests, arm reports, logs and thermal records stay local. The
+sanitized tracked JSON contains endpoint summaries and file digests.
+
+### Reproduction without training
+
+The historical entry point was `python -m experiments.phase19_logits
+--data-dir "$DATA" run --out "$LOCAL/87" --seed 87`. Do not relaunch
+a completed seed. In the same environment use the first pipeline only
+with trusted local snapshots. The second works from the tracked
+artifacts and CIFAR-10 training files alone. Its output matched byte
+for byte.
+
+```bash
+set -o pipefail
+F=artifacts/phase19_logits
+CUDA_VISIBLE_DEVICES='' python -m experiments.phase19_logits --data-dir "$DATA" verify "$F/87/summary.json" --local "$LOCAL/87" | cmp - "$F/87/cpu.json"
+CUDA_VISIBLE_DEVICES='' python -m experiments.phase19_logits --data-dir "$DATA" summarize "$F/87" | cmp - "$F/partial_87.json"
+```
+
+Remaining orders are 88 DA, 89 AD and 90 DA in later allocations.

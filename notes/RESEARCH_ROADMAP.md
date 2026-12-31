@@ -364,3 +364,23 @@ The [matched replay proposal](replay-logit-persistence-proposal.md)
 distinguishes stability on replayed images from transfer to unseen
 examples under equal forward, update and storage budgets. It is a design
 for a stronger ordinary baseline. No new seed is authorized by this note.
+
+## Phase 19 • registered historical replay targets
+
+[Protocol](phase19-registration.md) · [Seed 87 audit](EXPERIMENT_CHECKPOINTS.md#phase-19-seed-87)
+
+The first pair showed why all three questions matter. On earlier
+residents, D was closer to its own admission targets. On disjoint earlier
+development images, the newest-margin decline was smaller and 414 fewer
+predictions went to the newest pair. Yet D made 254 more errors between
+earlier pairs and 77 more newest→earlier errors. Wrong-class predictions
+inside a correctly selected pair increased by 75. The result was just
+eight more correct predictions overall. Masked accuracy declined on
+each pair.
+
+D also started with smaller margins and more incorrect historical
+targets. Both facts limit interpretation of the distance and change
+metrics. Retain absolute acquisition and final margins alongside changes.
+Do not alter the target rule. Complete the remaining registered order
+in future allocations before applying any four-seed decision. Keep
+ordinary ER6 as reference. No conclusion about sleep follows.
