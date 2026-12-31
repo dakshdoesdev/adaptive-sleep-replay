@@ -1303,3 +1303,55 @@ from sums of C minus the comparison candidate's loss change on A divided
 by 1,728. Compute earlier losses from the first four terminal pair rows.
 For pair accuracies divide correct-count differences by five. Sum the
 ten-class histograms by predicted and true pair to recover error directions.
+
+## Phase 19 mechanics
+
+31 December 2026 IST. [Registration](phase19-registration.md) and
+[runner](../experiments/phase19_logits.py) committed at 7772bf9 before
+smoke. Starting point 038a32a. [Target and gate code](../experiments/phase19_metrics.py)
+and [tests](../experiments/test_phase19_logits.py). The runner records
+the original ER6 digests, environment and training-only split. No new
+method selection. Preflight at 07:02:18 showed AC online, idle RTX 3050
+Laptop at 37 °C and 4 MiB, 160 GiB free and no competing job or earlier
+Phase 19 archive. CPU schedule reconstruction confirmed all 400 earlier
+residents stay in place for each full plan 87–90. No held image overlapped.
+
+| File | SHA-256 |
+|---|---|
+|Registration|`f6567ae89b4f993be26e2476c8ec94b08349dca9f5a1ea0332a58bf0db376903`|
+|Runner|`1fac25f9fa9a2606f871118f4cf441fb7d6018ea345d861def43ec5ffc78a557`|
+|Metrics|`592d78633a4792f4e0c552863583b7341a91ec2f9965dc2a09d73aec029ae47c`|
+|[Smoke 987](../artifacts/phase19_logits/smoke/summary.json)|`1556d5df988e9601bbdbd76a8527d5cf5818e02de62d95ffc843749f10b0b87e`|
+|[CPU verification](../artifacts/phase19_logits/smoke/cpu.json)|`72501a3ddd2011f2559ef5ac4a79007386dde6dd4066b2a88f7c9a81d659f021`|
+
+Prepend `experiments.test_phase19_logits` to the CPU module list in
+[Phase 18 closure](#phase-18-closure). Tests include the centered bound,
+duplicate admission, eviction, corruption, MSE gradient and scaling,
+exact zero-weight model and momentum equality, diagnostic pairing and
+incomplete gates. Output ended with
+
+```text
+----------------------------------------------------------------------
+Ran 59 tests in 14.466s
+
+OK
+verified per arm 16 wake 8 replay
+```
+
+CUDA smoke 987 ran AD at 07:07:16 for 12.303 s internal. Excluded
+from inference. Each arm used 16 updates, 2,048 wake, 256 replay,
+eight MSE steps, 200 slots, two resident forwards, three development
+forwards and no skips. The synthetic CUDA sham loss and gradient
+matched exactly. Peak sampled temperature 41.84 °C and memory 712 MiB.
+Both local states and target sidecars verified on CPU in 5.695 s.
+CPU correct and wrong-pair counts agreed exactly with CUDA. Eight
+independent in-memory tamper checks rejected altered positions, wake,
+residents, eligible counts, target stream, target digest, crop RNG
+and development margin. No archive was altered.
+
+Slowest smoke training loop 2.486376 s for eight steps. Using 0.3108
+s per update, slower than measured ER6, gives 1,732 s rounded up for
+4,320 updates with the registered 20% and 120 s allowances. Require
+that budget, AC, a fresh idle GPU and a new output directory before
+launch. Historical smoke command used `python -m experiments.phase19_logits
+--data-dir "$DATA" run --smoke --out "$SMOKE"`. Do not repeat.
