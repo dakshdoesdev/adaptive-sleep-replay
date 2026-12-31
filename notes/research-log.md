@@ -754,3 +754,13 @@ at the nearest sample, above the preflight limit. Preserved both
 states, verified the saved digests and stopped. No seed 91 run, no
 change to gates or reference. Next eligible action is `--verify 991`
 on the existing states after a fresh preflight.
+
+## Phase 20 seed 91 • 31 December 2026 IST
+
+Smoke 991 CPU reload passed with exact CUDA count agreement. Seed 91
+RE completed and its local audit passed. E−R final global was +1.08 pp,
+earlier +6.55 pp, newest −20.8 pp and masked −0.12 pp. E's CPU
+newest count was 337 while rounded CUDA count was 338. This paired
+seed remains partial evidence, with no advancement decision.
+[Checkpoint ledger](EXPERIMENT_CHECKPOINTS.md#phase-20-seed-91)
+contains hashes, resource totals, counts and full confusion directions.

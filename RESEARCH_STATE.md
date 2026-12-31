@@ -6,7 +6,7 @@
 
 [Decision roadmap](notes/RESEARCH_ROADMAP.md) · [Checkpoint ledger and reproduction](notes/EXPERIMENT_CHECKPOINTS.md)
 
-## Current decision • Phase 20 smoke awaiting CPU verification (0/4)
+## Current decision • Phase 20 seed 91 verified (1/4)
 
 [Registration](notes/phase20-registration.md) ·
 [Smoke ledger](notes/EXPERIMENT_CHECKPOINTS.md#phase-20-smoke-interruption) ·

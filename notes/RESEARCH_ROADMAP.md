@@ -432,7 +432,7 @@ that can include the current pair after admission. The proposal derives
 the bias direction, fixes denominator support and distinguishes the
 published rule, Mammoth implementation and earlier custom mask.
 
-### Phase 20 registered • CPU verification pending
+### Phase 20 registered • seed 91 complete, 1/4
 
 [Registration](phase20-registration.md) at 1246fff fixes four pairs
 and the separate earlier→newest error prediction. E restricts wake

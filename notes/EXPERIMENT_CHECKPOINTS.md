@@ -2024,3 +2024,39 @@ start and the [guarded command](#source-verification-and-outstanding-checks)
 with action `--verify 991`. Do not repeat `--smoke`. Seed 91 RE is
 the first eligible development pair only after successful CPU audit,
 a new preflight and a passing time estimate. No gate decision.
+
+## Phase 20 seed 91
+
+Seed 91 RE was the sole development pair in the 11:28:29 IST
+allocation. Guarded training and CPU audit completed successfully.
+Both arms used 2,160 updates, 276,480 wake rows and 55,296 replay
+rows with zero skips and matching 12 stream hashes per task. R and E
+each had 60 evaluation forwards and peak allocated VRAM below 513 MiB.
+Both final checkpoint reloads matched their metadata and resident slots.
+
+| Endpoint | R | E | E−R |
+|---|---:|---:|---:|
+| Global Class-IL | 47.04% | 48.12% | +1.08 pp |
+| Earlier | 36.70% | 43.25% | +6.55 pp |
+| Newest | 88.40% | 67.60% | −20.80 pp |
+| Oracle masked | 83.68% | 83.56% | −0.12 pp |
+
+Earlier→newest errors were 680 for R and 269 for E. Newest→earlier
+errors were 20 and 132. Errors across other earlier pairs were 521
+and 760. This is one paired development seed only. There is no gate
+decision and no evidence for a four-seed advancement.
+
+CPU reload counts matched CUDA exactly for R. For E the newest task
+CPU count is 337/500 while the CUDA accuracy value multiplied by 500
+and rounded by the existing verifier is 338. Other counts and all
+cross-pair counts match. Preserve and disclose this one-example
+rounding/precision discrepancy. No score was adjusted.
+
+| Saved file | SHA-256 |
+|---|---|
+| Seed 91 CUDA summary | `a06d7f676c91b67bf0ede576a0ac39c1e786599a5cd12f364d5f96acc5fb1faf` |
+| Seed 91 CPU audit | `4cd1b10bfd3852df1e5e160ca5c3e288f32b1fdfa42f8b816c1561d9ec3ecc73` |
+| Smoke 991 CUDA summary | `e3c561c039b3388a0be079292111a647c27edef740e30db59400be50db7d96a8` |
+| Smoke 991 CPU audit | `5afd182e293d6540cb7336a6e861f94169a60253f8c4b098557dfe9b35bb5cfe` |
+
+Seed 92 ER is the next registered arm pair. No repeats or added seeds.
