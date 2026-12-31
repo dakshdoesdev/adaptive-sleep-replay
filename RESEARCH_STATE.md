@@ -26,6 +26,10 @@ errors. All five accuracy conditions failed. This comparison cannot
 establish the cause, evaluate canonical DER++ or support a claim
 about sleep. The >90% continual goal remains open.
 
+[Next design only](notes/phase19-target-quality-diagnostic.md). Use the
+archived A/D models and identical first-task targets to test whether
+D preferentially preserves wrong rivals. The diagnostic has not run.
+
 ## Phase 18 closed (4/4)
 
 [Registration](notes/phase18-registration.md) ·

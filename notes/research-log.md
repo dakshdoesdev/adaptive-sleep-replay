@@ -710,3 +710,8 @@ No retuning, extra seed, paid compute or official test.
 
 [CUDA, CPU, costs and paired uncertainty](EXPERIMENT_CHECKPOINTS.md#phase-19-seed-90) ·
 [Decision](../artifacts/phase19_logits/complete.json)
+
+After verification of b703af1, documented a single [read-only design](phase19-target-quality-diagnostic.md).
+The analytic logit direction agreed with 15 synthetic finite-difference
+checks including the tie boundary. No new model inference, checkpoint
+diagnostic or training was run for this proposal.

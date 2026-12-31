@@ -408,3 +408,12 @@ newest classes while within-pair margin development deteriorated.
 Newest and masked accuracy declined on all four seeds. Keep ER6.
 The result applies to this matched shared-batch adaptation and does
 not decide canonical DER++ performance or a sleep mechanism.
+
+### Proposed archive diagnostic
+
+[Historical target quality](phase19-target-quality-diagnostic.md).
+Check the same wrong rival under A and D, beginning with first-task
+images whose targets are identical. Separate raw scale changes from
+normalized margins and assess class-level error patterns on disjoint
+development images. This is a read-only proposal. It would require 232
+CPU forwards and zero updates. No additional training or post hoc gate.
