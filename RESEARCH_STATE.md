@@ -6,19 +6,18 @@
 
 [Decision roadmap](notes/RESEARCH_ROADMAP.md) · [Checkpoint ledger and reproduction](notes/EXPERIMENT_CHECKPOINTS.md)
 
-## Current decision • Phase 19 pending (2/4)
+## Current decision • Phase 19 pending (3/4)
 
 [Registration](notes/phase19-registration.md) ·
-[Checkpoint ledger](notes/EXPERIMENT_CHECKPOINTS.md#phase-19-seed-88) ·
-[Paired decision](artifacts/phase19_logits/partial_87_88.json)
+[Checkpoint ledger](notes/EXPERIMENT_CHECKPOINTS.md#phase-19-seed-89) ·
+[Paired decision](artifacts/phase19_logits/partial_87_89.json)
 
-**Two paired development seeds. Keep ordinary ER6.** Historical-logit
-replay gained 0.32 pp on 87 and lost 20.24 pp on 88. Its mean difference
-was −9.96 pp globally and −42.30 pp on the newest task. All four
-diagnostic advantages had favorable signs on both seeds, while masked
-accuracy declined on both. These observations do not determine the
-four-seed gate. Continue only the planned order 89 AD then 90 DA after
-separate preflights.
+**Three paired development seeds. Keep ordinary ER6.** Historical-logit
+replay changed global Class-IL by +0.32, −20.24 and −11.64 pp. All
+four diagnostic advantages were positive on each seed. Newest accuracy
+fell on every seed, averaging −45.47 pp. The required three global wins
+are unreachable. The frozen decision remains pending until the last
+registered pair, 90 DA. No change to the protocol.
 
 ## Phase 18 closed (4/4)
 

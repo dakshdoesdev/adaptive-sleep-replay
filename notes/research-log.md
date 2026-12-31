@@ -686,3 +686,14 @@ Preserve the full registered order and publish this pair before 89.
 
 [CUDA, CPU, costs and paired uncertainty](EXPERIMENT_CHECKPOINTS.md#phase-19-seed-88) ·
 [Decision](../artifacts/phase19_logits/partial_87_88.json)
+
+## Phase 19 • seed 89, 31 December 2026 IST
+
+Ran 89 AD after publication of 88, with 1,194.268 s internal time.
+A scored 45.52% and D 33.88%. D lost 51.80 pp on the newest task and
+6.24 pp masked. CPU verification differed only by one extra wrong-pair
+prediction for D on pair five. CUDA results retained. The three-seed
+report is pending. Only 90 DA remains.
+
+[CUDA, CPU, costs and paired uncertainty](EXPERIMENT_CHECKPOINTS.md#phase-19-seed-89) ·
+[Decision](../artifacts/phase19_logits/partial_87_89.json)

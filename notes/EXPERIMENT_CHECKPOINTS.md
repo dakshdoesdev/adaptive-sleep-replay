@@ -1607,3 +1607,85 @@ lower resident newest margin than A despite less erosion. D's incorrect
 targets reached 305/400. Pair four fell to 0.60% globally. The combined
 earlier→other earlier and newest→earlier errors rose by 962 while
 earlier→newest fell by 536. No promotion or four-seed decision.
+
+## Phase 19 seed 89
+
+[CUDA summary](../artifacts/phase19_logits/89/summary.json) · [CPU audit](../artifacts/phase19_logits/89/cpu.json) ·
+[Paired results through 89](../artifacts/phase19_logits/partial_87_89.json)
+
+31 December 2026 IST, 07:55:51 start, order AD, 1194.268 s
+internal. Sampled peak 49.91 °C and 712 MiB over 229 readings.
+Local archive `phase19-logits/89` retains both final model and target
+files, manifest, per-arm records, summary and CPU audit. CUDA governs.
+CPU FP32 differences in counts (CPU minus CUDA, one-based pair numbers)
+were D pair 5 cross +1. All unlisted counts matched.
+
+| Terminal outcome | ER6 A | Historical D | D−A |
+|---|---:|---:|---:|
+|Global %|45.52|33.88|-11.64|
+|Earlier %|36.60|35.00|-1.60|
+|Newest %|81.20|29.40|-51.80|
+|Masked %|79.72|73.48|-6.24|
+|Earlier→newest|598|120|-478|
+|Newest→earlier|41|311|+270|
+|Earlier→other earlier|566|961|+395|
+|Wrong pair|1205|1392|+187|
+|Centered squared distance|663.5451|93.6757|-569.8694|
+|Raw MSE|66.3585|9.3682|-56.9903|
+|Incorrect targets, fraction|0.5825|0.6875|+0.1050|
+
+| Pair order 1–5 | Global % | Masked % | Wrong-pair counts |
+|---|---|---|---|
+|A|31.6, 20.6, 34.0, 60.2, 81.2|85.4, 62.6, 74.4, 88.6, 87.6|335, 344, 300, 185, 41|
+|D|58.0, 31.6, 19.4, 31.0, 29.4|77.4, 61.6, 70.8, 81.2, 76.4|135, 252, 367, 327, 311|
+
+| Margin | A acquisition → final | D acquisition → final | Change difference D−A |
+|---|---|---|---:|
+|resident newest|19.2336 → 6.5527|9.2053 → 4.3039|+7.7796|
+|resident within|3.1206 → 13.9681|2.0454 → 1.7457|-11.1472|
+|dev newest|18.7776 → -0.5263|8.6289 → 2.4365|+13.1115|
+|dev within|2.9688 → 5.5062|1.8939 → 0.9346|-3.4967|
+
+| Arm | Arm s | Loop s | Target handling s | Resident s | Dev s | CUDA peak bytes | Train MSE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+|A|595.848|589.096|1.235|0.490|4.301|536,589,824|92.7241|
+|D|594.883|588.355|1.379|0.488|4.257|539,473,408|20.0217|
+
+### Paired estimates through 89
+
+A positive value favors D for the four registered diagnostic advantages.
+Distance and error reductions use A−D. Margin changes and accuracy use
+D−A. Intervals are descriptive 95% t intervals across 3 paired seeds,
+with 2 degrees of freedom. The same split is shared throughout.
+
+| Outcome | Values in seed order | Mean | Positive | 95% interval |
+|---|---|---:|---:|---|
+|Centered distance reduction|+492.187, +1059.560, +569.869|+707.2054|3/3|[-56.941, +1471.352]|
+|Resident newest margin change|+8.581, +8.399, +7.780|+8.2532|3/3|[+7.210, +9.297]|
+|Dev newest margin change|+10.948, +13.761, +13.111|+12.6069|3/3|[+8.947, +16.267]|
+|Earlier→newest reduction|+414.000, +536.000, +478.000|+476|3/3|[+324.407, +627.593]|
+|Global pp|+0.320, -20.240, -11.640|-10.5200|1/3|[-36.170, +15.130]|
+|Earlier pp|+4.200, -7.950, -1.600|-1.7833|1/3|[-16.880, +13.313]|
+|Newest pp|-15.200, -69.400, -51.800|-45.4667|0/3|[-114.152, +23.218]|
+|Masked pp|-3.560, -15.760, -6.240|-8.5200|0/3|[-24.447, +7.407]|
+
+After publishing 88 and verifying 69ab262 remotely, the next preflight
+confirmed AC, an idle RTX 3050 Laptop at 39.19 °C and 4 MiB, 160 GiB
+free, no competing process or prior 89 archive and 3,763 s to cutoff
+against the required 1,732 s. Launcher exit 08:15:50. CPU verification
+took 31.014 s. No skips, nonfinite states or safety stops.
+
+Each arm matched the [original costs and stream contract](#phase-19-seed-87)
+including 2,160 steps, 276,480 wake and 55,296 replay presentations,
+1,728 MSE batches, 7,500 dev and 800 resident evaluations and 500 slots
+at 1,560,000 logical bytes. The original verifier and separate reservoir
+reconstruction agreed on initialization, rates, augmented stream hashes,
+admissions, first occurrences, stable IDs, delivered target hashes,
+BN counts, checkpoint digests and all endpoint effects. The three-pair
+summary and interval checks reproduced.
+
+Despite 478 fewer earlier→newest errors, D made 187 more wrong-pair
+predictions in total. It had 275 incorrect targets among the earlier
+400 at admission. It gained on the first two pairs but lost on the last
+three. One global win out of three leaves the required count unreachable.
+Keep 90 DA to complete the registered record. No early decision.

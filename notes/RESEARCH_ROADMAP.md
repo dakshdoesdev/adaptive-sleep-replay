@@ -392,3 +392,10 @@ fewer earlier→newest errors. On 88, D sent 430 of 500 newest images to
 earlier pairs. The masked decrease and frequent wrong historical targets
 deserve attention alongside margin drift. Keep the protocol fixed and
 defer any decision to the complete sample.
+
+### After seed 89
+
+The first three pairs all favored D on the four diagnostic advantages,
+yet global accuracy averaged 10.52 pp below A. Better preservation of a
+newest-competitor margin can coexist with poorer discrimination among
+earlier classes. Complete 90 DA unchanged before deciding the study.
