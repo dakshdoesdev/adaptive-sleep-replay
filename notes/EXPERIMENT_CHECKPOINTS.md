@@ -1896,3 +1896,65 @@ The local `phase19-rivals` folder retains the monitor, test and run logs.
 No restart was attempted. A future attempt would need a new allocation
 and would repeat at least the seed 87 inference. Preserve the original
 stop evidence. Do not fill missing strata or pool incomplete records.
+
+## Phase 20 preflight
+
+31 December 2026 IST. [Frozen comparison](phase20-registration.md)
+committed and verified on the research branch at
+`1246fffe18c476a66774e1b65e559a0d535b6235` before implementation.
+No overlap found for 91 RE, 92 ER, 93 RE, 94 ER or smoke 991 RE.
+See the [source comparison and derivation](phase20-er-ace-proposal.md).
+
+**Blocked before runtime testing.** The local `phase20-ace/preflight.txt`
+contains 61 observations over 60.0003 seconds. SHA-256
+`f5f3d9631ee1c7807a71f427f2c098c89f628a6e195b94373a57e316c7818c40`.
+
+| Observed during the interval | Reading |
+|---|---|
+| Available host RAM | 3,568.11–3,853.05 MiB |
+| Samples with at least 4,096 MiB available | 0/61 |
+| Maximum full memory PSI avg10 | 0.18% |
+| AC online | 61/61 |
+| RTX 3050 maximum temperature | 36.41 °C |
+| Sampled GPU use | 4 MiB and 0% utilization throughout |
+
+The host must meet both the memory floor and full PSI below 0.2% for
+60 seconds. No second attempt, app changes, training, forward pass,
+torch import or checkpoint creation. The Phase 19 archive diagnostic
+remains stopped. Zero completed Phase 20 pairs. No gate decision.
+
+### Source verification and outstanding checks
+
+Static compilation, symbol and relative import inspection covered
+[protocol](../experiments/phase20_protocol.py),
+[runner](../experiments/phase20_ace.py),
+[supervisor](../experiments/phase20_guard.py) and
+[tests](../experiments/test_phase20_ace.py) without importing them.
+The two frozen document hashes, order, 17 regression module paths,
+nine upstream source hashes, Phase 17 runner, verifier and registration
+matched. The ten new synthetic test methods have **not run**. Neither
+CUDA mechanics nor replay reconstruction, CPU reloads or the numerical
+gradient identity have been validated in this implementation.
+
+For a fresh authorized allocation, the entry point is
+`python -m experiments.phase20_guard --data-dir "$DATA" --archive "$ARCHIVE" --started-unix "$START" ACTION`
+in the existing research environment. Use the allocation's original
+Unix start time for every command, the training-only CIFAR root and a
+single private archive. Check for existing output first. Each action
+includes its own host check. Stop the allocation on failure.
+
+1. `--tests` runs the CPU regression list. The supervisor records
+   source digests on success.
+2. `--smoke` runs 991 RE and checks both final states on CPU. Exclude
+   the smoke from the decision. Inspect safety logs before proceeding.
+3. `--seed 91` is eligible only after the previous checks and a fresh
+   timing estimate fit the cutoff. The historical planning input is
+   595.42 s for Phase 19 arm A on seed 87. Compare its step cost with
+   the slowest smoke task, charge 4,320 updates at 120% of the slower
+   rate plus 120 s and stop training by minute 85.
+4. `--through 91` checks the audited prefix. A single pair stays
+   pending. Preserve private checkpoints and safety logs. Publish
+   only sanitized verified summaries, CPU audits and status.
+
+No official test, model selection, additional seed or repeat is
+part of this allocation.

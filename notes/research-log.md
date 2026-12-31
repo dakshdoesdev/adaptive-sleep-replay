@@ -727,3 +727,19 @@ diagnostic estimates. No retry, training, GPU work or official test.
 Documented one [ER-ACE adaptation proposal](phase20-er-ace-proposal.md)
 based on the original study and source comparison. The interrupted
 diagnostic supplies no evidence for choosing or promoting a baseline.
+
+## Phase 20 registration and host stop • 31 December 2026 IST
+
+Verified the paper and pinned implementation against the
+[proposal](phase20-er-ace-proposal.md). Froze the [protocol](phase20-registration.md)
+at 1246fff before writing the comparison. E changes the incoming
+denominator only. Replay includes admitted current examples in both
+arms. The weighted incoming bias sum on E is zero, but replay's sign
+depends on predicted pair mass minus its actual label fraction.
+The separate prediction concerns earlier→newest errors.
+
+[Preflight and static checks](EXPERIMENT_CHECKPOINTS.md#phase-20-preflight)
+record 0 of 61 samples reaching the memory floor. Stopped at source
+verification without executing the new code. Regression, CUDA smoke
+and 91 RE all remain pending. No change to the Phase 19 decision or
+inconclusive diagnostic.

@@ -6,7 +6,21 @@
 
 [Decision roadmap](notes/RESEARCH_ROADMAP.md) · [Checkpoint ledger and reproduction](notes/EXPERIMENT_CHECKPOINTS.md)
 
-## Current decision • Phase 19 closed (4/4)
+## Current decision • Phase 20 registered, blocked before testing (0/4)
+
+[Registration](notes/phase20-registration.md) ·
+[Preflight ledger](notes/EXPERIMENT_CHECKPOINTS.md#phase-20-preflight) ·
+[Guarded entry point](experiments/phase20_guard.py)
+
+Compare an ER-ACE adaptation with observed-class ER. Both draw from
+the same resident classes including current examples after admission.
+Only incoming CE support differs. Seeds 91–94 and all gates are frozen.
+The laptop never reached 4 GiB available during the 60-second check.
+Static source checks only. No regression run, smoke, trained arm,
+checkpoint or accuracy estimate. Keep the original ER6 reference.
+A fresh allocation must clear the host guard before runtime testing.
+
+## Phase 19 closed (4/4)
 
 [Registration](notes/phase19-registration.md) ·
 [Checkpoint ledger](notes/EXPERIMENT_CHECKPOINTS.md#phase-19-seed-90) ·
@@ -34,11 +48,6 @@ The frozen memory-pressure limit stopped execution after the seed 87
 check. No diagnostic aggregate was saved. [Stop evidence](artifacts/phase19_logits/rival_status.json)
 and [ledger](notes/EXPERIMENT_CHECKPOINTS.md#phase-19-archive-diagnostic).
 No inference about wrong rivals or changes to the Phase 19 decision.
-
-[Next design only](notes/phase20-er-ace-proposal.md). Compare an
-ER-ACE adaptation with a matched observed-class ER control. Both draw
-from all currently resident classes, including current-task examples
-after admission. No new baseline training or registration.
 
 ## Phase 18 closed (4/4)
 

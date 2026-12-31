@@ -431,4 +431,19 @@ classes. Both arms would draw the same replay rows from a reservoir
 that can include the current pair after admission. The proposal derives
 the bias direction, fixes denominator support and distinguishes the
 published rule, Mammoth implementation and earlier custom mask.
-No registration, launch or claim of improvement.
+
+### Phase 20 registered • waiting for safe host memory
+
+[Registration](phase20-registration.md) at 1246fff fixes four pairs
+and the separate earlier→newest error prediction. E restricts wake
+competition to labels in the current batch. R uses the observed prefix.
+Both use observed-class replay. A protection result requires fewer
+earlier→newest errors on average and on at least three seeds. A global
+gain alone cannot satisfy the old, new, masked and early-pair gates.
+
+The [preflight](EXPERIMENT_CHECKPOINTS.md#phase-20-preflight) blocked
+all runtime checks. Next eligible work is CPU regression, then smoke
+991 RE and only then a time- and resource-guarded first pair 91 RE.
+No later seed is authorized by this step. Keep all incomplete records.
+This comparison cannot establish an advantage over older-only ER6,
+canonical ER-ACE performance or a benefit of sleep.
