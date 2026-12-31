@@ -697,3 +697,16 @@ report is pending. Only 90 DA remains.
 
 [CUDA, CPU, costs and paired uncertainty](EXPERIMENT_CHECKPOINTS.md#phase-19-seed-89) ·
 [Decision](../artifacts/phase19_logits/partial_87_89.json)
+
+## Phase 19 • seed 90, 31 December 2026 IST
+
+Completed 90 DA at unchanged 7772bf9 sources after verifying the
+three-pair remote. Internal time 1,194.250 s. A 41.64%, D 39.68%.
+Preserved all CPU differences and CUDA endpoints. Four seeds now
+complete. Diagnostic signs favored D on every seed, yet mean global
+Class-IL fell from 43.58% to 35.20%. All five accuracy conditions
+failed including newest −39.10 pp. Stop this variant and keep ER6.
+No retuning, extra seed, paid compute or official test.
+
+[CUDA, CPU, costs and paired uncertainty](EXPERIMENT_CHECKPOINTS.md#phase-19-seed-90) ·
+[Decision](../artifacts/phase19_logits/complete.json)

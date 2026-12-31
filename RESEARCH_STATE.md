@@ -6,18 +6,25 @@
 
 [Decision roadmap](notes/RESEARCH_ROADMAP.md) · [Checkpoint ledger and reproduction](notes/EXPERIMENT_CHECKPOINTS.md)
 
-## Current decision • Phase 19 pending (3/4)
+## Current decision • Phase 19 closed (4/4)
 
 [Registration](notes/phase19-registration.md) ·
-[Checkpoint ledger](notes/EXPERIMENT_CHECKPOINTS.md#phase-19-seed-89) ·
-[Paired decision](artifacts/phase19_logits/partial_87_89.json)
+[Checkpoint ledger](notes/EXPERIMENT_CHECKPOINTS.md#phase-19-seed-90) ·
+[Paired decision](artifacts/phase19_logits/complete.json)
 
-**Three paired development seeds. Keep ordinary ER6.** Historical-logit
-replay changed global Class-IL by +0.32, −20.24 and −11.64 pp. All
-four diagnostic advantages were positive on each seed. Newest accuracy
-fell on every seed, averaging −45.47 pp. The required three global wins
-are unreachable. The frozen decision remains pending until the last
-registered pair, 90 DA. No change to the protocol.
+**The shared-batch historical-logit adaptation failed. Stop this
+variant and keep ordinary replacement ER6 as reference.** Across seeds
+87–90 the development Class-IL means were A 43.58% and D 35.20%.
+D−A was −8.38 pp with one win out of four and a descriptive paired
+95% interval of −23.43 to +6.67 pp. Earlier accuracy changed by
+−0.70 pp, newest by −39.10 pp and masked by −7.90 pp.
+
+All four registered diagnostics favored D on every seed. D sent 456.5
+fewer earlier images to the newest pair on average but made 369.75
+more mistakes between earlier pairs and 207.25 more newest→earlier
+errors. All five accuracy conditions failed. This comparison cannot
+establish the cause, evaluate canonical DER++ or support a claim
+about sleep. The >90% continual goal remains open.
 
 ## Phase 18 closed (4/4)
 

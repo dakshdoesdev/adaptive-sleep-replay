@@ -399,3 +399,12 @@ The first three pairs all favored D on the four diagnostic advantages,
 yet global accuracy averaged 10.52 pp below A. Better preservation of a
 newest-competitor margin can coexist with poorer discrimination among
 earlier classes. Complete 90 DA unchanged before deciding the study.
+
+### After seed 90
+
+**Closed, failed.** [Four-pair audit](EXPERIMENT_CHECKPOINTS.md#phase-19-closure).
+Historical-logit targets preserved the measured margin against the
+newest classes while within-pair margin development deteriorated.
+Newest and masked accuracy declined on all four seeds. Keep ER6.
+The result applies to this matched shared-batch adaptation and does
+not decide canonical DER++ performance or a sleep mechanism.

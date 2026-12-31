@@ -1689,3 +1689,143 @@ predictions in total. It had 275 incorrect targets among the earlier
 400 at admission. It gained on the first two pairs but lost on the last
 three. One global win out of three leaves the required count unreachable.
 Keep 90 DA to complete the registered record. No early decision.
+
+## Phase 19 seed 90
+
+[CUDA summary](../artifacts/phase19_logits/90/summary.json) · [CPU audit](../artifacts/phase19_logits/90/cpu.json) ·
+[Paired results through 90](../artifacts/phase19_logits/complete.json)
+
+31 December 2026 IST, 08:17:14 start, order DA, 1194.250 s
+internal. Sampled peak 50.25 °C and 712 MiB over 229 readings.
+Local archive `phase19-logits/90` retains both final model and target
+files, manifest, per-arm records, summary and CPU audit. CUDA governs.
+CPU FP32 differences in counts (CPU minus CUDA, one-based pair numbers)
+were D pair 1 correct +1, A pair 1 correct -1, A pair 2 correct -1, A pair 1 cross +1. All unlisted counts matched.
+
+| Terminal outcome | ER6 A | Historical D | D−A |
+|---|---:|---:|---:|
+|Global %|41.64|39.68|-1.96|
+|Earlier %|31.60|34.15|+2.55|
+|Newest %|81.80|61.80|-20.00|
+|Masked %|80.40|74.36|-6.04|
+|Earlier→newest|711|313|-398|
+|Newest→earlier|43|143|+100|
+|Earlier→other earlier|574|824|+250|
+|Wrong pair|1328|1280|-48|
+|Centered squared distance|646.3718|66.5005|-579.8713|
+|Raw MSE|64.6403|6.6507|-57.9896|
+|Incorrect targets, fraction|0.6000|0.7250|+0.1250|
+
+| Pair order 1–5 | Global % | Masked % | Wrong-pair counts |
+|---|---|---|---|
+|A|25.4, 19.0, 29.4, 52.6, 81.8|78.2, 75.0, 71.2, 88.8, 88.8|373, 375, 317, 220, 43|
+|D|35.6, 31.2, 32.2, 37.6, 61.8|68.8, 64.2, 72.6, 85.4, 80.8|278, 271, 288, 300, 143|
+
+| Margin | A acquisition → final | D acquisition → final | Change difference D−A |
+|---|---|---|---:|
+|resident newest|17.3811 → 6.8750|12.1803 → 9.6239|+7.9498|
+|resident within|2.8259 → 15.5941|2.3456 → 3.4195|-11.6943|
+|dev newest|17.5107 → -1.1978|12.6059 → 2.6351|+8.7377|
+|dev within|3.0255 → 5.9964|2.5804 → 1.3234|-4.2279|
+
+| Arm | Arm s | Loop s | Target handling s | Resident s | Dev s | CUDA peak bytes | Train MSE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+|A|594.839|588.326|1.375|0.489|4.257|539,473,408|76.1257|
+|D|595.477|588.693|1.240|0.490|4.307|536,589,824|10.9632|
+
+### Paired estimates through 90
+
+A positive value favors D for the four registered diagnostic advantages.
+Distance and error reductions use A−D. Margin changes and accuracy use
+D−A. Intervals are descriptive 95% t intervals across 4 paired seeds,
+with 3 degrees of freedom. The same split is shared throughout.
+
+| Outcome | Values in seed order | Mean | Positive | 95% interval |
+|---|---|---:|---:|---|
+|Centered distance reduction|+492.187, +1059.560, +569.869, +579.871|+675.3719|4/4|[+263.075, +1087.668]|
+|Resident newest margin change|+8.581, +8.399, +7.780, +7.950|+8.1773|4/4|[+7.581, +8.774]|
+|Dev newest margin change|+10.948, +13.761, +13.111, +8.738|+11.6396|4/4|[+8.015, +15.264]|
+|Earlier→newest reduction|+414.000, +536.000, +478.000, +398.000|+456.5000|4/4|[+355.816, +557.184]|
+|Global pp|+0.320, -20.240, -11.640, -1.960|-8.3800|1/4|[-23.425, +6.665]|
+|Earlier pp|+4.200, -7.950, -1.600, +2.550|-0.7000|2/4|[-9.315, +7.915]|
+|Newest pp|-15.200, -69.400, -51.800, -20.000|-39.1000|0/4|[-80.343, +2.143]|
+|Masked pp|-3.560, -15.760, -6.240, -6.040|-7.9000|0/4|[-16.461, +0.661]|
+
+| Four-seed average | ER6 A | Historical D |
+|---|---:|---:|
+|Global %|43.58|35.20|
+|Earlier %|34.2375|33.5375|
+|Newest %|80.95|41.85|
+|Masked %|80.69|72.79|
+|Incorrect targets %|57.9375|71.8125|
+|Earlier→newest|657.75|201.25|
+|Earlier→other earlier|571.00|940.75|
+|Newest→earlier|43.75|251.00|
+|Dev within-pair margin change|+2.9377|−1.0429|
+|Resident within-pair margin change|+12.0866|+0.3924|
+
+Internal time over the four pairs was 4,776.723 s.
+
+The previous remote tip was verified at 66ac9f9 before launch. Fresh
+preflight found AC on, RTX 3050 Laptop idle at 39.66 °C and 4 MiB,
+160 GiB free and no competing process or 90 archive. Remaining time
+was 2,480 s to cutoff versus the 1,732 s allowance. Launcher exit
+08:37:12, 63 min 38 s after this allocation began. Seeds 88–90 took
+3,582.498 s internal combined. CPU verification for 90 took 31.851 s.
+
+Both arms matched the [original audit and budget](#phase-19-seed-87).
+Each had 2,160 updates, 276,480 wake and 55,296 replay presentations,
+1,728 MSE batches, 7,500 dev and 800 resident evaluations and 500 slots
+at 1,560,000 logical bytes. The training order, initialization, BN
+counters, rates, augmentation and stream hashes, target sidecars,
+checkpoint and CPU reloads passed. The independent reservoir simulation
+reconstructed first positions and ordered deliveries. No skips or guard
+failures. All reported contrasts, seed intervals and nine gate conditions
+were checked separately. Per-step training outputs cannot be regenerated
+from scalar summaries. Keep original CUDA scores.
+
+### Phase 19 closure
+
+**Stop D at the registered dose. Keep ordinary ER6 as reference.**
+Both resident diagnostics and both transfer diagnostics were positive
+on 4/4 seeds. The global mean missed +1 pp, its positive count was 1/4
+against ≥3, earlier mean gain missed >0 and the newest and masked means
+both fell below −1 pp. These are decisions under the registered criteria.
+Four seeds sharing one development split give wide intervals.
+
+The global changes by true pair were +21.40, +9.25, −8.75, −24.70
+and −39.10 pp. Earlier→newest errors fell by 456.50 on average, but
+earlier→other earlier rose 369.75 and newest→earlier rose 207.25.
+That leaves 120.50 more wrong-pair errors. Wrong-class predictions
+within correctly predicted pairs rose from 138 to 227, adding another
+89 errors. Together these account for all 209.50 extra errors per
+2,500 images. The dev newest margin started at 18.332 for A and
+10.179 for D, ending at −0.764 and 2.723 respectively. Its change
+contrast of +11.640 is larger than the terminal gap. The dev within-pair
+change contrast was −3.981, adverse on every seed.
+
+Of 1,600 earlier resident records per arm summed across seeds, 927 A
+and 1,149 D targets had a wrong argmax at acquisition. These are
+trajectory-dependent records, not independent observations. Their
+quality and logit scales are possible explanations to investigate.
+
+All eight full arms used a combined 17,280 optimizer steps, 2,211,840
+wake and 442,368 replay presentations, 4,423,680 scalar MSE residuals,
+6,400 extra resident and 60,000 routine development readouts. Summed
+arm seconds were 2,380.888 for A and 2,380.933 for D. Both paid for
+the same graph and target bookkeeping. No estimate of slowdown against
+an uninstrumented arm. No official test or further GPU experiment.
+
+To reconstruct the decision from training files and tracked reports
+in the pinned environment, run
+
+```bash
+set -o pipefail
+F=artifacts/phase19_logits
+CUDA_VISIBLE_DEVICES='' python -m experiments.phase19_logits --data-dir "$DATA" summarize "$F/87" "$F/88" "$F/89" "$F/90" | cmp - "$F/complete.json"
+```
+
+Local verification uses the [seed 87 pipeline](#reproduction-without-training)
+with the appropriate seed directory and both trusted checkpoint files
+per arm. The complete summary SHA-256 is
+`63dd6357ec1843e45801076d55981fe56f38fec3fabfadde53ef29f8de97c658`.
