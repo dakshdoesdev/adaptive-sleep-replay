@@ -6,19 +6,22 @@
 
 [Decision roadmap](notes/RESEARCH_ROADMAP.md) · [Checkpoint ledger and reproduction](notes/EXPERIMENT_CHECKPOINTS.md)
 
-## Current decision • Phase 20 registered, blocked before testing (0/4)
+## Current decision • Phase 20 smoke awaiting CPU verification (0/4)
 
 [Registration](notes/phase20-registration.md) ·
-[Preflight ledger](notes/EXPERIMENT_CHECKPOINTS.md#phase-20-preflight) ·
+[Smoke ledger](notes/EXPERIMENT_CHECKPOINTS.md#phase-20-smoke-interruption) ·
 [Guarded entry point](experiments/phase20_guard.py)
 
 Compare an ER-ACE adaptation with observed-class ER. Both draw from
 the same resident classes including current examples after admission.
 Only incoming CE support differs. Seeds 91–94 and all gates are frozen.
-The laptop never reached 4 GiB available during the 60-second check.
-Static source checks only. No regression run, smoke, trained arm,
-checkpoint or accuracy estimate. Keep the original ER6 reference.
-A fresh allocation must clear the host guard before runtime testing.
+All 69 CPU tests passed, including ten new cases. Smoke 991 RE saved
+both CUDA checkpoints. The guard stopped before CPU reload because
+the host failed the next preflight. [Status and hashes](artifacts/phase20_ace/smoke_status.json).
+Smoke remains incomplete. Seed 91 has not started. Keep the original
+ER6 reference. The next action in a fresh authorized allocation is
+guarded verification of those same files with `--verify 991`. Preserve
+the original test stamp and checkpoints. Do not rerun the smoke.
 
 ## Phase 19 closed (4/4)
 

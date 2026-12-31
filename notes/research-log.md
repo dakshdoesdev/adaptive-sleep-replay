@@ -743,3 +743,14 @@ record 0 of 61 samples reaching the memory floor. Stopped at source
 verification without executing the new code. Regression, CUDA smoke
 and 91 RE all remain pending. No change to the Phase 19 decision or
 inconclusive diagnostic.
+
+## Phase 20 regression and CUDA smoke • 31 December 2026 IST
+
+[Smoke interruption and hashes](EXPERIMENT_CHECKPOINTS.md#phase-20-smoke-interruption).
+The 17-module CPU regression passed all 69 tests in 14.286 s. Both
+991 RE CUDA arms completed 16 updates each with zero skips. The next
+host check blocked CPU verification. Full memory PSI avg10 was 0.32%
+at the nearest sample, above the preflight limit. Preserved both
+states, verified the saved digests and stopped. No seed 91 run, no
+change to gates or reference. Next eligible action is `--verify 991`
+on the existing states after a fresh preflight.

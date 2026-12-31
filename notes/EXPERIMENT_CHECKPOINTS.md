@@ -1958,3 +1958,69 @@ includes its own host check. Stop the allocation on failure.
 
 No official test, model selection, additional seed or repeat is
 part of this allocation.
+
+## Phase 20 smoke interruption
+
+31 December 2026, allocation beginning 11:22:24 IST. Source
+`78a5ab925e9c4343b661ad9369f3258fdc94b45b` was clean and matched
+the remote research tip. The original registration at 1246fff applies.
+Only the earlier preflight and start file existed in the archive.
+No active compute process. The two fresh 60-second preflights passed
+on AC with idle GPU. Independent host samples during these intervals
+gave minimum available memory 5,533.04 MiB for regression and
+6,131.49 MiB for smoke, maximum full PSI avg10 0.00% and 0.01%.
+
+The guarded `--tests` action exited 0 across 17 modules including
+all ten Phase 20 synthetic checks. The unittest footer was
+
+```text
+Ran 69 tests in 14.286s
+
+OK
+```
+
+The guarded `--smoke` action ran 991 RE on the RTX 3050 Laptop GPU
+with PyTorch 2.11.0+cu130. Both arms completed CUDA training and
+in-process reload checks. The worker recorded 12.188 s total.
+
+| Smoke arm | Seconds | Peak allocated MiB | Updates | Wake | Replay, older + current | Skips |
+|---|---:|---:|---:|---:|---:|---:|
+| R | 6.254 | 512.594 | 16 | 2,048 | 192 + 64 | 0 |
+| E | 5.141 | 512.969 | 16 | 2,048 | 192 + 64 | 0 |
+
+Each arm had 16 training forwards and backwards and three evaluation
+forwards. The worker reconstructed admissions, writes, support and
+draws. A separate file audit compared each arm with the summary,
+recomputed source and checkpoint digests, checked initial identity,
+both sets of 12 stream digests, slot digests, count and score arithmetic,
+and the weighted bias identities. Maximum recorded identity error
+was 1.11 × 10⁻¹⁶. The smoke has no advancement endpoint.
+
+**The overall smoke action exited 1 before CPU verification.** Peak
+sampled usage was 712 MiB at a maximum temperature of 40.38 °C.
+During CUDA work, full PSI avg10 reached 0.72%, below the active
+1% stop limit. The next preflight requires <0.2% and at least
+4,096 MiB available. It returned `RuntimeError: host not recovered`.
+The nearest independent sample at 11:25:22 IST recorded 0.32% and
+6,340.39 MiB. The guard did not log its exact failing sample.
+No CPU verifier process started, no `cpu.json` exists and no CPU
+versus CUDA comparison is available. No retry or development launch.
+
+[Sanitized stop evidence](../artifacts/phase20_ace/smoke_status.json)
+includes the test and monitor hashes and matched task digests.
+The CUDA summary's completion field covers the worker only. Keep
+the original summary, checkpoints, per-arm records and logs private
+in the local `phase20-ace` archive pending verification.
+
+| Local smoke file | SHA-256 |
+|---|---|
+| summary.json | `e3c561c039b3388a0be079292111a647c27edef740e30db59400be50db7d96a8` |
+| R.pt | `ae74cbdc19184e120bbac731f4b64dcccfc7fe8e18f21d488b814b5e477fa74f` |
+| E.pt | `8833c8860512d187cdac8efa22aaa76127bf89e67c933062ee9caa51db9e24bf` |
+
+**Resume verification only** in a fresh authorized allocation using
+the existing archive, test stamp, unchanged sources, fresh allocation
+start and the [guarded command](#source-verification-and-outstanding-checks)
+with action `--verify 991`. Do not repeat `--smoke`. Seed 91 RE is
+the first eligible development pair only after successful CPU audit,
+a new preflight and a passing time estimate. No gate decision.
