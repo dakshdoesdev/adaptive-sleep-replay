@@ -1,0 +1,51 @@
+{
+  "status": "stopped_without_diagnostic_aggregates",
+  "decision": "inconclusive",
+  "frozen_commit": "8f039eb5e22532d205ac5907a091f3899e8dbbbf",
+  "phase19_complete_sha256": "63dd6357ec1843e45801076d55981fe56f38fec3fabfadde53ef29f8de97c658",
+  "exit_code": 1,
+  "cpu_only": true,
+  "threads": 2,
+  "interop": 1,
+  "updates": 0,
+  "expected_forwards": 232,
+  "archive_pairs_verified_before_inference": [
+    87,
+    88,
+    89,
+    90
+  ],
+  "verified_checkpoints": 8,
+  "verified_target_streams": 8,
+  "first_targets_identical": true,
+  "completed_seed_checks": [
+    87
+  ],
+  "confirmed_forwards": 58,
+  "confirmed_rows": 5800,
+  "actual_total_forwards": null,
+  "aggregate_written": false,
+  "first_sample": "2026-12-31T08:46:37.856+05:30",
+  "last_sample": "2026-12-31T08:47:23.359+05:30",
+  "monitored_seconds": 45.503,
+  "sample_count": 77,
+  "min_available_mib": 2951,
+  "max_sampled_rss_mib": 1086,
+  "full_psi_avg10_stop_percent": 1.0,
+  "full_psi_avg10_observed_percent": 1.13,
+  "max_some_psi_avg10_percent": 1.13,
+  "last_available_mib": 3222,
+  "last_sampled_rss_mib": 954,
+  "ac_all_samples": true,
+  "local_evidence_sha256": {
+    "watch.py": "d2c246b89693ddb16fd969390f306196c9d78bf275450cb1d8715de7ee084531",
+    "run.log": "176198b8878db81c518eed60e7704913160bdd52648ca37793f6f7f9ffad2cc9",
+    "run.memory": "1d96a982d5fa57191940c2eb58c54c7b9217f42b2440c5957b4babfc3fb3510c",
+    "test.log": "6352f62adeae9b78502de33cde33f99e03b5ac2a19ab36114690a2e6c1c92ce0"
+  },
+  "log": [
+    "Verified eight checkpoints and target streams. First targets match.",
+    "Seed 87 checked, 58 CPU forwards",
+    "allocation or resource stop"
+  ]
+}

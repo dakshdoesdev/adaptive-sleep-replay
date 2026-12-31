@@ -1829,3 +1829,70 @@ Local verification uses the [seed 87 pipeline](#reproduction-without-training)
 with the appropriate seed directory and both trusted checkpoint files
 per arm. The complete summary SHA-256 is
 `63dd6357ec1843e45801076d55981fe56f38fec3fabfadde53ef29f8de97c658`.
+
+## Phase 19 archive diagnostic
+
+**Stopped at the memory-pressure limit. Inconclusive.** This read-only
+diagnostic is exploratory and has no bearing on the failed Phase 19
+advancement rule. [Frozen contract](phase19-rival-contract.md) ·
+[Implementation](../experiments/phase19_rivals.py) ·
+[Synthetic checks](../experiments/test_phase19_rivals.py) ·
+[Sanitized stop record](../artifacts/phase19_logits/rival_status.json)
+
+31 December 2026 IST. Started preflight at 08:42:46 on AC with 3,866 MiB
+available, 11,690 MiB of swap occupied and 160 GiB disk free. Clean
+research checkout at f60ee89. The Phase 19 sources and published
+decision were unchanged. Froze the implementation and definitions at
+8f039eb and verified that remote commit before diagnostic inference.
+
+The synthetic suite covered the pairwise derivative with 15 numerical
+differences including the −25 tie boundary, fixed rival selection,
+tied maxima, unset strata, zero norms, shifts, rescaling, disjoint
+class counts and complete-seed logic. No model or archived diagnostic
+was used in the tests.
+
+```text
+Ran 6 tests in 0.023s
+
+OK
+```
+
+The historical entry point was `python -m experiments.phase19_rivals`
+with `--data-dir` set to the training directory, `--archive` to the
+trusted Phase 19 folder and `--out` to a new local aggregate file.
+The wrapper hid CUDA, limited thread pools and monitored system memory
+PSI, available memory, process RSS, AC and elapsed time. No gradients,
+optimizer updates, fitting, GPU work or official test access.
+
+Before any forward the runner verified all four published summary and
+CPU digests, all eight checkpoint and target files, manifests, ordered
+wake plans, replay streams, first occurrences, target deliveries and
+slot identities. All four pairs had byte-identical first-task targets.
+Only the first 400 resident images per model were designated for
+analysis. The 2,500 development images were disjoint. Output ended with
+
+```text
+Verified eight checkpoints and target streams. First targets match.
+Seed 87 checked, 58 CPU forwards
+allocation or resource stop
+```
+
+The monitor recorded 77 samples over 45.503 seconds, from 08:46:37.856
+to 08:47:23.359. The 10-second average of full system memory pressure
+reached 1.13%, crossing the 1% stop rule. The other limits held. At
+the stop 3,222 MiB was available and process RSS was 954 MiB. Minimum
+available was 2,951 MiB and highest sampled RSS was 1,086 MiB. These
+are sampled values. The system-wide stall cannot be attributed to one
+process. The wrapper ended only this diagnostic and exited 1. No system
+settings or user applications were changed.
+
+Of the planned 232 CPU forwards over 23,200 rows, 58 forwards over
+5,800 rows are confirmed for 87. The exact number of further partial
+forwards is unknown. The runner retains summaries in memory until all
+seeds finish. No aggregate file or per-image dump was written. There
+are no verified wrong-rival, normalized margin, class alignment,
+newest→first or CPU versus CUDA effects to report for this diagnostic.
+The local `phase19-rivals` folder retains the monitor, test and run logs.
+No restart was attempted. A future attempt would need a new allocation
+and would repeat at least the seed 87 inference. Preserve the original
+stop evidence. Do not fill missing strata or pool incomplete records.

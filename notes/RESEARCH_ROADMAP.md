@@ -417,3 +417,18 @@ images whose targets are identical. Separate raw scale changes from
 normalized margins and assess class-level error patterns on disjoint
 development images. This is a read-only proposal. It would require 232
 CPU forwards and zero updates. No additional training or post hoc gate.
+
+### Archive diagnostic status and prospective baseline
+
+The [CPU stop](EXPERIMENT_CHECKPOINTS.md#phase-19-archive-diagnostic)
+leaves the wrong-rival question unanswered. The existing Phase 19
+decision stands. There is no completed diagnostic estimate.
+
+[Proposed observed-class ER versus ER-ACE](phase20-er-ace-proposal.md).
+The question is whether restricting only incoming competition helps
+older images while retaining enough supervised pressure for current
+classes. Both arms would draw the same replay rows from a reservoir
+that can include the current pair after admission. The proposal derives
+the bias direction, fixes denominator support and distinguishes the
+published rule, Mammoth implementation and earlier custom mask.
+No registration, launch or claim of improvement.

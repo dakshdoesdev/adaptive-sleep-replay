@@ -26,9 +26,19 @@ errors. All five accuracy conditions failed. This comparison cannot
 establish the cause, evaluate canonical DER++ or support a claim
 about sleep. The >90% continual goal remains open.
 
-[Next design only](notes/phase19-target-quality-diagnostic.md). Use the
-archived A/D models and identical first-task targets to test whether
-D preferentially preserves wrong rivals. The diagnostic has not run.
+### Archive diagnostic stopped • inconclusive
+
+The [CPU analysis](notes/phase19-rival-contract.md) passed its archive
+checks for all eight states and confirmed identical first-task targets.
+The frozen memory-pressure limit stopped execution after the seed 87
+check. No diagnostic aggregate was saved. [Stop evidence](artifacts/phase19_logits/rival_status.json)
+and [ledger](notes/EXPERIMENT_CHECKPOINTS.md#phase-19-archive-diagnostic).
+No inference about wrong rivals or changes to the Phase 19 decision.
+
+[Next design only](notes/phase20-er-ace-proposal.md). Compare an
+ER-ACE adaptation with a matched observed-class ER control. Both draw
+from all currently resident classes, including current-task examples
+after admission. No new baseline training or registration.
 
 ## Phase 18 closed (4/4)
 

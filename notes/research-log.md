@@ -715,3 +715,15 @@ After verification of b703af1, documented a single [read-only design](phase19-ta
 The analytic logit direction agreed with 15 synthetic finite-difference
 checks including the tie boundary. No new model inference, checkpoint
 diagnostic or training was run for this proposal.
+
+## Phase 19 wrong-rival diagnostic • 31 December 2026 IST
+
+Verified remote 8f039eb before inference. Six synthetic tests passed
+in 0.023 s. The [archive checks and stop record](EXPERIMENT_CHECKPOINTS.md#phase-19-archive-diagnostic)
+confirm all eight archived checkpoints, target streams and first-pair
+target equality. After 87 completed its 58 CPU forwards the external
+monitor stopped the job at 1.13% full memory PSI over 10 s. No saved
+diagnostic estimates. No retry, training, GPU work or official test.
+Documented one [ER-ACE adaptation proposal](phase20-er-ace-proposal.md)
+based on the original study and source comparison. The interrupted
+diagnostic supplies no evidence for choosing or promoting a baseline.
