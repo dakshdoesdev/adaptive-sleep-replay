@@ -6,21 +6,22 @@
 
 [Decision roadmap](notes/RESEARCH_ROADMAP.md) · [Checkpoint ledger and reproduction](notes/EXPERIMENT_CHECKPOINTS.md)
 
-## Current decision • Phase 20 seed 91 verified (1/4)
+## Phase 20 closed incomplete • advancement ruled out (1/4)
 
-[Registration](notes/phase20-registration.md) ·
-[Smoke ledger](notes/EXPERIMENT_CHECKPOINTS.md#phase-20-smoke-interruption) ·
-[Guarded entry point](experiments/phase20_guard.py)
+The [frozen rule](notes/phase20-registration.md#locked-decision) requires
+every newest change to be at least −3 pp. Seed 91 gave −20.8 pp
+(88.40% R to 67.60% E). No remaining pair can repair this breach.
+The global change was +1.08 pp and the earlier change was +6.55 pp.
+Seed 92 stopped under the memory guard. No restart, replacement or
+further Phase 20 training. The four-seed estimates and protection
+prediction remain unevaluated. Retain older-only ER6 as reference.
 
-Compare an ER-ACE adaptation with observed-class ER. Both draw from
-the same resident classes including current examples after admission.
-Only incoming CE support differs. Seeds 91–94 and all gates are frozen.
-All 69 CPU tests passed. Smoke 991 passed CPU verification. Seed 91
-RE completed with a saved-state audit. Its E arm has a one-example
-newest-task CPU/CUDA count difference (337 versus rounded 338).
-Seed 92 ER was interrupted during E task 1 by the registered 1% PSI
-stop. R did not start. No completed pair for 92 and no gate decision.
-The existing runner cannot resume mid-pair.
+[Closure and evidence](notes/EXPERIMENT_CHECKPOINTS.md#phase-20-closure) ·
+[Registered frozen NCM diagnostic](notes/frozen-ncm-registration.md)
+
+The next question is whether changing only the readout recovers
+earlier classifications on the two frozen seed 91 models. Metadata
+checked, no new features extracted or diagnostic scores available.
 
 ## Phase 19 closed (4/4)
 

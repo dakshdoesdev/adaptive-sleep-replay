@@ -2084,3 +2084,33 @@ restart or hand-assemble a continuation. A future resume design would
 need separate review against the original stream, optimizer, RNG,
 checkpoint and arm-order invariants before any use. For this allocation
 seed 92 remains interrupted and unresolved.
+
+## Phase 20 closure
+
+31 December 2026 IST. This decision supersedes the earlier pending
+and continuation instructions. **Closed incomplete, advancement ruled
+out.** One valid pair out of four. The verified smoke is excluded.
+The [original registration](phase20-registration.md#locked-decision)
+requires every seed's newest accuracy difference $d_s$ (E minus R,
+percentage points) to be at least −3. For every possible completion,
+
+$$
+\min_{s\in\{91,92,93,94\}} d_s \le d_{91}
+=100(338-442)/500=-20.8<-3.
+$$
+
+This uses the registered CUDA counts. The prior CPU reload measured
+337 correct for E on that pair. The existing record does not identify
+the numerical cause of that difference. The seed 91 result suffices to
+exclude advancement. No four-seed mean, interval, sign test or judgment
+on the separate protection prediction is available. The interruption
+supplies no accuracy evidence. Preserve seed 92's first E boundary
+(432 confirmed updates). Progress after it is unknown. Do not restart,
+substitute, resume, or run 93–94. Retain the original ER6 reference.
+
+[Next registration](frozen-ncm-registration.md) uses both completed
+seed 91 arms. The metadata check matched summary and CPU file hashes,
+final block numbers, slot fingerprints and holdout provenance. File
+presence and archived fingerprints were checked without loading any
+model. Checkpoint byte hashes and actual slot contents require a later
+guarded verification. No diagnostic run or result.

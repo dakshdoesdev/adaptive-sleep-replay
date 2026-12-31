@@ -432,20 +432,17 @@ that can include the current pair after admission. The proposal derives
 the bias direction, fixes denominator support and distinguishes the
 published rule, Mammoth implementation and earlier custom mask.
 
-### Phase 20 registered • seed 91 complete, 1/4
+### Phase 20 closed incomplete • one frozen readout diagnostic next
 
-[Registration](phase20-registration.md) at 1246fff fixes four pairs
-and the separate earlier→newest error prediction. E restricts wake
-competition to labels in the current batch. R uses the observed prefix.
-Both use observed-class replay. A protection result requires fewer
-earlier→newest errors on average and on at least three seeds. A global
-gain alone cannot satisfy the old, new, masked and early-pair gates.
+[Seed 91](EXPERIMENT_CHECKPOINTS.md#phase-20-seed-91) violated the
+individual newest floor. [Seed 92](EXPERIMENT_CHECKPOINTS.md#phase-20-seed-92-interruption)
+stopped under the host guard. The [closure](EXPERIMENT_CHECKPOINTS.md#phase-20-closure)
+rules out advancement and ends collection. The smoke CPU check
+succeeded in the intervening allocation.
 
-After the first [host stop](EXPERIMENT_CHECKPOINTS.md#phase-20-preflight),
-a fresh allocation passed regression and ran both CUDA smoke arms.
-[The post-run preflight stopped CPU verification](EXPERIMENT_CHECKPOINTS.md#phase-20-smoke-interruption).
-In a fresh allocation verify the saved 991 states through the guard.
-Only a verified smoke and adequate time and resources can permit 91 RE.
-No repeat of smoke or extra seed.
-This comparison cannot establish an advantage over older-only ER6,
-canonical ER-ACE performance or a benefit of sleep.
+The [NCM registration](frozen-ncm-registration.md) fixes the two final
+seed 91 checkpoints and compares original versus cosine predictions
+on identical frozen features in each arm. This tests whether earlier
+classes remain accessible under a different decision rule. Defer
+changes to training priors and BN. Only a diagnostic pass would
+justify designing an independent validation study.

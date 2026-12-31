@@ -764,3 +764,12 @@ newest count was 337 while rounded CUDA count was 338. This paired
 seed remains partial evidence, with no advancement decision.
 [Checkpoint ledger](EXPERIMENT_CHECKPOINTS.md#phase-20-seed-91)
 contains hashes, resource totals, counts and full confusion directions.
+
+## 31 December 2026 IST • Phase 20 closed incomplete
+
+The [individual newest floor](EXPERIMENT_CHECKPOINTS.md#phase-20-closure)
+rules out advancement on the only complete pair. Preserve the seed
+92 stop and end the study at 1/4. [Frozen NCM registration](frozen-ncm-registration.md)
+selects both final seed 91 models by completion and prespecifies one
+paired comparison per model. Archive review used metadata only.
+No training, checkpoint load, inference or new outcome.
