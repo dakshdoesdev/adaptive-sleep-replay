@@ -15,13 +15,12 @@
 Compare an ER-ACE adaptation with observed-class ER. Both draw from
 the same resident classes including current examples after admission.
 Only incoming CE support differs. Seeds 91–94 and all gates are frozen.
-All 69 CPU tests passed, including ten new cases. Smoke 991 RE saved
-both CUDA checkpoints. The guard stopped before CPU reload because
-the host failed the next preflight. [Status and hashes](artifacts/phase20_ace/smoke_status.json).
-Smoke remains incomplete. Seed 91 has not started. Keep the original
-ER6 reference. The next action in a fresh authorized allocation is
-guarded verification of those same files with `--verify 991`. Preserve
-the original test stamp and checkpoints. Do not rerun the smoke.
+All 69 CPU tests passed. Smoke 991 passed CPU verification. Seed 91
+RE completed with a saved-state audit. Its E arm has a one-example
+newest-task CPU/CUDA count difference (337 versus rounded 338).
+Seed 92 ER was interrupted during E task 1 by the registered 1% PSI
+stop. R did not start. No completed pair for 92 and no gate decision.
+The existing runner cannot resume mid-pair.
 
 ## Phase 19 closed (4/4)
 

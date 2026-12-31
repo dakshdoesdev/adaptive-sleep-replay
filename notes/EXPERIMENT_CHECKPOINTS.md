@@ -2060,3 +2060,27 @@ rounding/precision discrepancy. No score was adjusted.
 | Smoke 991 CPU audit | `5afd182e293d6540cb7336a6e861f94169a60253f8c4b098557dfe9b35bb5cfe` |
 
 Seed 92 ER is the next registered arm pair. No repeats or added seeds.
+
+## Phase 20 seed 92 interruption
+
+Seed 92 ER began in the 11:55:04 IST allocation after the published
+seed 91 record. The existing guard stopped when full memory PSI avg10
+reached 1.26%, above the registered 1% stop. Its last monitor sample
+recorded 49.12 °C and 712 MiB GPU use. The surviving E arm record has
+one task boundary: next_block=1, 432 updates, 55,296 wake examples,
+zero replay examples and zero skips. E.json SHA-256
+`a6983ab3174c011a912a8b7a8177aa24eee990d55dd6550713af0861eb04dc45`.
+E.pt SHA-256
+`007f5934e992c1246a60f923d57e6add20d1dfcb3d95a365207e59f282a13111`.
+No R arm or completed pair exists. No seed 92 accuracy result is
+reported or included in any decision.
+
+The existing Phase 20 entry point has no resume option. Although the
+task-boundary checkpoint contains optimizer and RNG state, the runner
+initializes each arm from scratch and creates the seed archive with
+exclusive creation. It cannot continue E from task 1 or launch the
+missing R arm under the frozen run as written. Do not overwrite,
+restart or hand-assemble a continuation. A future resume design would
+need separate review against the original stream, optimizer, RNG,
+checkpoint and arm-order invariants before any use. For this allocation
+seed 92 remains interrupted and unresolved.
