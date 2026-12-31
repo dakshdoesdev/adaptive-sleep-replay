@@ -6,26 +6,24 @@
 
 [Decision roadmap](notes/RESEARCH_ROADMAP.md) · [Checkpoint ledger and reproduction](notes/EXPERIMENT_CHECKPOINTS.md)
 
-## Current decision • Phase 18 incomplete (1/4)
+## Current decision • Phase 18 incomplete (3/4)
 
 [Registration](notes/phase18-registration.md) ·
-[Audit and reproduction](notes/EXPERIMENT_CHECKPOINTS.md#phase-18-head-comparison) ·
-[Seed 83](artifacts/phase18_head/83/summary.json) ·
-[Partial decision](artifacts/phase18_head/partial.json)
+[Checkpoint audit](notes/EXPERIMENT_CHECKPOINTS.md#phase-18-second-allocation) ·
+[Three triplets](artifacts/phase18_head/partial_83_85.json) ·
+[Seed-level intervals](artifacts/phase18_head/intervals_83_85.json)
 
-Seed 83 matched the six-pass replacement budget across all three arms.
-Global development accuracy was 47.92% for sham ER6 (A), 45.20% for
-full CE projection (B) and 46.96% for group-mass projection (C).
-On the same frozen replay rows along A, the C candidate reduced mean
-group loss by 0.001900 nats versus A and 0.000517 versus B. That local
-advantage did not persist against A. C had 0.96 pp lower global accuracy
-and 0.006158 nats higher earlier group loss. Versus B, C gained 1.76 pp
-globally but lost 1.80 pp on the newest pair.
+On seeds 83–85, C (group-mass projection) reduced mean local group loss
+on the sham trajectory on every seed versus both A (ordinary ER6 with
+sham calculations) and B (full CE projection). That result did not carry
+consistently to terminal global Class-IL. Mean C−A was −0.187 pp and
+C−B +0.147 pp. C lost masked accuracy versus both controls on all three
+seeds. Earlier group loss rose versus both on seed 85.
 
-**No advancement.** One independent triplet provides no cross-seed
-uncertainty estimate. The next registered order is 84 BCA, then 85 CAB
-and 86 CBA in later allocations, subject to fresh preflight. No threshold,
-duration or sampler change. No additional seed in this allocation.
+**No advancement.** C won globally once against each comparator. Neither
+required three-win count can now be reached. Preserve the final registered
+triplet 86 CBA for the next allocation and complete the decision then.
+Do not extend the sequence, pool with prior experiments or change the gate.
 
 ## Phase 17 closed (4/4)
 

@@ -968,3 +968,161 @@ CUDA_VISIBLE_DEVICES='' python -m experiments.phase18_head --data-dir "$DATA" ve
 F=artifacts/phase18_head
 CUDA_VISIBLE_DEVICES='' python -m experiments.phase18_head --data-dir "$DATA" summarize "$F/83" | cmp - "$F/partial.json"
 ```
+
+## Phase 18 second allocation
+
+31 December 2026 IST. [Registration](phase18-registration.md) and all
+[seed 83 provenance](#phase-18-head-comparison) unchanged at 5e418b7.
+CPU regressions passed and the first partial summary reproduced exactly.
+No repeat of smoke 983 or seed 83. The three-seed summary is separate
+from the original one-seed file. A is sham ER6, B projects against full
+CE and C projects against correct-pair mass loss G.
+
+| Raw record | CPU reload | Order | Launch | Internal s | Launch °C | Max sampled °C |
+|---|---|---|---|---:|---:|---:|
+| [84](../artifacts/phase18_head/84/summary.json) | [84](../artifacts/phase18_head/84/cpu.json) | BCA |04:03:32|1800.706|39.31|49.78|
+| [85](../artifacts/phase18_head/85/summary.json) | [85](../artifacts/phase18_head/85/cpu.json) | CAB |04:34:36|1801.818|41.47|49.75|
+
+Preflight at 04:02:56. Both launches were on AC with 161 GiB free,
+idle RTX 3050 Laptop 4 GiB, 4 MiB used, no competing process. Seed 84
+passed local verification before seed 85. At that check 3,199 s remained
+until the training cutoff versus a 2,251 s allowance including 20% pace
+margin and verification time. Last launcher exit 05:04:43. Combined
+internal time 3,602.524 s, no overlapping jobs. Both peaked at 712 MiB
+sampled device usage. The local keys `phase18-head/{84,85}` each hold
+about 257 MiB including all three terminal snapshots, reports and manifest.
+
+### Matching, resources and endpoint audit
+
+Each of the six arms had 2,160 training forwards, backwards and optimizer
+steps, 276,480 wake and 55,296 replay images, 500 terminal slots, zero
+skips or probes. Initialization and all five task records within each
+triplet matched for ordered wake and replay identities, labels, transformed
+tensors, positional RNG, LR, admissions and residents. The original
+verifier reconstructed replay draws on CPU and checked state hashes,
+metadata, momentum finiteness and slot digests. The independent check
+verified execution order, all six file digests, counts, terminal contrasts
+and local effects recomputed from the task-level sums.
+
+Every arm made all six added products at 1,728 eligible steps, including
+inactive cases. That is 10,368 products and 1,702,010,880 theoretical
+MACs per arm. Timing definitions and memory accounting follow seed 83.
+The measured head regions exclude feature hook and initial wait time.
+There is no uninstrumented run for net slowdown estimation.
+
+| Seed / arm | Whole arm s | Head work s | Evaluation s | Peak allocated bytes |
+|---|---:|---:|---:|---:|
+|84 B|600.606|5.922|4.386|536,767,488|
+|84 C|599.634|5.860|4.260|539,651,072|
+|84 A|599.752|5.877|4.260|539,651,072|
+|85 C|601.538|5.959|4.386|536,767,488|
+|85 A|599.899|5.874|4.260|539,651,072|
+|85 B|599.573|5.888|4.258|539,651,072|
+
+Both B CPU reloads matched all CUDA correct and wrong-pair counts.
+For 84 A CPU had one extra wrong-pair error in pair two. For 84 C CPU
+had one more correct and one fewer wrong-pair error in pair two. For
+85 A CPU had one fewer correct and one extra wrong-pair error in pair
+two. For 85 C CPU had one fewer correct in pair five. All other counts
+agreed. Retain the registered CUDA figures. No bitwise equivalence claim.
+
+### Frozen rows and displacement checks
+
+Each row uses all 1,728 eligible steps on **A only**. G in nats is the
+mean after each rounded candidate head on identical detached features.
+The final two columns give active counts for the two references on A.
+
+| Seed | G(A) | G(B) | G(C) | C−A | C−B | B active | C active |
+|---|---:|---:|---:|---:|---:|---:|---:|
+|83|0.234935|0.233552|0.233035|−0.001900|−0.000517|493|558|
+|84|0.235140|0.233802|0.232627|−0.002513|−0.001175|539|587|
+|85|0.266894|0.265041|0.264165|−0.002729|−0.000876|469|565|
+
+For the following checks, B refers to the full CE dot and H loss, C to
+the group dot and G loss. Feasible means a nonnegative dot **after**
+rounding. Rises count loss increases among those feasible. The first
+four rows describe hypothetical candidates on A. The last four use the
+actual selected projection along its own trajectory.
+
+| Seed / trajectory / candidate | Active | Negative dot | Feasible | Rises | Mean correction norm |
+|---|---:|---:|---:|---:|---:|
+|84 A B|539|288|1440|264|0.002597|
+|84 A C|587|299|1429|300|0.004072|
+|85 A B|469|245|1483|248|0.003031|
+|85 A C|565|292|1436|290|0.004323|
+|84 B B|698|354|1374|356|0.004587|
+|84 C C|833|394|1334|449|0.008944|
+|85 B B|677|329|1399|359|0.004879|
+|85 C C|714|360|1368|366|0.007725|
+
+All sham, head installation and momentum errors were zero. Independent
+reduction checked active/negative counts, feasible rises, loss identities
+and residuals against archived sums. An additional CPU arithmetic check
+used 32 synthetic FP32 designs with fixed generator seed 440018. For
+both references it recomputed d in FP64, cast W−d to FP32, and compared
+the installed candidate and observed dot with the implementation. All
+64 agreed, including 31 active cases with 22 negative post-rounding
+dots. These synthetic counts are outside the study. Individual training
+matrices are discarded by design, so the audit cannot recompute each
+training dot from raw feature rows or infer violation size from sign.
+
+### Terminal results and interim uncertainty
+
+Percentages on 2,500 unmasked examples, except masked and loss columns.
+Earlier losses in nats use 2,000 earlier images. The preceding seed 83
+section gives its raw counts. Confusion columns are numbers of predictions.
+
+| Seed / arm | Global | Earlier | Newest | Masked | Earlier G / H / U | Old→new | New→old | Old→other old |
+|---|---:|---:|---:|---:|---|---:|---:|---:|
+|84 A|44.76|34.90|84.2|82.60|3.089418 / 3.991487 / 0.902069|649|36|579|
+|84 B|44.12|34.45|82.8|82.32|3.056368 / 3.874079 / 0.817711|626|39|612|
+|84 C|44.00|33.90|84.4|80.72|3.067887 / 3.996585 / 0.928698|696|30|554|
+|85 A|44.04|34.70|81.4|81.08|2.921656 / 3.821375 / 0.899719|625|43|605|
+|85 B|46.40|37.45|82.2|81.08|2.994330 / 3.840213 / 0.845884|633|35|547|
+|85 C|45.20|35.40|84.4|80.76|3.047277 / 3.942130 / 0.894853|645|34|569|
+
+| Seed / arm | Global % by pair | Masked % by pair |
+|---|---|---|
+|84 A|29.6, 19.6, 30.2, 60.2, 84.2|84.2, 71.6, 75.8, 91.0, 90.4|
+|84 B|30.4, 20.6, 32.0, 54.8, 82.8|86.4, 71.0, 76.4, 88.2, 89.6|
+|84 C|26.6, 21.0, 31.0, 57.0, 84.4|84.2, 70.0, 70.6, 89.4, 89.4|
+|85 A|26.2, 25.8, 34.6, 52.2, 81.4|82.6, 72.4, 74.0, 88.0, 88.4|
+|85 B|29.6, 27.8, 35.2, 57.2, 82.2|85.0, 69.8, 74.2, 89.0, 87.4|
+|85 C|31.6, 25.0, 31.8, 53.2, 84.4|83.2, 69.6, 72.8, 89.0, 89.2|
+
+[Three-triplet aggregation](../artifacts/phase18_head/partial_83_85.json)
+retains the original one-seed snapshot separately. The locked CLI
+withholds summary statistics until all four. A [descriptive supplement](../artifacts/phase18_head/intervals_83_85.json)
+binds the partial file by digest and gives all individual values, signs,
+ranges, sample SDs and intervals, including each pair. Use only paired
+seed differences. Intervals are mean ± √(722/39) × sample SD / √3,
+the exact two-sided 95% Student t calculation for two degrees of freedom.
+These depend on the normality assumption and shared split. No interval
+or step-level count determines advancement.
+
+| Contrast | 83 | 84 | 85 | Mean | 95% t interval |
+|---|---:|---:|---:|---:|---|
+| C−A local G |−0.001900|−0.002513|−0.002729|−0.002381|[−0.003450, −0.001312]|
+| C−B local G |−0.000517|−0.001175|−0.000876|−0.000856|[−0.001675, −0.000038]|
+| C−A terminal earlier G |+0.006158|−0.021531|+0.125620|+0.036749|[−0.157511, +0.231009]|
+| C−B terminal earlier G |−0.068576|+0.011519|+0.052947|−0.001370|[−0.154836, +0.152096]|
+| C−A global pp |−0.96|−0.76|+1.16|−0.187|[−3.09, +2.72]|
+| C−B global pp |+1.76|−0.12|−1.20|+0.147|[−3.57, +3.87]|
+| C−A earlier pp |−1.00|−1.00|+0.70|−0.433|[−2.87, +2.00]|
+| C−B earlier pp |+2.65|−0.55|−2.05|+0.017|[−5.95, +5.98]|
+| C−A newest pp |−0.8|+0.2|+3.0|+0.80|[−4.09, +5.69]|
+| C−B newest pp |−1.8|+1.6|+2.2|+0.667|[−4.69, +6.03]|
+| C−A masked pp |−0.44|−1.88|−0.32|−0.88|[−3.04, +1.28]|
+| C−B masked pp |−0.44|−1.60|−0.32|−0.787|[−2.54, +0.97]|
+| C−A wrong pair |+27|+16|−25|+6|[−62.08, +74.08]|
+| C−B wrong pair |−30|+3|+33|+2|[−76.28, +80.28]|
+
+**Incomplete, no advancement.** Neither global comparison can reach
+three wins. C also lost masked accuracy to both controls on every seed.
+Seed 86 CBA remains for the next allocation to complete the record.
+Reproduce the interim summary with the prior offline setup and
+
+```bash
+F=artifacts/phase18_head
+CUDA_VISIBLE_DEVICES='' python -m experiments.phase18_head --data-dir "$DATA" summarize "$F/83" "$F/84" "$F/85" | cmp - "$F/partial_83_85.json"
+```

@@ -616,3 +616,20 @@ than both alternatives on A, yet finished 0.96 pp below A globally and
 and lost 1.80 pp on newest. No inference or advancement from one triplet.
 Leave 84–86 for later allocations. No other training, official test
 access, paid or Kaggle run.
+
+## Phase 18 • seeds 84 and 85, 31 December 2026 IST
+
+Rechecked all source digests at 5e418b7 and reproduced the previous
+partial. The seed 83 regression command returned `Ran 51 tests in 15.755s`
+and `OK`. BCA then CAB ran serially, 3,602.524 seconds internal.
+[Ledger](EXPERIMENT_CHECKPOINTS.md#phase-18-second-allocation) contains
+terminal scores, all adverse effects, matched budgets, state discrepancies,
+rounded feasibility counts and seed-level uncertainty. No change in
+runner or gate. A precision check on the reporting calculation caught
+a rounded t critical value. The supplement uses the exact df=2 expression.
+
+C was locally favorable on A versus both alternatives on all three
+seeds. It beat A globally only on 85 and B only on 83. The registered
+three-win counts cannot be reached. No promotion, no method change.
+Leave 86 CBA for the next allocation. No official test or additional
+training, Kaggle access or paid compute.

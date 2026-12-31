@@ -332,3 +332,15 @@ all adverse readouts. Collect remaining registered triplets without changing
 the protocol before any decision. This tests a head correction at fixed
 replay cost. It does not test dedicated consolidation or establish that
 the continual accuracy target has been reached.
+
+### Phase 18 after three seeds
+
+[Interim record](EXPERIMENT_CHECKPOINTS.md#phase-18-second-allocation).
+The C candidate produced smaller group loss locally on the same frozen
+rows than both alternatives for each seed. C's final global change
+against A was −0.96, −0.76 and +1.16 pp. Against B it was +1.76, −0.12
+and −1.20 pp. The wins occurred on different seeds. On 85, for example,
+C beat A in global accuracy despite higher earlier group loss. Neither
+group loss nor the local candidate ranking alone identifies a useful
+training intervention. The required positive counts are unreachable.
+Preserve 86 CBA to complete the planned record after fresh preflight.
